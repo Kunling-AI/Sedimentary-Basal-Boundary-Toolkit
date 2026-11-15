@@ -2,6 +2,18 @@
 
 沉积底界工具合集 · [English guide](README.en.md)
 
+## 选择操作系统
+
+核心代码及 Python 依赖共用，各系统使用自己的安装、启动入口。
+
+| 系统 | 安装 | 启动 |
+|---|---|---|
+| Windows | `platforms/windows/install.cmd` | `platforms/windows/start.cmd` |
+| macOS | `sh platforms/macos/install.command` | `sh platforms/macos/start.command` |
+| Linux | `sh platforms/linux/install.sh` | `sh platforms/linux/start.sh` |
+
+完整依赖安装、OCR 配置、检查方式和三个源码发行包见 **[跨平台使用说明](docs/27_cross_platform.md)**。需要 Python 3.10+，推荐 3.12；macOS/Linux 的 OCR 另需 Tesseract。
+
 **接收者首次使用：**先读 [使用说明_先读我.txt](使用说明_先读我.txt)，解压后双击 **首次使用_安装依赖.cmd**，安装成功再双击 **打开工具合集.cmd**。需要已安装的 Python（建议3.12）和首次安装时联网；脚本在本目录建立 `.venv`，无需 Codex。本包包含内置示例，不包含发送者的运行记录或 API 密钥。
 
 v31新增剖面内直接海图测量：为S/可选T/E取经纬度、选择对应剖面点，一次保存到最终17列点表。点位编辑器集中为移动点、确认点、连接两点、撤销一步和保存；刻度等工具默认收起。见[经纬度测量与简洁编辑](docs/26_经纬度测量与简洁编辑.md)。

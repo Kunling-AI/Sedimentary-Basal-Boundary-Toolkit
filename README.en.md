@@ -2,6 +2,22 @@
 
 A local toolkit for importing paper PDFs and figures, extracting sedimentary basal boundaries from restored geological sections, reviewing points and connections, and exporting coordinate tables. Part of the Kunling-AI organization.
 
+## Choose your operating system
+
+All three platforms share the same core source and Python requirements. These are source distributions, not standalone binaries.
+
+| Platform | Install | Start |
+|---|---|---|
+| Windows | `platforms/windows/install.cmd` | `platforms/windows/start.cmd` |
+| macOS | `sh platforms/macos/install.command` | `sh platforms/macos/start.command` |
+| Linux | `sh platforms/linux/install.sh` | `sh platforms/linux/start.sh` |
+
+Run commands from the repository root. Python 3.10+ is required (3.12 recommended). macOS/Linux OCR requires Tesseract on PATH; English is the default language. Use `TOOLKIT_OCR_LANG=eng+chi_sim` with the corresponding language data installed for bilingual OCR. PDF preview falls back to pypdfium2 without requiring Poppler. API keys are kept in session memory on macOS/Linux; optional encrypted persistence uses Windows DPAPI only.
+
+The corresponding `check` scripts run the existing checks. `tools/manage.py doctor` reports dependency availability. Pass `--no-browser` for a local headless session and `--port` to select a port. Local validation was performed on Windows; the CI workflow is configured for all three operating systems, and its actual results must be checked separately.
+
+See [platform installation details](docs/27_cross_platform.md). Build three source ZIPs with `python tools/build_platform_packages.py --output ../dist` (outside this repository).
+
 ## Quick start on Windows
 
 1. Install Python (3.12 recommended).

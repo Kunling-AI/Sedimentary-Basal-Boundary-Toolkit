@@ -1,6 +1,9 @@
 """Split a complete figure, infer calibration where supported, run each panel."""
 from pathlib import Path
 import json,math,re,subprocess,html
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from portable_ocr import recognize
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from pypdf import PdfReader
@@ -192,13 +195,11 @@ def detect_panels(image):
 
 
 def ocr(image,out,name):
-    script=Path(__file__).with_name('ocr_words.ps1');exe=Path('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe')
-    if not exe.is_file():return {'words':[],'error':'Windows OCR runtime unavailable'}
+    script=Path(__file__).with_name('ocr_words.ps1')
     ratio=min(1.,2400/max(image.size));small=image.resize((round(image.width*ratio),round(image.height*ratio))) if ratio<1 else image
     path=out/(name+'.png');small.convert('RGB').save(path)
     try:
-        result=subprocess.run([str(exe),'-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',str(script),'-ImagePath',str(path),'-Language','en-US'],capture_output=True,encoding='utf-8',errors='replace',timeout=45)
-        data=json.loads(result.stdout)
+        data=recognize(path,script,language='en-US')
         for word in data['words']:
             for key in ('x','y','width','height'):word[key]/=ratio
         return data

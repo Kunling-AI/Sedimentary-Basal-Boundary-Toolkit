@@ -1,13 +1,18 @@
 {
   "schema": "organized-sediment-delivery-v1",
-  "created_at": "2026-11-15T22:06:58+08:00",
-  "file_count": 635,
-  "bytes": 112675301,
+  "created_at": "2026-11-15T22:25:41+08:00",
+  "file_count": 650,
+  "bytes": 112700254,
   "files": [
     {
       "path": ".gitattributes",
       "bytes": 88,
       "sha256": "573c1c352ccda5841c418b974abcec1c6238da7ffe188f3a34dac635265edcee"
+    },
+    {
+      "path": ".github/workflows/platforms.yml",
+      "bytes": 1215,
+      "sha256": "691359b7c701a3d0f8142c31d0c925773cc856dc1f018b6d236646f368f7fdea"
     },
     {
       "path": ".gitignore",
@@ -666,8 +671,8 @@
     },
     {
       "path": "config/architecture.json",
-      "bytes": 4352,
-      "sha256": "71c75fddba16254f797da7cb9550dc900644a04c4e7f0b065df9f99ccf192f7d"
+      "bytes": 4631,
+      "sha256": "ba0160a55e8cb45de67f3fb0d35b49d222e8c62614ac93a4bd240fdc12587b55"
     },
     {
       "path": "config/chart_sources.json",
@@ -818,6 +823,11 @@
       "path": "docs/26_经纬度测量与简洁编辑.md",
       "bytes": 3852,
       "sha256": "70dece0545e073f7dea5176f29eb0494cb49c7ae7df239dad8205ca60d4adfa4"
+    },
+    {
+      "path": "docs/27_cross_platform.md",
+      "bytes": 4419,
+      "sha256": "160d3e488bffd36fed429801ed84d3b9fc1fa339671221819e34e592049e7833"
     },
     {
       "path": "docs/27_全部点手动编辑.md",
@@ -1165,14 +1175,59 @@
       "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
     },
     {
+      "path": "platforms/linux/check.sh",
+      "bytes": 694,
+      "sha256": "aa64630dcee2ae26f2e293a90b68598633106411d3b72e211941713b96d495dc"
+    },
+    {
+      "path": "platforms/linux/install.sh",
+      "bytes": 694,
+      "sha256": "9edd730aaa468b6f206180502be40ba4d55def631f313b68c215a5e10c30f32b"
+    },
+    {
+      "path": "platforms/linux/start.sh",
+      "bytes": 694,
+      "sha256": "2c06c836772e46423ea1afbf6507e3a3d862251b65c3aa4de0ad3863a064ca29"
+    },
+    {
+      "path": "platforms/macos/check.command",
+      "bytes": 694,
+      "sha256": "aa64630dcee2ae26f2e293a90b68598633106411d3b72e211941713b96d495dc"
+    },
+    {
+      "path": "platforms/macos/install.command",
+      "bytes": 694,
+      "sha256": "9edd730aaa468b6f206180502be40ba4d55def631f313b68c215a5e10c30f32b"
+    },
+    {
+      "path": "platforms/macos/start.command",
+      "bytes": 694,
+      "sha256": "2c06c836772e46423ea1afbf6507e3a3d862251b65c3aa4de0ad3863a064ca29"
+    },
+    {
+      "path": "platforms/windows/check.cmd",
+      "bytes": 127,
+      "sha256": "6e2c51b7b2b907baa6e51c12cb725dd5604607e2a9c0e60a5c5411a716bb996c"
+    },
+    {
+      "path": "platforms/windows/install.cmd",
+      "bytes": 134,
+      "sha256": "3011fe6616947a919041988040b9d3b23bc38a4d75bf3e926f915573332e2d1c"
+    },
+    {
+      "path": "platforms/windows/start.cmd",
+      "bytes": 116,
+      "sha256": "4a1ee09274170abaec9e7aa8eee36f8d6314acc745b80f73e9c865970c45fe74"
+    },
+    {
       "path": "README.en.md",
-      "bytes": 2245,
-      "sha256": "98c7d49dabceafc679d38fa51aece2bceb596a7881dbda1feb156cd4cd688a61"
+      "bytes": 3679,
+      "sha256": "569627e5e6d440627fa4da49c53070a65ba473fc6bd3718edf54ff2cb1e7a886"
     },
     {
       "path": "README.md",
-      "bytes": 19561,
-      "sha256": "779cef82421f1ecb6b3d12b1347a3c1d21eb54c0ee04e48525414e020270e8cd"
+      "bytes": 20176,
+      "sha256": "e1b3a482b26a7db703d533a018d41cf24a1259c023e48634cb6651ba44eb6ac5"
     },
     {
       "path": "requirements-test.txt",
@@ -2476,8 +2531,8 @@
     },
     {
       "path": "src/engine/auto_paper.py",
-      "bytes": 35064,
-      "sha256": "78a1d193f47c2aac4c4c896f74ee4610bc01b6b0e4d4d70050c7054f6811c401"
+      "bytes": 35314,
+      "sha256": "aaf96ce2a026b52a84e9c9851712d2e6fb86c330b61554883cd8a08bdcc29e76"
     },
     {
       "path": "src/engine/auto_prepare.py",
@@ -2601,8 +2656,13 @@
     },
     {
       "path": "src/paper_import/discovery.py",
-      "bytes": 11593,
-      "sha256": "64bf8f137a6c1e689df4ac4cb29d883ba71c0d0c9f3c098085541bfe20d04de4"
+      "bytes": 11254,
+      "sha256": "dc3709d93cb0f102e8e5ee120f5a0a7051bc879896f814b36c87f0ce623a1140"
+    },
+    {
+      "path": "src/portable_ocr.py",
+      "bytes": 2393,
+      "sha256": "f708f7d0d96dc7966eb920b10a86b9d5e53ff99c5aae08ab26f35e311026767a"
     },
     {
       "path": "src/server/__init__.py",
@@ -2611,8 +2671,8 @@
     },
     {
       "path": "src/server/bootstrap.py",
-      "bytes": 809,
-      "sha256": "f9c80b8110e5c462dc9653f86adec74cfda01c831ee127d3c40756898993e499"
+      "bytes": 1643,
+      "sha256": "68384b546a86d74a3c715a2c4b1673449f7ca9223f09e9e1545a2d456cd3eb7e"
     },
     {
       "path": "src/server/handler.py",
@@ -2696,8 +2756,8 @@
     },
     {
       "path": "src/services/pdf_preview.py",
-      "bytes": 2419,
-      "sha256": "50c41a11b6a378d9958025c6886b9fd6b9f442bb6cb61a4fadf65d6722fd454c"
+      "bytes": 3024,
+      "sha256": "3779327485545907d8b50180e025acef16b284e50554ef8239164a462e62b03f"
     },
     {
       "path": "src/services/postprocessing.py",
@@ -2905,6 +2965,11 @@
       "sha256": "48238536f2faf7b813f5ec1aee7be8824c3cef1f80e988555e5195d5c61bba9a"
     },
     {
+      "path": "tests/test_cross_platform.py",
+      "bytes": 3421,
+      "sha256": "62cdd110205cec82d025d5714cba71911386734d063fa6064ebbbd81c76ba566"
+    },
+    {
       "path": "tests/test_curvature.py",
       "bytes": 8033,
       "sha256": "015519f5ba5e8feb13acd4495ab37cc2be533a9ad88b0bcfa399ddba62723174"
@@ -3085,6 +3150,11 @@
       "sha256": "0eb89d27a1106646df67bc574c2a8f0f9af268d468bf2c193c9a2bfae3d6e1a0"
     },
     {
+      "path": "tools/build_platform_packages.py",
+      "bytes": 2309,
+      "sha256": "19da16d2bbb2353c17158a7d79599083079483c2ec362f7469522733b9400e49"
+    },
+    {
       "path": "tools/check_architecture.py",
       "bytes": 3938,
       "sha256": "74a8f8f844215667a5d23d3af2b6cc94b601a42e5c6675e4113ccfc16bffbc81"
@@ -3105,6 +3175,11 @@
       "sha256": "8b8b279c9a7724c5ea0cfd2eb7b42891e20ec31614b57bd4cbd4b56df7ddb499"
     },
     {
+      "path": "tools/manage.py",
+      "bytes": 2952,
+      "sha256": "ad7652d2ac6e2be7228981fdda5fbd8bbbefd729e17c31d639685b0b02de67dc"
+    },
+    {
       "path": "tools/package_frontend.py",
       "bytes": 5904,
       "sha256": "580e1714f6c2d56ea6bb8a87686f040df186df24eab665d8e0e4be0d9937dc2b"
@@ -3121,8 +3196,8 @@
     },
     {
       "path": "tools/run_checks.py",
-      "bytes": 3625,
-      "sha256": "3f1b8a51abd1fc0ef76ddfe782eb8831910982e8b23bb365e8a632ddae1a1fe8"
+      "bytes": 3650,
+      "sha256": "735cb1ed1e1ac1288d3f7d4e454dd1c98dd90bdc6ea3680be6f48294c9df4362"
     },
     {
       "path": "tools/setup_environment.ps1",
