@@ -1,0 +1,8 @@
+{
+  "name": "Yu2026 Fig9 complete figure",
+  "mode": "auto-paper",
+  "pdf": "../inputs/paper.pdf",
+  "image": "../inputs/whole_figure.jpg",
+  "out": "../../runtime/reproduced_auto_paper",
+  "step_px": 1
+}

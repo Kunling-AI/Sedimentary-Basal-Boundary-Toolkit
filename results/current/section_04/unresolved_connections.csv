@@ -1,0 +1,3 @@
+﻿from_node,to_node,status,reason
+N001368,N001369,pending_review,unmatched_candidate
+N001373,N001376,pending_review,no_valid_nearest_connection

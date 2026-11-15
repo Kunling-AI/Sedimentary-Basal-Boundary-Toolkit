@@ -1,0 +1,42 @@
+{
+  "build": "20261107-per-point-coordinates-v13",
+  "synthetic_demo": true,
+  "columns": [
+    "paper_id",
+    "figure_id",
+    "profile_id",
+    "point_id",
+    "source_type",
+    "source_stage",
+    "horizon_name",
+    "horizon_type",
+    "twt_s",
+    "x_type",
+    "depth_km",
+    "longitude_deg_e",
+    "latitude_deg_n",
+    "depth_method",
+    "navigation_method",
+    "notes"
+  ],
+  "total_points": 11,
+  "annotated_point_ids": [
+    "p0001",
+    "p0006",
+    "p0011"
+  ],
+  "ordinary_point_rows_blank": 8,
+  "source_point_count_preserved": true,
+  "per_section_zip_valid": true,
+  "removed_fields": [
+    "profile_start_longitude_deg_e",
+    "profile_start_latitude_deg_n"
+  ],
+  "schema_url": "http://127.0.0.1:8893/profile-results/postprocess-demo/section_01/joint_points/SYNTHETIC_DEMO_Fig1_L1_demo_time_uncertain_boundary_twt_s.csv",
+  "note": "Coordinates are synthetic; only reviewed start/turn/end rows are annotated.",
+  "checks": {
+    "suite_count": 27,
+    "passed": true,
+    "skipped": []
+  }
+}

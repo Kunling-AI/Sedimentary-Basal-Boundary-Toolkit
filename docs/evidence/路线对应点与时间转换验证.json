@@ -1,0 +1,59 @@
+{
+  "build": "20261106-route-points-twt-v12",
+  "synthetic_demo": true,
+  "profile_url": "http://127.0.0.1:8893/profiles?job=postprocess-demo",
+  "groups": [
+    "time",
+    "distance",
+    "unknown"
+  ],
+  "final_columns": [
+    "paper_id",
+    "figure_id",
+    "profile_id",
+    "point_id",
+    "source_type",
+    "source_stage",
+    "horizon_name",
+    "horizon_type",
+    "twt_s",
+    "x_type",
+    "depth_km",
+    "longitude_deg_e",
+    "latitude_deg_n",
+    "depth_method",
+    "navigation_method",
+    "notes",
+    "profile_start_longitude_deg_e",
+    "profile_start_latitude_deg_n"
+  ],
+  "point_count": 11,
+  "bound_coordinates": [
+    {
+      "point_id": "p0001",
+      "twt_s": "0",
+      "depth_km": "0",
+      "longitude_deg_e": "120.00000000",
+      "latitude_deg_n": "30.00000000"
+    },
+    {
+      "point_id": "p0006",
+      "twt_s": "1",
+      "depth_km": "1.125",
+      "longitude_deg_e": "120.20000000",
+      "latitude_deg_n": "30.10000000"
+    },
+    {
+      "point_id": "p0011",
+      "twt_s": "2",
+      "depth_km": "2.5",
+      "longitude_deg_e": "120.40000000",
+      "latitude_deg_n": "30.00000000"
+    }
+  ],
+  "all_other_point_coordinates_blank": true,
+  "expected_twt_1s_depth_km": 1.125,
+  "expected_twt_2s_depth_km": 2.5,
+  "per_section_zip_valid": true,
+  "source_tables_unchanged": true
+}

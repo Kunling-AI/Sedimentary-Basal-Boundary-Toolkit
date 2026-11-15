@@ -1,0 +1,8 @@
+{
+  "previous_valid_point_count": 1402,
+  "corrected_valid_point_count": 1389,
+  "excluded_incorrect_points": 14,
+  "added_native_endpoint": 1,
+  "all_changes_inside_right_frame_neighborhood": true,
+  "all_other_point_coordinates_unchanged": true
+}

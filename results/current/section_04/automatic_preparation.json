@@ -1,0 +1,788 @@
+{
+  "method": "wide-region seeds, source-pixel corner refinement, actual frame ink exclusion and bottom-connected background",
+  "revision": "20261018-micro-bends",
+  "background_rgb_estimate": [
+    255.0,
+    255.0,
+    255.0
+  ],
+  "background_difference": 24.0,
+  "thin_line_radius_px": 3,
+  "detected_frame_px": null,
+  "used_frame_px": [
+    3,
+    3,
+    1429,
+    586
+  ],
+  "roi_px": [
+    3,
+    3,
+    1429,
+    586
+  ],
+  "sediment_fraction": 0.5901726488178092,
+  "candidate_pixel_count": 2057,
+  "automatic_region_requires_review": true,
+  "corner_refinement": {
+    "recovered_pixel_count": 19,
+    "trimmed_ink_pixel_count": 3443,
+    "safe_fill_colors": 10,
+    "learned_fill_colors_rgb": [
+      [
+        113.0,
+        170.0,
+        225.0
+      ],
+      [
+        236.0,
+        231.0,
+        43.0
+      ],
+      [
+        104.0,
+        107.0,
+        114.0
+      ],
+      [
+        124.0,
+        204.0,
+        45.0
+      ],
+      [
+        110.0,
+        171.0,
+        226.0
+      ],
+      [
+        103.0,
+        106.0,
+        111.0
+      ],
+      [
+        114.0,
+        169.0,
+        222.0
+      ],
+      [
+        110.0,
+        171.0,
+        222.0
+      ],
+      [
+        125.0,
+        204.0,
+        49.0
+      ],
+      [
+        240.0,
+        232.0,
+        44.0
+      ]
+    ],
+    "ambiguous_colors": 0,
+    "ambiguous_color_details": [],
+    "maximum_recovery_band_px": 8,
+    "rule": "local nearest visible fill/background labels inside a bounded stroke band; frame ink and same-color ambiguity are not extrapolated"
+  },
+  "frame_strokes": {
+    "columns": [
+      3,
+      4,
+      5,
+      1427,
+      1428,
+      1429
+    ],
+    "rows": [
+      3,
+      4,
+      584,
+      585,
+      586
+    ],
+    "pixel_count": 10274,
+    "rule": "long frame strokes supported by original dark pixels; no blanket column removal"
+  },
+  "frame_contacts_require_review": true,
+  "point_position_rule": "subpixel zero crossing of local sediment/background distances; centered between visible labels",
+  "fault_junction_rule": "extend each adjacent normal trace separately; cap fault trace only when both fits are locally supported within 4 px",
+  "fault_junctions": [
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          104.65925212568611,
+          99.0
+        ],
+        [
+          108.08424714016067,
+          133.0
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            104.4353183649263,
+            98.5565038151479
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 0.4968251152934933
+        },
+        {
+          "point_px": [
+            107.82483000885716,
+            132.2655787008985
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 0.7788914510942425
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.22301488167278255,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          205.91575285983933,
+          213.0
+        ],
+        [
+          209.0,
+          235.00061584827176
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            206.29714621353494,
+            213.1702657603445
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 0.4176736996614471
+        },
+        {
+          "point_px": [
+            209.00652337499224,
+            236.19378877142202
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 1.1931907554788628
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.2184257928679472,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          249.91575285983933,
+          240.0
+        ],
+        [
+          256.0,
+          291.00061584827176
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            249.4363119054499,
+            238.96713477933955
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 1.1387160281632138
+        },
+        {
+          "point_px": [
+            256.583714221655,
+            294.00004540821794
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 3.0556995889061507
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.20145136629535773,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          294.9157528598393,
+          294.0
+        ],
+        [
+          296.0,
+          303.00061584827176
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            294.32202845115467,
+            292.4860983695124
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 1.6261632206703625
+        },
+        {
+          "point_px": [
+            296.3942851694339,
+            305.40551457405536
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 2.4370060886487486
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.18954529990210842,
+      "not_applied_reason": "extension_conflicts_with_region"
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          506.80400170758503,
+          332.0
+        ],
+        [
+          515.195998292415,
+          307.0
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            505.6301070493027,
+            334.5628023880604
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 2.8188623146567204
+        },
+        {
+          "point_px": [
+            516.7116107094307,
+            303.85306073242987
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 3.4928938936628398
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.1361696831828859,
+      "not_applied_reason": "extension_conflicts_with_region"
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          712.9157528598394,
+          343.0
+        ],
+        [
+          720.0,
+          403.00061584827176
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            712.4065701661227,
+            342.43219515723115
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 0.7626725083889493
+        },
+        {
+          "point_px": [
+            720.305424948725,
+            404.99744943825124
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 2.020056629249281
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.21729337756206207,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          799.5,
+          425.0
+        ],
+        [
+          804.0,
+          453.00061584827176
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            799.3283296253325,
+            423.373365674068
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 1.6356680432895772
+        },
+        {
+          "point_px": [
+            804.5229906643199,
+            455.75242261836627
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 2.8010640362019026
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.19617569833692783,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          841.9157528598394,
+          457.0
+        ],
+        [
+          844.0,
+          472.00029944553955
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            841.3840817295087,
+            455.510058996859
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 1.5819602977533442
+        },
+        {
+          "point_px": [
+            844.6715687668174,
+            474.1390505724056
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 2.2417093904508243
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.18648878724166776,
+      "not_applied_reason": "extension_conflicts_with_region"
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          875.9157528598394,
+          472.0
+        ],
+        [
+          879.0,
+          489.00061584827176
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            875.7572528341556,
+            470.6134472519838
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 1.3955825956112378
+        },
+        {
+          "point_px": [
+            879.2138040938129,
+            491.316086162914
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 2.325320401261007
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.18815735173917328,
+      "not_applied_reason": "extension_conflicts_with_region"
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          958.9157528598394,
+          494.0
+        ],
+        [
+          960.0,
+          501.00061584827176
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            958.266803277008,
+            492.75386869586475
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 1.4049835544243388
+        },
+        {
+          "point_px": [
+            961.2175719848826,
+            504.26467076841965
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 3.483753157172969
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.13680996083853927,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          1046.804001707585,
+          499.0
+        ],
+        [
+          1049.0,
+          511.00061584827176
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            1046.3563494908205,
+            497.5199304288763
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 1.5462853690507539
+        },
+        {
+          "point_px": [
+            1049.066890625049,
+            513.1466278046164
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 2.147054184806143
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.17173388785762833,
+      "not_applied_reason": "extension_conflicts_with_region"
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          1161.9157528598394,
+          497.0
+        ],
+        [
+          1162.5,
+          490.0
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            1161.9756957240647,
+            497.3116512341158
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 0.3173635749380246
+        },
+        {
+          "point_px": [
+            1162.075138267095,
+            487.8679791769541
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 2.173941186414245
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.022498482187716176,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          1221.0,
+          467.00016511150403
+        ],
+        [
+          1222.0000499974988,
+          457.0
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            1221.773572418785,
+            467.19108037959415
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 0.7967828604424931
+        },
+        {
+          "point_px": [
+            1222.1801181294022,
+            455.11596101759966
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 1.8926244792169713
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.12291450831665807,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          1249.0,
+          449.00061584827176
+        ],
+        [
+          1250.0000499974988,
+          435.0
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            1248.4608194907544,
+            450.7292478156664
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 1.8107689251389767
+        },
+        {
+          "point_px": [
+            1250.336873592191,
+            432.4403349050671
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 2.581731111513979
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.15347815093382317,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          1280.9157528598394,
+          425.0
+        ],
+        [
+          1281.0000499974988,
+          411.0
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            1281.0000361010646,
+            426.41325895451786
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 1.4157699450392116
+        },
+        {
+          "point_px": [
+            1281.0000568957764,
+            410.33234882544286
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 0.6676511745927731
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 1.1835021323140711e-05,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          1306.9157528598394,
+          399.0
+        ],
+        [
+          1307.3407478743138,
+          391.0
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            1306.9821573411357,
+            398.9600747799983
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 0.07748276149194916
+        },
+        {
+          "point_px": [
+            1307.0633566684903,
+            388.7140819398494
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 2.302686965002176
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.02222321715663123,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          1354.0,
+          373.00061584827176
+        ],
+        [
+          1351.5,
+          344.0
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            1353.9650283114934,
+            373.86974819351883
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 0.8698356468619066
+        },
+        {
+          "point_px": [
+            1351.3106786776666,
+            343.56596474730844
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 0.47352841907227844
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.22326319751118232,
+      "applied": true
+    },
+    {
+      "path_index": 0,
+      "original_endpoints_px": [
+        [
+          1377.9157528598394,
+          332.0
+        ],
+        [
+          1423.0842471401606,
+          27.0
+        ]
+      ],
+      "endpoints": [
+        {
+          "point_px": [
+            1378.3231640760375,
+            332.34176485994715
+          ],
+          "accepted": true,
+          "reason": null,
+          "shift_px": 0.531777320481765
+        },
+        {
+          "point_px": [
+            1423.0842471401606,
+            27.0
+          ],
+          "accepted": false,
+          "reason": "normal_trace_fit_insufficient",
+          "shift_px": null
+        }
+      ],
+      "maximum_shift_px": 4.0,
+      "fault_fit_residual_px": 0.2681367772632659
+    }
+  ],
+  "constrained_fault_count": 12,
+  "micro_bend_cleanup": {
+    "tolerance_px": 1.5,
+    "all_sources_scanned": 25,
+    "junction_and_visible_tip_maximum_shift_px": 4.0,
+    "simplified_arc_count": 36,
+    "aligned_visible_tip_count": 1,
+    "collapsed_junction_step_count": 0,
+    "visible_tip_adjustments": [
+      {
+        "before_px": [
+          1426.0,
+          23.000099989998475
+        ],
+        "after_px": [
+          1423.717048186907,
+          22.737445226396872
+        ]
+      }
+    ],
+    "removed_vertex_count": 1556,
+    "rule": "bounded finite-segment simplification near ink/frame evidence; preserve existing junction endpoints and larger bends; never bridge frame ink"
+  },
+  "limits": [
+    "Filled or densely marked sections against a uniform background only.",
+    "Occluded or color-ambiguous corners still require review; no promise to retain all native fault tips.",
+    "No fixed sediment hue; background appearance and geometry still affect the estimate.",
+    "The target is the interface bordering bottom-connected background, not a per-column maximum."
+  ]
+}

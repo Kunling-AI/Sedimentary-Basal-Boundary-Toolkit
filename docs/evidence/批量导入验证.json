@@ -1,0 +1,24 @@
+{
+  "build": "20261025-toolkit-batch-v2",
+  "automated_checks": 15,
+  "automated_passed": true,
+  "real_browser_zip_upload": true,
+  "pdf_count": 1,
+  "image_count": 2,
+  "completed_tasks": 2,
+  "download_matches_generated_zip": true,
+  "tables": [
+    {
+      "archive_path": "0001_profile_01/Yu2026_Fig9e_Fig9_end_Liulang_Fm_restored_basement_x_normalized.csv",
+      "columns": 16,
+      "points": 1385
+    },
+    {
+      "archive_path": "0002_profile_02/Yu2026_Fig9e_Fig9_end_Liulang_Fm_restored_basement_x_normalized.csv",
+      "columns": 16,
+      "points": 1385
+    }
+  ],
+  "limits_tested": "1000-file metadata; bounded upload/recovery, ZIP path checks, failed continuation and retry tests",
+  "accuracy_note": "Two copies of one known image test batch isolation and workflow, not general geological accuracy."
+}

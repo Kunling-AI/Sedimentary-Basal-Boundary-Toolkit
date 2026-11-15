@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:8878",
+  "job_id": "20261018_110131_49eaaec3",
+  "revision": "20261018-micro-bends",
+  "actual_two_file_http_upload": "passed",
+  "successful_sections": 6,
+  "point_count": 8277,
+  "constrained_faults": 59,
+  "same_geometry_as_delivered_result": true,
+  "csv_and_review_reason_export": "passed",
+  "demo_updated": true,
+  "browser_visual_check": "not completed; PNGs viewed and UI events checked in JS VM"
+}

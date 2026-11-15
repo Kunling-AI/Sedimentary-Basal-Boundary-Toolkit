@@ -1,0 +1,14 @@
+{
+  "frame_px": [
+    3,
+    3,
+    1421,
+    563
+  ],
+  "guard_half_width_px": 3.0,
+  "excluded_segments": [],
+  "nearby_internal_segments_rejected": 0,
+  "rejected_internal_segments": [],
+  "mode": "detected_frame_ink",
+  "rule": "Automatic raster excludes only detected frame ink; generic masks retain the declared guard band. No extrapolation behind occluding frame ink."
+}

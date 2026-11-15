@@ -1,0 +1,26 @@
+{
+  "csv_count": 6,
+  "total_rows": 8277,
+  "fields_per_file": 16,
+  "same_physical_profile_id": "Fig9",
+  "horizon_name": "T80",
+  "horizon_type": "restored_basement",
+  "depth_available_panels": [
+    "Fig9e",
+    "Fig9d",
+    "Fig9c",
+    "Fig9b"
+  ],
+  "depth_missing_panels": [
+    "Fig9f",
+    "Fig9a"
+  ],
+  "horizontal_normalized_panels": [
+    "Fig9f"
+  ],
+  "geographic_coordinates": "blank; no reliable navigation",
+  "content_verified_against_graph": true,
+  "output": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\各剖面点坐标表.zip",
+  "metadata_evidence": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\论文元数据核实记录.json",
+  "summary_checked_at": "2026-10-19T15:54:40+08:00"
+}

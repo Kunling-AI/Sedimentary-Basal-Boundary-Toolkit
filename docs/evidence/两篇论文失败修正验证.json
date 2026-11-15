@@ -1,0 +1,212 @@
+{
+  "batch_id": "b_20261101_110325_d341fdb0aa74",
+  "build": "20261101-pdf-layout-v6",
+  "reports": [
+    {
+      "language": "en",
+      "task_status": "done",
+      "job_id": "b_20261101_110325_d341fdb0aa74_t_774e6bbdba1ed67d_a1",
+      "figures": 3,
+      "sections": 24,
+      "success": 24,
+      "candidate_points": 37299,
+      "pending_connections": 5089,
+      "csv_tables": [
+        {
+          "section": "section_01",
+          "rows": 1175,
+          "columns": 16
+        },
+        {
+          "section": "section_02",
+          "rows": 1215,
+          "columns": 16
+        },
+        {
+          "section": "section_03",
+          "rows": 1270,
+          "columns": 16
+        },
+        {
+          "section": "section_04",
+          "rows": 1256,
+          "columns": 16
+        },
+        {
+          "section": "section_05",
+          "rows": 1377,
+          "columns": 16
+        },
+        {
+          "section": "section_06",
+          "rows": 1190,
+          "columns": 16
+        },
+        {
+          "section": "section_07",
+          "rows": 913,
+          "columns": 16
+        },
+        {
+          "section": "section_08",
+          "rows": 762,
+          "columns": 16
+        },
+        {
+          "section": "section_09",
+          "rows": 1598,
+          "columns": 16
+        },
+        {
+          "section": "section_10",
+          "rows": 1632,
+          "columns": 16
+        },
+        {
+          "section": "section_11",
+          "rows": 1798,
+          "columns": 16
+        },
+        {
+          "section": "section_12",
+          "rows": 4056,
+          "columns": 16
+        },
+        {
+          "section": "section_13",
+          "rows": 1499,
+          "columns": 16
+        },
+        {
+          "section": "section_14",
+          "rows": 2822,
+          "columns": 16
+        },
+        {
+          "section": "section_15",
+          "rows": 2229,
+          "columns": 16
+        },
+        {
+          "section": "section_16",
+          "rows": 742,
+          "columns": 16
+        },
+        {
+          "section": "section_17",
+          "rows": 1134,
+          "columns": 16
+        },
+        {
+          "section": "section_18",
+          "rows": 2717,
+          "columns": 16
+        },
+        {
+          "section": "section_19",
+          "rows": 1064,
+          "columns": 16
+        },
+        {
+          "section": "section_20",
+          "rows": 2195,
+          "columns": 16
+        },
+        {
+          "section": "section_21",
+          "rows": 1040,
+          "columns": 16
+        },
+        {
+          "section": "section_22",
+          "rows": 1717,
+          "columns": 16
+        },
+        {
+          "section": "section_23",
+          "rows": 1277,
+          "columns": 16
+        },
+        {
+          "section": "section_24",
+          "rows": 621,
+          "columns": 16
+        }
+      ],
+      "failures": []
+    },
+    {
+      "language": "cn",
+      "task_status": "partial",
+      "job_id": "b_20261101_110325_d341fdb0aa74_t_f5789236638c6e13_a1",
+      "figures": 2,
+      "sections": 8,
+      "success": 7,
+      "candidate_points": 15532,
+      "pending_connections": 1444,
+      "csv_tables": [
+        {
+          "section": "section_01",
+          "rows": 1384,
+          "columns": 16
+        },
+        {
+          "section": "section_02",
+          "rows": 1633,
+          "columns": 16
+        },
+        {
+          "section": "section_03",
+          "rows": 2308,
+          "columns": 16
+        },
+        {
+          "section": "section_05",
+          "rows": 1679,
+          "columns": 16
+        },
+        {
+          "section": "section_06",
+          "rows": 3101,
+          "columns": 16
+        },
+        {
+          "section": "section_07",
+          "rows": 2627,
+          "columns": 16
+        },
+        {
+          "section": "section_08",
+          "rows": 2800,
+          "columns": 16
+        }
+      ],
+      "failures": [
+        {
+          "id": "section_04",
+          "name": "Fig8 · 第8页 · 剖面4",
+          "status": "failed",
+          "reason": "ValueError: 自动沉积区面积异常；请在底界下方保留空白，或改用手动区域标识。",
+          "source_pdf_page": 8,
+          "source_figure_id": "Fig8"
+        }
+      ]
+    }
+  ],
+  "validation_date": "2026-11-01",
+  "automatic_checks": 20,
+  "pdf_regression_cases": 14,
+  "original_failed_batches": [
+    "b_20261101_103847_0e63817be32e",
+    "b_20261101_104229_15fe0cdc8e18"
+  ],
+  "old_results_preserved": true,
+  "external_model_called": false,
+  "overlay_contact_sheets_viewed": true,
+  "limitations": [
+    "31/32表示生成候选表，不表示全部底界、交点、连接或地质含义正确。",
+    "英文候选有5089条待确认连接，中文候选有1444条；需要检查红色位置。",
+    "中文Fig8第4条可见沉积区很薄，区域准备仍失败，保留失败原因。",
+    "未知论文身份、剖面、层位和尺度不套用Yu2026；无依据坐标留空。"
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "build": "20261101-joint-navigation-v7",
+  "validation_date": "2026-11-01",
+  "automatic_checks_passed": 21,
+  "new_joint_integration_cases": 8,
+  "actual_batch_id": "b_20261101_110325_d341fdb0aa74",
+  "actual_joint_table_count": 31,
+  "actual_joint_archive": "downloads/joint_11_567018452596.zip",
+  "tables": [
+    {
+      "file": "0001_论文2_英文恢复剖面/section_01/paper_82e7d789e3_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1175,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_02/paper_82e7d789e3_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1215,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_03/paper_82e7d789e3_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1270,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_04/paper_82e7d789e3_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1256,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_05/paper_82e7d789e3_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1377,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_06/paper_82e7d789e3_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1190,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_07/paper_82e7d789e3_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 913,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_08/paper_82e7d789e3_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 762,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_09/paper_82e7d789e3_Fig10_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1598,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_10/paper_82e7d789e3_Fig10_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1632,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_11/paper_82e7d789e3_Fig10_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1798,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_12/paper_82e7d789e3_Fig10_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 4056,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_13/paper_82e7d789e3_Fig10_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1499,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_14/paper_82e7d789e3_Fig10_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 2822,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_15/paper_82e7d789e3_Fig10_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 2229,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_16/paper_82e7d789e3_Fig10_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 742,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_17/paper_82e7d789e3_Fig11_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1134,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_18/paper_82e7d789e3_Fig11_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 2717,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_19/paper_82e7d789e3_Fig11_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1064,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_20/paper_82e7d789e3_Fig11_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 2195,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_21/paper_82e7d789e3_Fig11_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1040,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_22/paper_82e7d789e3_Fig11_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1717,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_23/paper_82e7d789e3_Fig11_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1277,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0001_论文2_英文恢复剖面/section_24/paper_82e7d789e3_Fig11_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 621,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0002_论文_中文恢复剖面/section_01/paper_129c7b95e7_Fig8_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1384,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0002_论文_中文恢复剖面/section_02/paper_129c7b95e7_Fig8_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1633,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0002_论文_中文恢复剖面/section_03/paper_129c7b95e7_Fig8_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 2308,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0002_论文_中文恢复剖面/section_05/paper_129c7b95e7_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 1679,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0002_论文_中文恢复剖面/section_06/paper_129c7b95e7_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 3101,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0002_论文_中文恢复剖面/section_07/paper_129c7b95e7_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 2627,
+      "origin_status": "not_located"
+    },
+    {
+      "file": "0002_论文_中文恢复剖面/section_08/paper_129c7b95e7_Fig9_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+      "columns": 18,
+      "rows": 2800,
+      "origin_status": "not_located"
+    }
+  ],
+  "actual_origin_coordinates_generated": false,
+  "synthetic_coordinates_used_only_in_tests": true,
+  "original_16_column_tables_preserved": true,
+  "per_node_geographic_coordinates_not_replaced": true,
+  "task_bound_inline_navigation_verified_in_browser": true,
+  "unknown_profile_groups_separated_in_browser": [
+    "Fig9",
+    "Fig10",
+    "Fig11"
+  ],
+  "user_confirmed_turn_definition": "published_survey_route_turns",
+  "limits": [
+    "实际论文尚无经核实的定位记录，新列留空并标记not_located。",
+    "路线点需在位置图上点选、可靠地理控制和方向依据核对；没有宣称任意论文全自动定位。",
+    "联合表基于后台保存的提取点；仅浏览器内拖动未写回的修改不自动合并。"
+  ]
+}

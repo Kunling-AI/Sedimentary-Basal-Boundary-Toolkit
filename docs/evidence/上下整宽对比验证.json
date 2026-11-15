@@ -1,0 +1,16 @@
+{
+  "build": "20261101-vertical-comparison-v10",
+  "layout": "vertical",
+  "source_size": [
+    955,
+    196
+  ],
+  "comparison_size": [
+    955,
+    448
+  ],
+  "source_pixels_preserved": true,
+  "overlay_pixels_preserved": true,
+  "checks": "5 profile artifact checks and existing profiles/PDF/bulk UI suites passed",
+  "storage_path": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\profile_results\\b_20261101_110325_d341fdb0aa74_t_774e6bbdba1ed67d_a1\\baef8cb25cb0ab64\\section_01"
+}

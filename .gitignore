@@ -216,3 +216,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local toolkit state and credentials
+runtime/
+.codex/
+tmp/
+.env*
+*.key
+*.pem
+*.dpapi
+*.db
+*.sqlite
+*.sqlite3

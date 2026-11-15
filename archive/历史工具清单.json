@@ -1,0 +1,842 @@
+[
+  {
+    "path": "archive/history_tools/iterations/work/add_auto_ui.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\add_auto_ui.py",
+    "category": "iterations",
+    "sha256": "7f34eb778063c34ce44206fda02f264e22b31f8c75c541d309151681673d3c0e",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/app_ui_check.js",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\app_ui_check.js",
+    "category": "iterations",
+    "sha256": "cf5fd883a0c336af9f2515f228b3ed5eb71557fe37cba4f9bce1384179988eb7",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/audit_bottom_endpoints.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\audit_bottom_endpoints.py",
+    "category": "checks",
+    "sha256": "1de77b364258ae66215aa552d2b9bea50ab30a9c60bcb6fcfdc5a20a35dd4407",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/bottom_up_review_check.js",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\bottom_up_review_check.js",
+    "category": "iterations",
+    "sha256": "7b95f94269b675ae6199b5417e062252794f2b0b20329b1987864a8d2f5af9a1",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/build_output_catalog.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\build_output_catalog.py",
+    "category": "packaging",
+    "sha256": "aa4994a2a57d2240e729cba7d1eaf35422feaa67bb6fc0264a365d27c8d5ef1f",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/build_point_tables.mjs",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\build_point_tables.mjs",
+    "category": "packaging",
+    "sha256": "2aecb32f83e6e0246d889dba1879e1cb4548a30436d44c4e0f43723ff4dea085",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/build_toolkit.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\build_toolkit.py",
+    "category": "packaging",
+    "sha256": "87e4552e05fa1eec4a511f667e4bba78e67e2abe2a759c824180878442309978",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/check_centered_junctions.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\check_centered_junctions.py",
+    "category": "checks",
+    "sha256": "8b6d22276c7d6beb7c23b1efde31338eeeff7c9b5c7280d2b6e194b4e7890203",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/check_circled_corner.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\check_circled_corner.py",
+    "category": "checks",
+    "sha256": "ce81a32ce7972c5cc14ab1f3daaac4312b3470219ff2f1fabbe9e6da47bb5cac",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/check_fault_refinement.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\check_fault_refinement.py",
+    "category": "checks",
+    "sha256": "326136a5f6903ae86aebdf1b33f3eadf57b2ddb4f3cbb471c40deb9c39c15e1e",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/check_literature_web.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\check_literature_web.py",
+    "category": "checks",
+    "sha256": "62aaa58ab35c1ddccd0f89b8e8a14ba795882ff5a8d912f1e26151fcd8e587d6",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/check_micro_bends.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\check_micro_bends.py",
+    "category": "checks",
+    "sha256": "be9c1b3801be5a15dd5901446e86d5efa1eed36d68fe4895e2e88f78bd8b6766",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/check_output_catalog_web.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\check_output_catalog_web.py",
+    "category": "checks",
+    "sha256": "13206e24f45c2c4d4b527cb1cbe9fff1c5e91ac2b5492d1fb2530d52ad7ba590",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/classify_boundary.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\classify_boundary.py",
+    "category": "iterations",
+    "sha256": "f59d0093385367ed06155727e3b1ecf327b0d321194681eef7793ed6555bbeb0",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/collect_auto_release.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\collect_auto_release.py",
+    "category": "packaging",
+    "sha256": "dcd8504c92a8ba34ea87e059d76b4ef719526df1ee42a362a6237371b998ed19",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/compare_cleanup_radius.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\compare_cleanup_radius.py",
+    "category": "analysis",
+    "sha256": "11f9d543a7dc0a35e812259bd73829b905b91179956a01e343dafab57275d097",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/compare_frame_nodes.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\compare_frame_nodes.py",
+    "category": "analysis",
+    "sha256": "a5e28f1b9372a646c7e6a458794dcbf2950dea8d5967028c1efb7d91c470b0f1",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/context_ocr.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\context_ocr.py",
+    "category": "analysis",
+    "sha256": "b94805455fddc7296d8a2adb8c8c3b46ae1296a47ac2c31582c49d4460500e38",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/debug_panel_a.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\debug_panel_a.py",
+    "category": "analysis",
+    "sha256": "2a641fa1bbb3a770af9b71404b213a83c1a748cdea0641a4e560079cd6bf8864",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/document_centered_junctions.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\document_centered_junctions.py",
+    "category": "iterations",
+    "sha256": "eb416cb57c2af46aa37ab786c1411cd9d03609ef60a09a04fd35944bcdff8ddb",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/document_fault_edge.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\document_fault_edge.py",
+    "category": "iterations",
+    "sha256": "fcef7b945c1701b9a6a648b7fa28631efab104deeec9918003746e7567d69c09",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/document_literature_metadata.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\document_literature_metadata.py",
+    "category": "iterations",
+    "sha256": "b29ed0d1d59f08ac14f05f6003ed4aedb2f2db56b8ee9f349ee06d9bcfe4a62f",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/document_micro_bends.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\document_micro_bends.py",
+    "category": "iterations",
+    "sha256": "69a24ce21b99887d8b4d8ce5a94d45f5954670527496376a9f4b4f0bb54ea80b",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/document_service_fix.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\document_service_fix.py",
+    "category": "iterations",
+    "sha256": "a8ccd03c01f310e028db258b5f29b28dd739515f5f46bc2ac1bcca574dcc1461",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/document_table_contract.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\document_table_contract.py",
+    "category": "iterations",
+    "sha256": "1beb93d8b542446d77e3d0cc78c43e9432d0f5ac6963a88960cf3f4437bb7ef8",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/document_toolkit.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\document_toolkit.py",
+    "category": "iterations",
+    "sha256": "01a38e61af97fb2bb7006989d872fc9d47ff2681af55f4163e8273edb0a476cd",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/explore_bottom_up.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\explore_bottom_up.py",
+    "category": "analysis",
+    "sha256": "d099d54d78aa936e46317c18f4c63dc559ea8b6bed81a6094e07c169ea7d0367",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/finalize_auto_ui.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\finalize_auto_ui.py",
+    "category": "iterations",
+    "sha256": "fe5b9d946f1ee25187f022c1519d5ed82b1b898efe9eb84036b871225686e90f",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/finalize_code_delivery.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\finalize_code_delivery.py",
+    "category": "iterations",
+    "sha256": "56abcc12b158c4c8f40189ee1641e38fdbc37b5a19df45105beda1efadc3c835",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/finalize_fault_edge.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\finalize_fault_edge.py",
+    "category": "iterations",
+    "sha256": "284b33fb78c91f50e698758224f150728d3d6090e3ae11bcb6d9c68423022d38",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/finalize_literature_delivery.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\finalize_literature_delivery.py",
+    "category": "iterations",
+    "sha256": "a0506241732ead9dc5d118ddc157b7e3b531c50e030f35022060813cba7e8a8a",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/finalize_v2_review.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\finalize_v2_review.py",
+    "category": "iterations",
+    "sha256": "b3d021e26cd1831e17f12dfed49324985b5664be3f24b56e8a6c428269a7919a",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/finish_bottom_up.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\finish_bottom_up.py",
+    "category": "iterations",
+    "sha256": "93662944b4f5de7b4ee8a957c3c5227e887287fe04acc82c570ce1b32696681b",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/fix_literature_metadata.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\fix_literature_metadata.py",
+    "category": "iterations",
+    "sha256": "9f995f60fe2bb07c5a3fe39b98cb5a65dec2c4ca38182946d2b3696d3dda3756",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/fix_point_table_delivery.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\fix_point_table_delivery.py",
+    "category": "iterations",
+    "sha256": "9e0a4893d8555abffdd2811619b751ca242881d6c8d67d5a27fc1980621ce826",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/fix_service_sync.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\fix_service_sync.py",
+    "category": "iterations",
+    "sha256": "157ca5247533d7d013b15c0300f3e2b2653605a1c68bd6b9c0b13d01f2f1eb0c",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/inspect_frame.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\inspect_frame.py",
+    "category": "analysis",
+    "sha256": "a093f2b01bec53a33162248d676916efcd49884c83e51e6f556e7071087e990a",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/inspect_vectors.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\inspect_vectors.py",
+    "category": "analysis",
+    "sha256": "d7986dede435f3efd1aac7a9da631c7b11aacbb7da708ca9930ae671ebd07ef7",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/install_v2_skill.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\install_v2_skill.py",
+    "category": "iterations",
+    "sha256": "76d57bc9fc3667fde1e754b850e408de11e3f2fcc643ae06c69cdb394dbb3e19",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/integrate_toolkit.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\integrate_toolkit.py",
+    "category": "iterations",
+    "sha256": "11e5ba3038db0c2da0afc4d4b09eb167a79c5b90bff5d28f56ff76574fb4b72f",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/keep_two_processing_modes.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\keep_two_processing_modes.py",
+    "category": "iterations",
+    "sha256": "bda9cc4d339dd91000b8279655eb5e494e0afafb90d2185c5d20ee6218e4a953",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/locate_circled_point.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\locate_circled_point.py",
+    "category": "analysis",
+    "sha256": "674a9cee831f82a886a7d5849010af3495f4572a2d267ed78701c48800ca99fd",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/locate_hook_examples.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\locate_hook_examples.py",
+    "category": "analysis",
+    "sha256": "b189b98edc17ec1532c1223728c91052cede87e0c06bb407c2cc5e838676ab35",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/make_frame_review.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\make_frame_review.py",
+    "category": "iterations",
+    "sha256": "233118b4ee3efa262794a4267fbec785f4108f22790fb6992f03fe00d4631bda",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/organize_code_delivery.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\organize_code_delivery.py",
+    "category": "packaging",
+    "sha256": "ee67bcea7d68b5c2aae7f7b4ef108e67bb0607ff86149e7d8aa26f8ccc704af8",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/package_local_app.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\package_local_app.py",
+    "category": "packaging",
+    "sha256": "fbf74ab9b4602fb291439f7b112e5f185e4d4cc89384c3157308072637cc2a47",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/package_v2_release.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\package_v2_release.py",
+    "category": "packaging",
+    "sha256": "0fb8725bef060df410aa9b61602a80d326f5cde47c083ed9141cc5e3ac2ffbf2",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/prepare_local_app.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\prepare_local_app.py",
+    "category": "packaging",
+    "sha256": "caffffe70340b90d91f34f3bfc5e1160bfe2f98b436d0336a5ea24f7a0bfaaf6",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/prepare_point_table_delivery.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\prepare_point_table_delivery.py",
+    "category": "packaging",
+    "sha256": "01bf0687cbe834f4b0fcd615360ca510f0226458c65797ff75075958bcb5bed5",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/prepare_v2_release.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\prepare_v2_release.py",
+    "category": "packaging",
+    "sha256": "289e1954f6f4115d0d7152d938e1760657531e4d54b18659ae97530527cdac03",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/prepare_v3_docs.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\prepare_v3_docs.py",
+    "category": "packaging",
+    "sha256": "17f3a0c600e44321e23be7e78d937e842fe23ee7c5146879060c507d335464be",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/probe_frame.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\probe_frame.py",
+    "category": "analysis",
+    "sha256": "afe71b00764ce07c6429ceafe831b52835b28bdd0d208bbd2689efc9f476801f",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/release_centered_junctions.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\release_centered_junctions.py",
+    "category": "iterations",
+    "sha256": "ef6953dfd533e3b2ddcc5483be139928d45cd7fc46f2254a036ba73fc76c3d58",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/release_fault_edge.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\release_fault_edge.py",
+    "category": "iterations",
+    "sha256": "8c0090680bb3ab5d39da33bc414d1259b94c2a0359d6871ab6572582cdb8232b",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/release_micro_bends.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\release_micro_bends.py",
+    "category": "iterations",
+    "sha256": "227a3e62f1758687d7537f6052b92336a063fca680ae6923c472513f1ccf67c3",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/render_user_hook_comparison.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\render_user_hook_comparison.py",
+    "category": "iterations",
+    "sha256": "29ac6480959e279f127ff5912de1fa4e8b5177d541cddb0da0fd72051cb8ff15",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/replace_corner_refinement.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\replace_corner_refinement.py",
+    "category": "iterations",
+    "sha256": "74cacf492500aec3ffe8f33b0acfb3b43a8156f5e55b0d7f14a8de07d8aa8b03",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/review_check.js",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\review_check.js",
+    "category": "iterations",
+    "sha256": "ec510f792af3e0db4b1d83894fac105226e9aa37d4f6e827aa1a8266349776d2",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/save_corner_check.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\save_corner_check.py",
+    "category": "iterations",
+    "sha256": "0dce81fb96fdb932238c6c5db8cfbb80d8e0d9746c281bb3f6778e09f688c481",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/packaging/work/setup_agent_package.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\setup_agent_package.py",
+    "category": "packaging",
+    "sha256": "bbcdf8a9251c8599f1f25d906240bdcc3d78c7d80790c48d69cb8d70669e46ce",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/simplify_auto_entry.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\simplify_auto_entry.py",
+    "category": "iterations",
+    "sha256": "91310e580dd7348cebefba09c213151abf7e35abc04451c67efd414343d0e08c",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_agent_runner.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_agent_runner.py",
+    "category": "checks",
+    "sha256": "3201df3c5d68b4de4cd6dbec5b1d1cfc83b67b7201fe8ad18cc2829bd2a49bfe",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_app_ui.cjs",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_app_ui.cjs",
+    "category": "checks",
+    "sha256": "ebc69102a1c04b4b886d588200f8b5cd62d7dbf09c9fd00601e07b41a10a7333",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_auto_fault_corners.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_auto_fault_corners.py",
+    "category": "checks",
+    "sha256": "d75fa4c593096b2043c62bf145931f086d0197d933bee98db8ad38a113dc2918",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_auto_paper_app.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_auto_paper_app.py",
+    "category": "checks",
+    "sha256": "0b96065f95b763e37f218ad0ab86e3dbc44d96c75a2a6e3fa6e268298b6e7a7a",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_auto_raster.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_auto_raster.py",
+    "category": "checks",
+    "sha256": "1a2cf2e7107d9edf8cbfac7a27d4e23ba260aab0d8e1cb25615f61745329941e",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_auto_ui.cjs",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_auto_ui.cjs",
+    "category": "checks",
+    "sha256": "e654c6849314701dacc64759d76de60715af997c1d140cd842ef0d2d5b0c9a70",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_bottom_up_review.cjs",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_bottom_up_review.cjs",
+    "category": "checks",
+    "sha256": "275a5e59d9899ea042070ab8fa794fe778516587161f4bb6f144afce4f777caa",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_centered_http.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_centered_http.py",
+    "category": "checks",
+    "sha256": "af392d12841b4206464367328552ad4083fbc7e670eecfbe6e0677cac35d864b",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_centered_junctions.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_centered_junctions.py",
+    "category": "checks",
+    "sha256": "d3dc5f045b50de7169e919b019e3f852a6a7f4180f4f35cc69d9bad4c1a73f7b",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_fault_edge_http.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_fault_edge_http.py",
+    "category": "checks",
+    "sha256": "d269a1a7c1221f0b596721483ac5b81ff0b2040d0a589e12d73dff6680007bab",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_frame_exclusion.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_frame_exclusion.py",
+    "category": "checks",
+    "sha256": "e743bc06d5bfc06af7b836bd915738a64b20a14969c61160a1d99bfc1977585b",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_local_app.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_local_app.py",
+    "category": "checks",
+    "sha256": "6cfb7bebdec9fab643b440d2218b5160be415b9ecf7ffb2292ad8ea1aa8d577c",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_manual_table_contract.cjs",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_manual_table_contract.cjs",
+    "category": "checks",
+    "sha256": "32b92c6274d449e5a08b49550e025519ccf4912646f130628044ea0c82ceec6a",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_micro_bend_http.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_micro_bend_http.py",
+    "category": "checks",
+    "sha256": "fb90c4b9aef3f9a3ed63d4029426bb000a57628c3209875089f68e58df3b54c9",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_micro_bends.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_micro_bends.py",
+    "category": "checks",
+    "sha256": "92a836698cd1e37736f842d6a3d8e10af6267be173125e02b453a09ca4811eec",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_ocr.ps1",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_ocr.ps1",
+    "category": "checks",
+    "sha256": "028f714a7619fe9eb7aca8198147f7f2b09bc39e617c707c72c76311e0b2c5da",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_output_catalog.cjs",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_output_catalog.cjs",
+    "category": "checks",
+    "sha256": "663b6ba3bb0b6ced9dd2bc86290b47f6b4815e41304bce361ef64354cd2f9c58",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_output_catalog.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_output_catalog.py",
+    "category": "checks",
+    "sha256": "000fdfeabb61ceed6a62c5336e38442334fea6e6d70631c5a39a9efb8ebaf0e9",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_pdf_preview.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_pdf_preview.py",
+    "category": "checks",
+    "sha256": "32f28478db7ce2bb31efd14d5ba8543a055456b8b4b4acf9d9ac849703c8f970",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_point_tables.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_point_tables.py",
+    "category": "checks",
+    "sha256": "fcbc82279cd9d112c3b5559ded57fada17c881ca602c3c0ea50e7af2d4590e61",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_review_csv_parity.cjs",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_review_csv_parity.cjs",
+    "category": "checks",
+    "sha256": "dcc2aadbf54506b6ee77bbc46547a809495e3f91d251c24be885c4ca28dfe245",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_review_logic.cjs",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_review_logic.cjs",
+    "category": "checks",
+    "sha256": "859325e6f19d5cb83f0d0487f83f71aed2f0cd7e9588cedf563b62589aaacb07",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_service_http.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_service_http.py",
+    "category": "checks",
+    "sha256": "54c6045849cdfca47a1d23228f31d58e788cdc449dd56d647f3fab6e63c8c09d",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_service_sync.cjs",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_service_sync.cjs",
+    "category": "checks",
+    "sha256": "0363f428856a10597369850df70a15d11fcc2a3d90714086c04c7811296c0cfd",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_split_and_calibration.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_split_and_calibration.py",
+    "category": "checks",
+    "sha256": "821907acf6f7325d2a086daf5ca171ccc9d72fc6ff79fa876e2e90b943a12cb5",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_v2_app_submission.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_v2_app_submission.py",
+    "category": "checks",
+    "sha256": "2ff3d73ee9bd0c593560541827e33b13136f9dc35e53db09de688b4dfc54d0d3",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_v3_routes.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_v3_routes.py",
+    "category": "checks",
+    "sha256": "76b9058059e996168332b11a17ad6dc46501bb9cf5ae330cb2f26a600c2902f5",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_validated_bottom.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_validated_bottom.py",
+    "category": "checks",
+    "sha256": "29fe56ac0f8f8496fdc0c8844850ce9af85b8e9e06148781904723125522ff54",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/test_validated_review.cjs",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\test_validated_review.cjs",
+    "category": "checks",
+    "sha256": "183833dd9566d8469b4fa9841394a9eb5c03f49c72e936cd692783fadc8d1441",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/try_axis_ocr.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\try_axis_ocr.py",
+    "category": "analysis",
+    "sha256": "4616eb5733d81be1bb099479eafa1784ec149b86b09aebfcb350a7434a3d5717",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/update_center_ui.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\update_center_ui.py",
+    "category": "iterations",
+    "sha256": "264f6ad552570428a4d459d65270fc00a66e5a1404e645b7d4a3b892d20692c5",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/update_connected_report.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\update_connected_report.py",
+    "category": "iterations",
+    "sha256": "0dffc90c8e9617aa03b4e3be3118bf42cc3c76458d4a3451206fe3f5634df9c4",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/update_continuous_html_export.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\update_continuous_html_export.py",
+    "category": "iterations",
+    "sha256": "840f3098da2c10ee256e35dc90815c5da02bc4d831d83fab16488fe3837b6265",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/update_frame_release.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\update_frame_release.py",
+    "category": "iterations",
+    "sha256": "7d3b9f8a7fbf143477226f193347c1390156bbc72fd9e7e8c8807c3754f25990",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/update_point_table_docs.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\update_point_table_docs.py",
+    "category": "iterations",
+    "sha256": "013cc20a0f7c2b19bf32f7f0d7a9402de3498f56705896f0c74499e1fa5340eb",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/update_point_table_ui.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\update_point_table_ui.py",
+    "category": "iterations",
+    "sha256": "50ba151d3f345afc1d14810e569f6454ead42cbb5d5643828f1f2f8f38dffc70",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/update_point_visibility.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\update_point_visibility.py",
+    "category": "iterations",
+    "sha256": "e2c7176c75b23078124451c67be0f2ea336962bb829e22808aa47f05a4d9554e",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/update_v2_docs.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\update_v2_docs.py",
+    "category": "iterations",
+    "sha256": "d9be3c423d7e59b2220145a37e58f9cd1944b4a8e3cbb82b71f4b91a8f0b693b",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/update_v2_ui.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\update_v2_ui.py",
+    "category": "iterations",
+    "sha256": "98e469e1fee98d0026b47220844d2e9dbac27a03369803711239aa5a2d421d80",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/update_v3_tests.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\update_v3_tests.py",
+    "category": "iterations",
+    "sha256": "d4ccae3e6be5d4d64a14c76e091bae47bf5bcf59f05b7bfbe7c2709bfcabaf18",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/validate_install_agent.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\validate_install_agent.py",
+    "category": "checks",
+    "sha256": "9c3f5da5bae7fba7f9514b10616710bf9d4f8a6d1f8ba6949b5b6584c4b39c92",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/verify_bottom_up.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\verify_bottom_up.py",
+    "category": "checks",
+    "sha256": "42219303026395d7fa1215c7379e4bb8621596752f9d65d101ecb05c5b51126e",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/verify_connected_boundary.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\verify_connected_boundary.py",
+    "category": "checks",
+    "sha256": "70c5d1b1a824dcec485a8727c1f3211beca5add070247b3a3d99bb1eaea53282",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/verify_point_table_delivery.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\verify_point_table_delivery.py",
+    "category": "checks",
+    "sha256": "0884ee290cf931d1e3886ea36f23a192102cc2ed85db6c79f8ec051055167ec4",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/checks/work/verify_v2_figure.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\verify_v2_figure.py",
+    "category": "checks",
+    "sha256": "ab592db4cd5a1e804dd76c3b843b71edb3e72eb4095b36e40e0296ce313f4f44",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/view_centered_results.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\view_centered_results.py",
+    "category": "analysis",
+    "sha256": "fba31823a31cdd61a9079191bf6b607c5baa4d25fcd15f889593e964e3019fc2",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/analysis/work/view_micro_bends.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\view_micro_bends.py",
+    "category": "analysis",
+    "sha256": "c52ea4975c64bddd9c65c69a371824bcbfe57050ec7afd6e142fec390ed1dcf5",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/work/write_corrected_report.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\write_corrected_report.py",
+    "category": "iterations",
+    "sha256": "363ebe8a2bc7b87cf384c90ce2a6a8d86007f52e0f1b6fb058be0a216120f007",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/outputs/auto_paper.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\auto_paper.py",
+    "category": "iterations",
+    "sha256": "5e2e73c81c9ba589fc0d38b7cd73cb3e4eaf2d1f216db26a30a4099d1301fb4b",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/outputs/auto_prepare.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\auto_prepare.py",
+    "category": "iterations",
+    "sha256": "886d1b52fecfa9f6c539948130cc32cc18c0b85d167414d7bbbdb274d3b96c7e",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/outputs/centerline_geometry.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\centerline_geometry.py",
+    "category": "iterations",
+    "sha256": "9b971a546f0bba8ccfff4ab225ad9a98ab3757fd5ca2fe552b7937d88455cef0",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/outputs/extract_bottom_up.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\extract_bottom_up.py",
+    "category": "iterations",
+    "sha256": "01434775c9b91c72c569dc686fd21df3a541c63d6bc3501935920c9c1dfdb8cf",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/outputs/extract_fig9e.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\extract_fig9e.py",
+    "category": "iterations",
+    "sha256": "d598e58d7c8b131aea48d4139f6488d15d4bdb8ff908a74cd1d655f27d0368ed",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/outputs/ocr_words.ps1",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\ocr_words.ps1",
+    "category": "iterations",
+    "sha256": "a009497a3885b9e5cff41c931936e081acd3c2de79cec3d6184d7ad42f00be0d",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/outputs/point_table.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\point_table.py",
+    "category": "iterations",
+    "sha256": "1a6c07d11d2fa8aaaaf6b4cd4317ac174bbe643b526b047ecdfc715ec0aed304",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/outputs/run_agent.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\run_agent.py",
+    "category": "iterations",
+    "sha256": "7e37168b72f0948bf89ff219551293b16a4e29afe51c2be9330febc0d6307665",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/outputs/validated_bottom.py",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\validated_bottom.py",
+    "category": "iterations",
+    "sha256": "5383d499e9e7005628e84f1d46da781f66e08d49c10d61ea655ebf80c5dd8771",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/outputs/打开对话成果总览.cmd",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\打开对话成果总览.cmd",
+    "category": "iterations",
+    "sha256": "46df2cfdd271f68a0114c337fc0a56bedb5b71fd6f4e8ecc7bdbf06f5eab72ce",
+    "status": "historical_do_not_run_as_current"
+  },
+  {
+    "path": "archive/history_tools/iterations/outputs/打开底界提取页面.cmd",
+    "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\打开底界提取页面.cmd",
+    "category": "iterations",
+    "sha256": "61475ce313ea39cff3d7b252ca76457f2cfb5d2210d4bd776630c8110f8ac580",
+    "status": "historical_do_not_run_as_current"
+  }
+]

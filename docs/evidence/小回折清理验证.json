@@ -1,0 +1,117 @@
+{
+  "revision": "20261018-micro-bends",
+  "sections": [
+    {
+      "section": "section_01",
+      "before_points": 1313,
+      "after_points": 1311,
+      "before_pending": 0,
+      "after_pending": 0,
+      "after_missing": 0,
+      "bounded_faults": 10,
+      "fault_candidates": 17
+    },
+    {
+      "section": "section_02",
+      "before_points": 1318,
+      "after_points": 1316,
+      "before_pending": 0,
+      "after_pending": 3,
+      "after_missing": 0,
+      "bounded_faults": 12,
+      "fault_candidates": 18,
+      "before_native_distance_px": {
+        "median": 0.3621130310911269,
+        "p95": 1.4800027047191178,
+        "max": 5.211594890538834
+      },
+      "before_endpoint_distance_px": {
+        "median": 1.1069365915695797,
+        "p95": 2.022303518108374,
+        "max": 2.538386694660811
+      },
+      "after_native_distance_px": {
+        "median": 0.4681337484939263,
+        "p95": 1.4640269452885866,
+        "max": 5.211594890538834
+      },
+      "after_endpoint_distance_px": {
+        "median": 1.163677545324409,
+        "p95": 2.069558187684301,
+        "max": 2.5128249190245318
+      }
+    },
+    {
+      "section": "section_03",
+      "before_points": 1327,
+      "after_points": 1322,
+      "before_pending": 0,
+      "after_pending": 2,
+      "after_missing": 0,
+      "bounded_faults": 14,
+      "fault_candidates": 17
+    },
+    {
+      "section": "section_04",
+      "before_points": 1455,
+      "after_points": 1450,
+      "before_pending": 2,
+      "after_pending": 2,
+      "after_missing": 0,
+      "bounded_faults": 12,
+      "fault_candidates": 18
+    },
+    {
+      "section": "section_05",
+      "before_points": 1430,
+      "after_points": 1429,
+      "before_pending": 0,
+      "after_pending": 0,
+      "after_missing": 0,
+      "bounded_faults": 5,
+      "fault_candidates": 11
+    },
+    {
+      "section": "section_06",
+      "before_points": 1448,
+      "after_points": 1449,
+      "before_pending": 0,
+      "after_pending": 2,
+      "after_missing": 0,
+      "bounded_faults": 6,
+      "fault_candidates": 11
+    }
+  ],
+  "point_count": 8277,
+  "pending_connections": 9,
+  "cleanup_totals": {
+    "all_sources_scanned": 124,
+    "simplified_arc_count": 234,
+    "aligned_visible_tip_count": 10,
+    "collapsed_junction_step_count": 5,
+    "removed_vertex_count": 9080
+  },
+  "adjusted_tip_sampling_rays": 20,
+  "review_reason_counts": {
+    "frame_contact": 8,
+    "thin_ink_near_interface": 861,
+    "extension_conflicts_with_region": 155,
+    "extension_exceeds_local_support": 8,
+    "normal_trace_fit_insufficient": 6,
+    "connection_unconfirmed": 17,
+    "fault_fit_unresolved": 6
+  },
+  "synthetic_checks": {
+    "pixel_hooks_removed": true,
+    "short_junction_bevel_collapsed": true,
+    "normal_and_reverse_throws_preserved": true,
+    "no_evidence_no_change": true,
+    "terminal_curl_straightened": true,
+    "frame_not_bridged": true
+  },
+  "visual_check": "Viewed all six final overlays, four standard enlarged crops and two screenshot-type comparisons.",
+  "accuracy_limit": "Geometric micro-bend suppression, not a claim of higher accuracy. Fig9e median distance to native reference changes from about 0.36 to 0.47 px; endpoint median from about 1.11 to 1.16 px.",
+  "tip_handling": "Visible tips can shift within 4 px; horizontal sampling range may shrink by a few pixels. These rays are explicitly recorded, not reported as unexplained or filled behind the frame.",
+  "raw_candidates": "Each panel retains auto_centerline_before_cleanup.json and micro_bend_cleanup_audit.json.",
+  "native_adapter": "Original vector adapter unchanged; no original source endpoint moved."
+}

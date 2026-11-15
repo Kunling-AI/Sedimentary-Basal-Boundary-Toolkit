@@ -1,0 +1,1567 @@
+{
+  "source_root": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付",
+  "collection_root": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集",
+  "copied_files": [
+    {
+      "path": ".gitignore",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\.gitignore",
+      "source_sha256": "b4c7f156bd010dd8a6dbbc5b39da5cc7df45fcece0e11667da498e31b3a835fd"
+    },
+    {
+      "path": "archive/comparisons/中心定位与断层约束对比.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\archive\\comparisons\\中心定位与断层约束对比.png",
+      "source_sha256": "102d3e20201f00538a8b9a9e970ccf57f4c59f801ae2bfa40786bf1a3ac13e81"
+    },
+    {
+      "path": "archive/comparisons/小回折清理前后对比.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\archive\\comparisons\\小回折清理前后对比.png",
+      "source_sha256": "bb28230e0ea6a41526419f7ab4425076a12b12dbf4504592af275c9c3496ccb5"
+    },
+    {
+      "path": "archive/comparisons/断层与边缘修正对比.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\archive\\comparisons\\断层与边缘修正对比.png",
+      "source_sha256": "7cc74fc25968ca785dc487b1b2bcd662f7bfd6756044d44a4de63caa42c109ca"
+    },
+    {
+      "path": "archive/README.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\archive\\README.md",
+      "source_sha256": "24358d6e10d78c402a961d35db190c70e658a3558a892f793c3490b93448dcc0"
+    },
+    {
+      "path": "archive/历史文件清单.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\archive\\历史文件清单.csv",
+      "source_sha256": "02758809880777925ff23c31fc0ea75adfefefbdb97ab378bf5346887471cd7d"
+    },
+    {
+      "path": "archive/原始技能说明.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\archive\\原始技能说明.md",
+      "source_sha256": "09a341e524d8fd2ecde89cc17deca71ede18e6987cf6d6471883f86fbaf70296"
+    },
+    {
+      "path": "archive/原始迭代使用说明.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\archive\\原始迭代使用说明.md",
+      "source_sha256": "08bd13c7960647e59b6241d676af8e76abe1c8f10484e5b7c172e60c291e7d4e"
+    },
+    {
+      "path": "docs/01_代码阅读路线.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\01_代码阅读路线.md",
+      "source_sha256": "24e6aa2c40f8948811d7430404469cb2bb0d9736604c59b44a1ad5b269cee046"
+    },
+    {
+      "path": "docs/02_数据处理逻辑.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\02_数据处理逻辑.md",
+      "source_sha256": "4d6ee7cfd11f5c2d99142cdaf909ed7b0838a0d45e9b9bd20f72696831383780"
+    },
+    {
+      "path": "docs/03_表格与字段说明.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\03_表格与字段说明.md",
+      "source_sha256": "ff6cb48876197f19b2eca6953f9a799710eccf3ea8f8b755ec3eca765b4def72"
+    },
+    {
+      "path": "docs/04_运行和测试.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\04_运行和测试.md",
+      "source_sha256": "a92d76c22f9cc258b124259d6715cf4ad52a615de35f44acfdec90db1690997c"
+    },
+    {
+      "path": "docs/05_当前限制与后续智能体.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\05_当前限制与后续智能体.md",
+      "source_sha256": "c72167f3dab17144085a77ac2db44f3806da35c02cce09cba772f0d9a106f896"
+    },
+    {
+      "path": "docs/06_来源与整理规则.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\06_来源与整理规则.md",
+      "source_sha256": "81542a99ca0d9d436dce6d0cd693c1611a7ccd60098ad9b4966773d56df40ec7"
+    },
+    {
+      "path": "docs/evidence/中心定位与断层约束验证.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\evidence\\中心定位与断层约束验证.json",
+      "source_sha256": "301f1eef4d458cd7072639184320739f0b1f87788ea62925455ec4e14149bc9e"
+    },
+    {
+      "path": "docs/evidence/小回折清理验证.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\evidence\\小回折清理验证.json",
+      "source_sha256": "710eab8143ba44501c1491d331970e7829672a30026aa9ed887a347e06da3fed"
+    },
+    {
+      "path": "docs/evidence/成果盘点检查.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\evidence\\成果盘点检查.json",
+      "source_sha256": "fd15291bc954c32fa1e7de720d863f537fe2266030634a4a6229d29d59d94bc4"
+    },
+    {
+      "path": "docs/evidence/手动样表格式核对.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\evidence\\手动样表格式核对.json",
+      "source_sha256": "fe644fac18ac375d598d03219a8fc2f5ede6e5cd9c52e8a69254fcf40fd5333f"
+    },
+    {
+      "path": "docs/evidence/整理验证.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\evidence\\整理验证.json",
+      "source_sha256": "db9d0b2be0fa672a1892cb70d88bf6ff509053b87ea065603b2396b39a3a42b6"
+    },
+    {
+      "path": "docs/evidence/智能体安装状态.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\evidence\\智能体安装状态.json",
+      "source_sha256": "c648d2a0d626b454b3ba2730f58cde252f75623f676842c1033f42db41a7699d"
+    },
+    {
+      "path": "docs/evidence/点坐标导出规范.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\evidence\\点坐标导出规范.json",
+      "source_sha256": "75b10a337044cc4a1cda3474a37e018a3ce0b0316f7c9141dd22f4af27fb7b0a"
+    },
+    {
+      "path": "docs/evidence/点坐标表导出验证.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\evidence\\点坐标表导出验证.json",
+      "source_sha256": "b3e6c328e31d2a6557bf6bef1fd1f93e3bd6eebe9f609acebd0e8d0f93cce538"
+    },
+    {
+      "path": "docs/evidence/论文信息核实说明.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\evidence\\论文信息核实说明.md",
+      "source_sha256": "9860ce446f91f7bcec738a2e38bfbb2474d32438e4679df3d0c9fd38b4aada39"
+    },
+    {
+      "path": "docs/evidence/论文元数据核实记录.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\evidence\\论文元数据核实记录.json",
+      "source_sha256": "46f656665173aea3158b024d79a6b29a389759732affa0ca2eb8999e1ca40396"
+    },
+    {
+      "path": "docs/模块符号索引.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\docs\\模块符号索引.json",
+      "source_sha256": "0220a0bc9064f44927648cec2c612d2cf45ba3cec3e4733f09e5a945e739e8ff"
+    },
+    {
+      "path": "examples/inputs/native_fig9e.jpg",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\inputs\\native_fig9e.jpg",
+      "source_sha256": "501367c403f836a3c776dadffc64a7259abd6d4f83af47adc84e32ba7ba1d2b3"
+    },
+    {
+      "path": "examples/inputs/paper.pdf",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\inputs\\paper.pdf",
+      "source_sha256": "b2f35300798581765a1c633477a1b7641e7744c7b9b2b2e4389c99be7d2314f9"
+    },
+    {
+      "path": "examples/inputs/whole_figure.jpg",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\inputs\\whole_figure.jpg",
+      "source_sha256": "b76e9e57e7ec59df60676dad93e49aff7e063c308f596b3737b323214fb841c4"
+    },
+    {
+      "path": "examples/jobs/auto_paper.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\jobs\\auto_paper.json",
+      "source_sha256": "cf8d268239bb50e878115863843a9c42c0675a9342da8e4d137b2aa40a6c7e9d"
+    },
+    {
+      "path": "examples/jobs/auto_raster.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\jobs\\auto_raster.json",
+      "source_sha256": "0cc508a0d92922fbd7e32256f4b7eaed98399bf1aa77ff6588c0ab757ff22a1c"
+    },
+    {
+      "path": "examples/jobs/native_fig9e.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\jobs\\native_fig9e.json",
+      "source_sha256": "7364fd69b1bf6a50ac2f3935d66854b559653acb8f804ff17c37040cc176bda9"
+    },
+    {
+      "path": "examples/native-demo.js",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\native-demo.js",
+      "source_sha256": "81c7d50c2b8a4835ac49e4902b3e500a2c22cf815efc1ecd5a47d33e92fb1b93"
+    },
+    {
+      "path": "examples/paper_pages/page_02.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\paper_pages\\page_02.png",
+      "source_sha256": "91693a4e7c05fb191fe10939fd5fb54c9749996e6a97c6302e89c389dd075827"
+    },
+    {
+      "path": "examples/paper_pages/page_04.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\paper_pages\\page_04.png",
+      "source_sha256": "b02f2a14d1c84effb4641ac30ef7fb17f6c6e9c3c9975cc81169aabb9073dc43"
+    },
+    {
+      "path": "examples/paper_pages/page_05.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\paper_pages\\page_05.png",
+      "source_sha256": "026a9246a3cbefbe9797ca7d221b35cd8f6029e9e2ac829c49f8cf01c7e9f485"
+    },
+    {
+      "path": "examples/paper_pages/page_09.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\paper_pages\\page_09.png",
+      "source_sha256": "09345f20f6d6f9b643d1ef95e53cfbf385f97d50dd98e0f73ae51168173bbbde"
+    },
+    {
+      "path": "examples/README.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\examples\\README.md",
+      "source_sha256": "fff5d3c414bfd4e0b6c25996b557bbc82ac9bbbf2032f71edab70690a371363e"
+    },
+    {
+      "path": "index.html",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\index.html",
+      "source_sha256": "6502b0fe2c9c0d7f67d3f9e8f3bbb578da8d2906959faccc1ef959fdb8029d82"
+    },
+    {
+      "path": "README.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\README.md",
+      "source_sha256": "f95ba76085437094b9317a38b6dfb41c2b60e2b9e4078cc38373683e4f0cd0ca"
+    },
+    {
+      "path": "requirements.txt",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\requirements.txt",
+      "source_sha256": "c4f229fc2d73a4e413777c8099e374fbc3e4ef235027eb8ec2650824643ed6a3"
+    },
+    {
+      "path": "results/current/all_sections_overlay.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\all_sections_overlay.png",
+      "source_sha256": "5fa85ee6c582a73e0a2a01f17c8b8a3a4e14c4ae39da10c2d8e0c5c7baf4499a"
+    },
+    {
+      "path": "results/current/batch.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\batch.json",
+      "source_sha256": "758a27fce0b64b35f45c7d407509d6f9d5a3a81c2f010596294b6e40b15706a3"
+    },
+    {
+      "path": "results/current/batch_review.html",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\batch_review.html",
+      "source_sha256": "f37c3dacbc0817f2a6ba60c071c4da35bcea62c1c7e1477c9f98a97f541ca9a4"
+    },
+    {
+      "path": "results/current/batch_summary.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\batch_summary.csv",
+      "source_sha256": "c901a64d067c340b39b523eb18d864593b85cbf0ac16b491a7351f528af7c9b9"
+    },
+    {
+      "path": "results/current/paper_context.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\paper_context.json",
+      "source_sha256": "64a21545a0b82f8b6d46d4974b5d4055434c6e394f932f2a83a9f48a235f4310"
+    },
+    {
+      "path": "results/current/paper_metadata_evidence.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\paper_metadata_evidence.json",
+      "source_sha256": "7408dabfd00c685833da20bdbbcd6f4694d2806cde54ff49f20f340b3945b150"
+    },
+    {
+      "path": "results/current/point_tables.zip",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\point_tables.zip",
+      "source_sha256": "b113980fbade10acceb0d9a56a832df844ba10700c2f28d3dc6394819d47b795"
+    },
+    {
+      "path": "results/current/point_tables_manifest.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\point_tables_manifest.json",
+      "source_sha256": "d4c389350ce67b307817ae2da459f91143ed133d3f7004b9f02c3c486bd025b5"
+    },
+    {
+      "path": "results/current/README.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\README.md",
+      "source_sha256": "46dc877c7541085eae7600ba5d06eb77f7a4d9c91e01926d996bc33fca25fea6"
+    },
+    {
+      "path": "results/current/result.zip",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\result.zip",
+      "source_sha256": "6ac4b171ec4b2ed32b0525e98130096edccee2ece1272b26982b81694ab9b3e7"
+    },
+    {
+      "path": "results/current/run_metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\run_metadata.json",
+      "source_sha256": "1aa7841f2da9e8de2fdb158a69b64f18cde2a890e4a3a0bd16cc69286acf3f58"
+    },
+    {
+      "path": "results/current/section_01/all_intersections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\all_intersections.csv",
+      "source_sha256": "6250919522559d4b00da6d38ebf257c35b78a8744579fb5d8e9468d496a9231c"
+    },
+    {
+      "path": "results/current/section_01/auto_boundary.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\auto_boundary.png",
+      "source_sha256": "e89ff34484c12d1e59de19346382798fee5804e668f0ba572872b65a096a1291"
+    },
+    {
+      "path": "results/current/section_01/auto_centerline_before_cleanup.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\auto_centerline_before_cleanup.json",
+      "source_sha256": "63e0a75f90bae6120e16d9b196c746e02c8cc1562c9ae6c460e2734e336c8df9"
+    },
+    {
+      "path": "results/current/section_01/auto_centerline_candidates.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\auto_centerline_candidates.json",
+      "source_sha256": "ec876c99bb4f301bb961a38f77f7e67c2623c723489c63807b821a114b619759"
+    },
+    {
+      "path": "results/current/section_01/auto_frame_contact_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\auto_frame_contact_mask.png",
+      "source_sha256": "0000cc874c58fcfa3bfc4f1e337e6318f4dc9c77f82a38d207038269d5d6a3a8"
+    },
+    {
+      "path": "results/current/section_01/auto_frame_exclusion_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\auto_frame_exclusion_mask.png",
+      "source_sha256": "4071b63cf246ebb6056db836913acc0d86198fac3825dc79ad9b2e65e4427cad"
+    },
+    {
+      "path": "results/current/section_01/auto_sediment_region.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\auto_sediment_region.png",
+      "source_sha256": "9ebf07515ee2058a1c8e05bdb633cdbbedf59d9e9281fa1fe5f3d939d72fcdd6"
+    },
+    {
+      "path": "results/current/section_01/auto_uncertain_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\auto_uncertain_mask.png",
+      "source_sha256": "a4ba24d4738249f3dc91f3fe598c46c2dc4c6a3a0959ebd1db5a4fecdd6b6a80"
+    },
+    {
+      "path": "results/current/section_01/automatic_preparation.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\automatic_preparation.json",
+      "source_sha256": "b9cb7ab48a45e1121006f059880db3e960235afdca15e34c14db3ed01a102398"
+    },
+    {
+      "path": "results/current/section_01/bottom_depth.svg",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\bottom_depth.svg",
+      "source_sha256": "314a1318a409dc185969501285aa0419cfc368d9ac69abbaedbcf7d9c01bdb2e"
+    },
+    {
+      "path": "results/current/section_01/bottom_overlay.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\bottom_overlay.png",
+      "source_sha256": "1df9f9876ba5571433b46e54f9d2c76b7f674aa5e15f2fa68113ee2df0e4d0c1"
+    },
+    {
+      "path": "results/current/section_01/bottom_review.html",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\bottom_review.html",
+      "source_sha256": "009975c4567edac01e759c231374ab0183159aba93f0ea065b3cd22ed2333d98"
+    },
+    {
+      "path": "results/current/section_01/connection_attempts.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\connection_attempts.csv",
+      "source_sha256": "1f4dd8a78251244d134f5c15d11f8c9f13afad661173f885d40a5d81d08996bc"
+    },
+    {
+      "path": "results/current/section_01/connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\connections.csv",
+      "source_sha256": "83817937705bf22dcd2cf9b855d061ba68e32ca5deff1d44900f661ca5738876"
+    },
+    {
+      "path": "results/current/section_01/endpoint_audit.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\endpoint_audit.csv",
+      "source_sha256": "c46f3c746dd013bac810d0f6e5bf6a78d5f184a1ff0a3f800cc4196db3b857d0"
+    },
+    {
+      "path": "results/current/section_01/fault_junction_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\fault_junction_audit.json",
+      "source_sha256": "393db855050b3b319861c51febde838cb74c7f500736e3d5967406ca487522bd"
+    },
+    {
+      "path": "results/current/section_01/frame_exclusion_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\frame_exclusion_audit.json",
+      "source_sha256": "515230fa1f6d47e759e11ee18008e9a3939ded46082384fcb9a6339e5384e927"
+    },
+    {
+      "path": "results/current/section_01/frame_guard_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\frame_guard_mask.png",
+      "source_sha256": "4071b63cf246ebb6056db836913acc0d86198fac3825dc79ad9b2e65e4427cad"
+    },
+    {
+      "path": "results/current/section_01/graph.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\graph.json",
+      "source_sha256": "a0990580e571bd166761464c5221b13cc7df5381d4e791bf36639fef0eae6394"
+    },
+    {
+      "path": "results/current/section_01/input.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\input.png",
+      "source_sha256": "32e43d30c7440a299df78abe4bb9018d4375628aa424cf7aae4f715bca8ff786"
+    },
+    {
+      "path": "results/current/section_01/job.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\job.json",
+      "source_sha256": "7ec3bf21b77a515cb521221dacf97b1208c2598d15846157c2ec2da8485ed054"
+    },
+    {
+      "path": "results/current/section_01/metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\metadata.json",
+      "source_sha256": "6ac0749eafd22e31eccce91f5935dd8203ffa4761df5fa423e9c393ad1bc5cc7"
+    },
+    {
+      "path": "results/current/section_01/metadata_evidence.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\metadata_evidence.json",
+      "source_sha256": "9927a80f092d06ab80c2b8829675326c5012af9f034866938185ba9ee8dbdeac"
+    },
+    {
+      "path": "results/current/section_01/micro_bend_cleanup_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\micro_bend_cleanup_audit.json",
+      "source_sha256": "eafb0eb01bcf360037bc2020725fa93d819c3f2fa65541604d706ebd82b410c6"
+    },
+    {
+      "path": "results/current/section_01/point_table_export.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\point_table_export.json",
+      "source_sha256": "862cf7dc847f71e7890ea84e3d2f08138fc729dc420ebb38bc84e863f39ed61c"
+    },
+    {
+      "path": "results/current/section_01/prepared_boundary_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\prepared_boundary_mask.png",
+      "source_sha256": "7b8803b5ea386462f24833a2891bfef11099cba992b28383be1634cfe5eb9f2c"
+    },
+    {
+      "path": "results/current/section_01/review_notes.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\review_notes.md",
+      "source_sha256": "f920d48500da6cb6230110133bffcd4696fc24c99f5af7f58b48e3a3523fdba4"
+    },
+    {
+      "path": "results/current/section_01/run_metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\run_metadata.json",
+      "source_sha256": "6ac0749eafd22e31eccce91f5935dd8203ffa4761df5fa423e9c393ad1bc5cc7"
+    },
+    {
+      "path": "results/current/section_01/sediment_region_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\sediment_region_mask.png",
+      "source_sha256": "9ebf07515ee2058a1c8e05bdb633cdbbedf59d9e9281fa1fe5f3d939d72fcdd6"
+    },
+    {
+      "path": "results/current/section_01/source_preview.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\source_preview.png",
+      "source_sha256": "32e43d30c7440a299df78abe4bb9018d4375628aa424cf7aae4f715bca8ff786"
+    },
+    {
+      "path": "results/current/section_01/trace_summary.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\trace_summary.csv",
+      "source_sha256": "8e40f5648fd73d64d7e6b77f3d7703c74e4f0a27284c54e57a4d113bb33832b8"
+    },
+    {
+      "path": "results/current/section_01/unresolved_connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\unresolved_connections.csv",
+      "source_sha256": "229334c810caef6914427451061c3abd2b65852da6b1a5eec2f4c8267a199188"
+    },
+    {
+      "path": "results/current/section_01/Yu2026_Fig9f_Fig9_present_restored_basement_x_normalized.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_01\\Yu2026_Fig9f_Fig9_present_restored_basement_x_normalized.csv",
+      "source_sha256": "3a34251db03b1999166b4fded2992f7334d33e21b43640dec3c31b71b4d55ba1"
+    },
+    {
+      "path": "results/current/section_02/all_intersections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\all_intersections.csv",
+      "source_sha256": "8a3d14b92217a8a8c210b62ffc9ad13787761bdec8290dc7e0685d4b61218c43"
+    },
+    {
+      "path": "results/current/section_02/auto_boundary.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\auto_boundary.png",
+      "source_sha256": "d13c78b02f5ccd0bb62d0f850fdbbd2624bf443f7e13269356dcfae89628b419"
+    },
+    {
+      "path": "results/current/section_02/auto_centerline_before_cleanup.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\auto_centerline_before_cleanup.json",
+      "source_sha256": "9604c229027b0f8f76c03e276d4fcebb538ee536d7bc9078a89de6abd9072176"
+    },
+    {
+      "path": "results/current/section_02/auto_centerline_candidates.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\auto_centerline_candidates.json",
+      "source_sha256": "fc009ea61469f39dbf194e7626fa850480b5de34ba2516d9098f63df46211ffd"
+    },
+    {
+      "path": "results/current/section_02/auto_frame_contact_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\auto_frame_contact_mask.png",
+      "source_sha256": "e27e535b446d6975f0d24d8af7f6803656078402911c599ac195074a8a94718c"
+    },
+    {
+      "path": "results/current/section_02/auto_frame_exclusion_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\auto_frame_exclusion_mask.png",
+      "source_sha256": "34471ae8fd821d0a800417a88e2db8ff961c10456bc502297eaa728a592ae27c"
+    },
+    {
+      "path": "results/current/section_02/auto_sediment_region.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\auto_sediment_region.png",
+      "source_sha256": "83435848a6232dd293c4457a9d0028e2528294a7533eae9f500c6b35964c8e9e"
+    },
+    {
+      "path": "results/current/section_02/auto_uncertain_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\auto_uncertain_mask.png",
+      "source_sha256": "2c07d950f12effc71c08b75ef301d8049901cc7fb41de88865ecf634de45b656"
+    },
+    {
+      "path": "results/current/section_02/automatic_preparation.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\automatic_preparation.json",
+      "source_sha256": "3546ed978981c5b0eaf9183f9eee1aee2a368720f5a24fb019a8371efde45a90"
+    },
+    {
+      "path": "results/current/section_02/bottom_depth.svg",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\bottom_depth.svg",
+      "source_sha256": "bb97cc79b23516c0d685ff63ff380725cdde4ae181d9ca1952120340f9eccf50"
+    },
+    {
+      "path": "results/current/section_02/bottom_overlay.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\bottom_overlay.png",
+      "source_sha256": "c55073e2bdf6e62a78c11127050fe6c2ebcad6c469e6491705bfb582561d2d82"
+    },
+    {
+      "path": "results/current/section_02/bottom_review.html",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\bottom_review.html",
+      "source_sha256": "4102c319ef30f32847cc28d446878590b78c0f1b453f2bc7cfd8d699245a3423"
+    },
+    {
+      "path": "results/current/section_02/connection_attempts.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\connection_attempts.csv",
+      "source_sha256": "cdd199c73718f81d5e4380a0c03b1b5e6ebb61f6848c00d517217a7ac6070843"
+    },
+    {
+      "path": "results/current/section_02/connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\connections.csv",
+      "source_sha256": "25fcbdd09f242812e8150d3df2953d14d978fb24d0fb248517380b53286721f1"
+    },
+    {
+      "path": "results/current/section_02/endpoint_audit.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\endpoint_audit.csv",
+      "source_sha256": "d0bb68e37d5129ac102b84fda0c1c4b782f3440496f3aa65b4becad175a765f9"
+    },
+    {
+      "path": "results/current/section_02/fault_junction_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\fault_junction_audit.json",
+      "source_sha256": "2598bb02c4cbcfa1e448f3499ba68538e471b792712191b2933bcd49164d6f71"
+    },
+    {
+      "path": "results/current/section_02/frame_exclusion_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\frame_exclusion_audit.json",
+      "source_sha256": "c4e558dc0a5ea310d4b17a2db0f0b7016917090c5599571106a19270f6155df0"
+    },
+    {
+      "path": "results/current/section_02/frame_guard_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\frame_guard_mask.png",
+      "source_sha256": "34471ae8fd821d0a800417a88e2db8ff961c10456bc502297eaa728a592ae27c"
+    },
+    {
+      "path": "results/current/section_02/graph.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\graph.json",
+      "source_sha256": "39235dfa178b428313de71138941d6ef64ff3c78d246ae8733baa65fb7ef5d6c"
+    },
+    {
+      "path": "results/current/section_02/input.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\input.png",
+      "source_sha256": "67fef5f4ffaba46ed18b3c93d9a5cc579264367d66a8229409a02eced2616c43"
+    },
+    {
+      "path": "results/current/section_02/job.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\job.json",
+      "source_sha256": "f68479de7eaf3564ff226121275491580eed1fc964e01df1967f771e242fbd67"
+    },
+    {
+      "path": "results/current/section_02/metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\metadata.json",
+      "source_sha256": "02b0aec914e81384add3ee6f107eea9682b13912e4adeea7be3dce7975f4e76f"
+    },
+    {
+      "path": "results/current/section_02/metadata_evidence.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\metadata_evidence.json",
+      "source_sha256": "6cbffd10e2822ca18136a1d64e10f8b7a8bac4ea4f7e8504d56f908b4fc331a0"
+    },
+    {
+      "path": "results/current/section_02/micro_bend_cleanup_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\micro_bend_cleanup_audit.json",
+      "source_sha256": "cc8cf4fe16294dd88c192220accf843b10c8a2cc3cf9e574ff593acc73fa8ca7"
+    },
+    {
+      "path": "results/current/section_02/point_table_export.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\point_table_export.json",
+      "source_sha256": "864c5514113d208bd1bc5c21c87b37aeabfcb9adf9974d779aee16ca011aaba4"
+    },
+    {
+      "path": "results/current/section_02/prepared_boundary_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\prepared_boundary_mask.png",
+      "source_sha256": "9444f2fad34c936fba182644f43bfb5aa7d00726add0b15eded34a52f69c085b"
+    },
+    {
+      "path": "results/current/section_02/review_notes.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\review_notes.md",
+      "source_sha256": "f920d48500da6cb6230110133bffcd4696fc24c99f5af7f58b48e3a3523fdba4"
+    },
+    {
+      "path": "results/current/section_02/run_metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\run_metadata.json",
+      "source_sha256": "02b0aec914e81384add3ee6f107eea9682b13912e4adeea7be3dce7975f4e76f"
+    },
+    {
+      "path": "results/current/section_02/sediment_region_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\sediment_region_mask.png",
+      "source_sha256": "83435848a6232dd293c4457a9d0028e2528294a7533eae9f500c6b35964c8e9e"
+    },
+    {
+      "path": "results/current/section_02/source_preview.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\source_preview.png",
+      "source_sha256": "67fef5f4ffaba46ed18b3c93d9a5cc579264367d66a8229409a02eced2616c43"
+    },
+    {
+      "path": "results/current/section_02/trace_summary.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\trace_summary.csv",
+      "source_sha256": "52488dbf29a0e20c58c2f017d7677bfc3f2a813d61892d916013982af4a908c5"
+    },
+    {
+      "path": "results/current/section_02/unresolved_connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\unresolved_connections.csv",
+      "source_sha256": "4419dac12fba27ee52f92c3f94d9cff00d3f0cd5f15760a7407a700f921feefa"
+    },
+    {
+      "path": "results/current/section_02/Yu2026_Fig9e_Fig9_end_Liulang_Fm_restored_basement_chainage_km.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_02\\Yu2026_Fig9e_Fig9_end_Liulang_Fm_restored_basement_chainage_km.csv",
+      "source_sha256": "281ad36a4e9f4b05b9bdbafe424b282393acc30eeaaea9cc95194fc0cd8d979d"
+    },
+    {
+      "path": "results/current/section_03/all_intersections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\all_intersections.csv",
+      "source_sha256": "59af78064bc39736a3306a072c9e072d5eab2b3f2be26a669a59b014efba1270"
+    },
+    {
+      "path": "results/current/section_03/auto_boundary.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\auto_boundary.png",
+      "source_sha256": "495f40e0f134cd57e1cdb1315e56b0dfb1832f9dd68443846882dbaee6dc03fc"
+    },
+    {
+      "path": "results/current/section_03/auto_centerline_before_cleanup.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\auto_centerline_before_cleanup.json",
+      "source_sha256": "315bc3f5cc0e5fec6d830faaa8e9c9112f92ad8bf07c5802866337221c414666"
+    },
+    {
+      "path": "results/current/section_03/auto_centerline_candidates.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\auto_centerline_candidates.json",
+      "source_sha256": "ebc08dc98a688af423efccc2610fc0780c8e247cc681ab5d129e01c137f4cf8a"
+    },
+    {
+      "path": "results/current/section_03/auto_frame_contact_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\auto_frame_contact_mask.png",
+      "source_sha256": "3186ec411fc9282c3601766f26a4157b8164bcb776c3f5efadd606bc5cbc97a0"
+    },
+    {
+      "path": "results/current/section_03/auto_frame_exclusion_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\auto_frame_exclusion_mask.png",
+      "source_sha256": "d3f721d40dfdbd44be054480b1a9be12bd419ebb0620b30d26adaf09a40e25f9"
+    },
+    {
+      "path": "results/current/section_03/auto_sediment_region.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\auto_sediment_region.png",
+      "source_sha256": "bf2bf9142e1512abf5670f659009234bf1b28750c5b1e79a42f9530a4bc2ef3b"
+    },
+    {
+      "path": "results/current/section_03/auto_uncertain_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\auto_uncertain_mask.png",
+      "source_sha256": "97fdc1831570c0b0a5d6a976fd9d9efba36c1a568c9f247f03426df746fe27f2"
+    },
+    {
+      "path": "results/current/section_03/automatic_preparation.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\automatic_preparation.json",
+      "source_sha256": "1660048580ef72eead66c92b7860c43aca6b0da5ec0260d6bd0ab9c1ba2cda58"
+    },
+    {
+      "path": "results/current/section_03/bottom_depth.svg",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\bottom_depth.svg",
+      "source_sha256": "1fc7c1523718739544393a09ac2b45ea6fd1b93a5e439056a71a32157430bff3"
+    },
+    {
+      "path": "results/current/section_03/bottom_overlay.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\bottom_overlay.png",
+      "source_sha256": "5a47b63283d82e539fe62d062c9e37ec85c2bb84930a2536e133198beeb5b0da"
+    },
+    {
+      "path": "results/current/section_03/bottom_review.html",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\bottom_review.html",
+      "source_sha256": "1607c586fa8e41c1501f41a1a903dcb470f4f211ba6a4ec85fcc52e9b1bdd9c8"
+    },
+    {
+      "path": "results/current/section_03/connection_attempts.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\connection_attempts.csv",
+      "source_sha256": "e3e2274a4a981753eaf18abafcf43705eb0caac25e52f7e066e3d74b65488d42"
+    },
+    {
+      "path": "results/current/section_03/connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\connections.csv",
+      "source_sha256": "ac4130aaf938a94e84c133461c16efd174be4f39503bb2ada7aeebf3ec210a26"
+    },
+    {
+      "path": "results/current/section_03/endpoint_audit.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\endpoint_audit.csv",
+      "source_sha256": "72a5c4a5d722cbdc919ff1552cc9344dd80453bc4ace93ca0b0eebd5a312036e"
+    },
+    {
+      "path": "results/current/section_03/fault_junction_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\fault_junction_audit.json",
+      "source_sha256": "6c22aefe7a2b149ee8333b900e0b778d187f826c9e52a1fee48acd44636e5c77"
+    },
+    {
+      "path": "results/current/section_03/frame_exclusion_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\frame_exclusion_audit.json",
+      "source_sha256": "dff695f07f1d7266e8607af743ae0515642e6345554d31c42a0fc5c30e22dd76"
+    },
+    {
+      "path": "results/current/section_03/frame_guard_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\frame_guard_mask.png",
+      "source_sha256": "d3f721d40dfdbd44be054480b1a9be12bd419ebb0620b30d26adaf09a40e25f9"
+    },
+    {
+      "path": "results/current/section_03/graph.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\graph.json",
+      "source_sha256": "4bd6baa6f4482db6dd9f84de69870284e27463c9cf6924bf49bc2986c34c7d47"
+    },
+    {
+      "path": "results/current/section_03/input.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\input.png",
+      "source_sha256": "0aa3774a781a0b6f137283c994e528b910bb95661244fa2c4b5a4f4f3f57cbb9"
+    },
+    {
+      "path": "results/current/section_03/job.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\job.json",
+      "source_sha256": "856db7764f56e739d1b7315e45e3fd1de08422d12f25bfee3415114f3959c9a4"
+    },
+    {
+      "path": "results/current/section_03/metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\metadata.json",
+      "source_sha256": "56cc6114def3698b4b97d41b5d85b961653a381684ad581f96a1abd4a3fa9593"
+    },
+    {
+      "path": "results/current/section_03/metadata_evidence.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\metadata_evidence.json",
+      "source_sha256": "dd593fee9d7ff8af73fff8b0e66dec0b3aaca5b289de993cbd943045c3f1f42d"
+    },
+    {
+      "path": "results/current/section_03/micro_bend_cleanup_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\micro_bend_cleanup_audit.json",
+      "source_sha256": "eda1ac7f1dc04f68d12b5ce066487666ee8ec2b2af76236b0b955ef1fdecc60f"
+    },
+    {
+      "path": "results/current/section_03/point_table_export.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\point_table_export.json",
+      "source_sha256": "4cbd9620e069fead39b943c56519aef8fc32914e35d905f6ab1a2ef583f4db37"
+    },
+    {
+      "path": "results/current/section_03/prepared_boundary_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\prepared_boundary_mask.png",
+      "source_sha256": "cf3a9f24479446099eda288813d860b7629a1288839bae9b2ec5c54ac4f1ec76"
+    },
+    {
+      "path": "results/current/section_03/review_notes.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\review_notes.md",
+      "source_sha256": "f920d48500da6cb6230110133bffcd4696fc24c99f5af7f58b48e3a3523fdba4"
+    },
+    {
+      "path": "results/current/section_03/run_metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\run_metadata.json",
+      "source_sha256": "56cc6114def3698b4b97d41b5d85b961653a381684ad581f96a1abd4a3fa9593"
+    },
+    {
+      "path": "results/current/section_03/sediment_region_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\sediment_region_mask.png",
+      "source_sha256": "bf2bf9142e1512abf5670f659009234bf1b28750c5b1e79a42f9530a4bc2ef3b"
+    },
+    {
+      "path": "results/current/section_03/source_preview.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\source_preview.png",
+      "source_sha256": "0aa3774a781a0b6f137283c994e528b910bb95661244fa2c4b5a4f4f3f57cbb9"
+    },
+    {
+      "path": "results/current/section_03/trace_summary.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\trace_summary.csv",
+      "source_sha256": "00a9ae43566efb4846c611eaa27c801515405fa73bc7af23231c3e0bf686eed5"
+    },
+    {
+      "path": "results/current/section_03/unresolved_connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\unresolved_connections.csv",
+      "source_sha256": "4677f09fb3f69c5a7c637dd90dfed69217db1ce506d605b79ffd8c68182bc32b"
+    },
+    {
+      "path": "results/current/section_03/Yu2026_Fig9d_Fig9_end_Longjing_Event_restored_basement_chainage_km.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_03\\Yu2026_Fig9d_Fig9_end_Longjing_Event_restored_basement_chainage_km.csv",
+      "source_sha256": "a2dd5609bf86bd77c24a1467ab10f31faab99eb011c724b78cacd0e38be5bd88"
+    },
+    {
+      "path": "results/current/section_04/all_intersections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\all_intersections.csv",
+      "source_sha256": "4366a65b552f3fca256248bc05aed0c8d811388539b760946a1ef55e4c340441"
+    },
+    {
+      "path": "results/current/section_04/auto_boundary.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\auto_boundary.png",
+      "source_sha256": "0ab444f927f7c79b856e732c2ff8d8b8f8778b3e2bb5b7469d38e8c624e582aa"
+    },
+    {
+      "path": "results/current/section_04/auto_centerline_before_cleanup.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\auto_centerline_before_cleanup.json",
+      "source_sha256": "69a165adbf19e9f42c6ce26c4db6c62d91a8ae712b2412ca923a1078a5390278"
+    },
+    {
+      "path": "results/current/section_04/auto_centerline_candidates.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\auto_centerline_candidates.json",
+      "source_sha256": "f8de1e0f1568d8cdb3ddc266cb36bc2260641d47706129a52ebec74aafa74cc4"
+    },
+    {
+      "path": "results/current/section_04/auto_frame_contact_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\auto_frame_contact_mask.png",
+      "source_sha256": "458dc5bd30d9ec093b47bd267caea8c2cf15ba2c7b94da1a2e27ebc4283e1b71"
+    },
+    {
+      "path": "results/current/section_04/auto_frame_exclusion_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\auto_frame_exclusion_mask.png",
+      "source_sha256": "dd356d4b468ebe969eedfea0933e5c8c94ab03bbed3bfefd1bb6f7342543bd35"
+    },
+    {
+      "path": "results/current/section_04/auto_sediment_region.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\auto_sediment_region.png",
+      "source_sha256": "8039e3b0beb86c8fc7daae41fac69267bc48dc0f252787111b293c5fd08512c4"
+    },
+    {
+      "path": "results/current/section_04/auto_uncertain_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\auto_uncertain_mask.png",
+      "source_sha256": "325313ca8664f495b411f037bf2921c6a07c76a127400afaa58f77ca57c8bb85"
+    },
+    {
+      "path": "results/current/section_04/automatic_preparation.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\automatic_preparation.json",
+      "source_sha256": "597095414220229bce6aa0d15e3d645249fffbcb7a1738b30f5d07958e6babaa"
+    },
+    {
+      "path": "results/current/section_04/bottom_depth.svg",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\bottom_depth.svg",
+      "source_sha256": "df00cb076e41dd4360195bc15d36f4ddee92faf52b4cd4ce9746ade15fca3aed"
+    },
+    {
+      "path": "results/current/section_04/bottom_overlay.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\bottom_overlay.png",
+      "source_sha256": "5f5821b1809473c540b7506960fd0c7aa73760e8a39fe0f1dacccc42c22824f1"
+    },
+    {
+      "path": "results/current/section_04/bottom_review.html",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\bottom_review.html",
+      "source_sha256": "b6c07e6a813b3af70b6a87972a9cea63da3d7d415dcb0737700d8439f44857ad"
+    },
+    {
+      "path": "results/current/section_04/connection_attempts.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\connection_attempts.csv",
+      "source_sha256": "17b9b9276eae9c3b406c5390d2a33e8eedbf53e2e7e60d50aabc44e55b3dee6c"
+    },
+    {
+      "path": "results/current/section_04/connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\connections.csv",
+      "source_sha256": "b8d429a7c1cfc209d971aac229ed40b2130c8884deef7ffd3242ec6fe06dd3f2"
+    },
+    {
+      "path": "results/current/section_04/endpoint_audit.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\endpoint_audit.csv",
+      "source_sha256": "0aafe9f6db71014ba9f1d0b16ad696806ab820ee568184cb94eb049de2afc729"
+    },
+    {
+      "path": "results/current/section_04/fault_junction_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\fault_junction_audit.json",
+      "source_sha256": "8b902939d27d0976ace940390243e7d8420588515cf7ef1e8454cd64ec4ff7a9"
+    },
+    {
+      "path": "results/current/section_04/frame_exclusion_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\frame_exclusion_audit.json",
+      "source_sha256": "5616de252709e7d9d808d863096023a2b36cf3fdd1194bc80bb82539f8db0dc1"
+    },
+    {
+      "path": "results/current/section_04/frame_guard_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\frame_guard_mask.png",
+      "source_sha256": "dd356d4b468ebe969eedfea0933e5c8c94ab03bbed3bfefd1bb6f7342543bd35"
+    },
+    {
+      "path": "results/current/section_04/graph.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\graph.json",
+      "source_sha256": "1e86e82fc54bdde0657a275d44cfc3e5a6b6d7bed68a22a9eb6103aa5bc97f09"
+    },
+    {
+      "path": "results/current/section_04/input.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\input.png",
+      "source_sha256": "e7d341dc5896081a606f792c853020d5c14643ff5328d977c54f218598770b59"
+    },
+    {
+      "path": "results/current/section_04/job.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\job.json",
+      "source_sha256": "ca630ce42df72c4e9c3bdc34c0b711bcc332aa94d9c66318abe7550a8d3cd467"
+    },
+    {
+      "path": "results/current/section_04/metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\metadata.json",
+      "source_sha256": "350634ce8eb8c6b92efd44ca032450789eac24badc93ff449732327ff781b870"
+    },
+    {
+      "path": "results/current/section_04/metadata_evidence.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\metadata_evidence.json",
+      "source_sha256": "dc5b18efa5caca78478c10d3869b588df141e82d9594e6ca703015a85c8b50fa"
+    },
+    {
+      "path": "results/current/section_04/micro_bend_cleanup_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\micro_bend_cleanup_audit.json",
+      "source_sha256": "f72ad9ce37bca3d2aea7179c6445dc6772b0d9c393a71b03f7a841ca0cb780a6"
+    },
+    {
+      "path": "results/current/section_04/point_table_export.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\point_table_export.json",
+      "source_sha256": "bb472597530f07444454c63c2482823a2d2a72fe4d5e87c538b2a7e92e76ec93"
+    },
+    {
+      "path": "results/current/section_04/prepared_boundary_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\prepared_boundary_mask.png",
+      "source_sha256": "6775de8f675d79cf253a16689fb3eb326e4e1c24a5eed287a47d61115faba11a"
+    },
+    {
+      "path": "results/current/section_04/review_notes.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\review_notes.md",
+      "source_sha256": "f920d48500da6cb6230110133bffcd4696fc24c99f5af7f58b48e3a3523fdba4"
+    },
+    {
+      "path": "results/current/section_04/run_metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\run_metadata.json",
+      "source_sha256": "350634ce8eb8c6b92efd44ca032450789eac24badc93ff449732327ff781b870"
+    },
+    {
+      "path": "results/current/section_04/sediment_region_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\sediment_region_mask.png",
+      "source_sha256": "8039e3b0beb86c8fc7daae41fac69267bc48dc0f252787111b293c5fd08512c4"
+    },
+    {
+      "path": "results/current/section_04/source_preview.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\source_preview.png",
+      "source_sha256": "e7d341dc5896081a606f792c853020d5c14643ff5328d977c54f218598770b59"
+    },
+    {
+      "path": "results/current/section_04/trace_summary.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\trace_summary.csv",
+      "source_sha256": "9ee9fff0b55b40042beacfba13ed802facb17414178bbbe5803b21f61cc031d9"
+    },
+    {
+      "path": "results/current/section_04/unresolved_connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\unresolved_connections.csv",
+      "source_sha256": "dc0ebcd392ad05b7be15a48baff4291323e5e40cfcec6b6fe4b3624c9670e5ee"
+    },
+    {
+      "path": "results/current/section_04/Yu2026_Fig9c_Fig9_end_Longjing_Fm_restored_basement_chainage_km.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_04\\Yu2026_Fig9c_Fig9_end_Longjing_Fm_restored_basement_chainage_km.csv",
+      "source_sha256": "6d1541bd4db3e6fce60be53c6c8ca643889fd0d2370a223f22be50cf95cb46c6"
+    },
+    {
+      "path": "results/current/section_05/all_intersections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\all_intersections.csv",
+      "source_sha256": "6378fea1f4bd6a67acab96b4ba7621bc58228553e147f853c63326eac528ad03"
+    },
+    {
+      "path": "results/current/section_05/auto_boundary.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\auto_boundary.png",
+      "source_sha256": "14edc2374a0b4224455993e3576f828b7ebcfb43ee5ff48f5afd257b1e5a66dd"
+    },
+    {
+      "path": "results/current/section_05/auto_centerline_before_cleanup.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\auto_centerline_before_cleanup.json",
+      "source_sha256": "18f3148dfb0191c8d073d989966e3447dbabdbfe95fdf6b1bed65433e505678c"
+    },
+    {
+      "path": "results/current/section_05/auto_centerline_candidates.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\auto_centerline_candidates.json",
+      "source_sha256": "ad551cb8f26dd6e7754459ae32d2dca2fa7d9d56238e89062069f5619df1066e"
+    },
+    {
+      "path": "results/current/section_05/auto_frame_contact_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\auto_frame_contact_mask.png",
+      "source_sha256": "3a831623e4a3b99779e945b03ccac7a25bc2034911bed771c56e45780a4f97ac"
+    },
+    {
+      "path": "results/current/section_05/auto_frame_exclusion_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\auto_frame_exclusion_mask.png",
+      "source_sha256": "8dcdc836103c86f2e28780142945121e338fc29346e4723637dc63fde8f17b44"
+    },
+    {
+      "path": "results/current/section_05/auto_sediment_region.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\auto_sediment_region.png",
+      "source_sha256": "cbfe0cd8bb507c31c39729e651b8248986c546de9db195bee30ba7e71915a71d"
+    },
+    {
+      "path": "results/current/section_05/auto_uncertain_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\auto_uncertain_mask.png",
+      "source_sha256": "dcce8255759c8f216f8a2f08efb352c4c4f88ec582b36a8fac6ee03d7b1f1b29"
+    },
+    {
+      "path": "results/current/section_05/automatic_preparation.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\automatic_preparation.json",
+      "source_sha256": "3d1b504a4012c9c708c769bbf66910c58d635e69e31a79bacd939f7a36d8213b"
+    },
+    {
+      "path": "results/current/section_05/bottom_depth.svg",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\bottom_depth.svg",
+      "source_sha256": "0ff633b8b9a188f987e69b1d82269f705186fc4fc1c2d717788101bbf4082df9"
+    },
+    {
+      "path": "results/current/section_05/bottom_overlay.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\bottom_overlay.png",
+      "source_sha256": "3417fc0671ec7724747b9483640efe1415e2e71d8d4459fa1188e09cd377ad05"
+    },
+    {
+      "path": "results/current/section_05/bottom_review.html",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\bottom_review.html",
+      "source_sha256": "069ade17e784b1846558a99330eb8b0b7ec7a05a69c95d9aa3af85545249c998"
+    },
+    {
+      "path": "results/current/section_05/connection_attempts.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\connection_attempts.csv",
+      "source_sha256": "e3d067096507827d7e234b129a9ca1805340ae3df5e010e324a021de75e46014"
+    },
+    {
+      "path": "results/current/section_05/connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\connections.csv",
+      "source_sha256": "4d41ea53f76d6ce40ba399737a2d236ef032f2e1a76649667ad9ae134afc7fc9"
+    },
+    {
+      "path": "results/current/section_05/endpoint_audit.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\endpoint_audit.csv",
+      "source_sha256": "8676dab8c92644f23dac9e5ba27bee8d1e5257b3146135d7d13cebb88d1ce98c"
+    },
+    {
+      "path": "results/current/section_05/fault_junction_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\fault_junction_audit.json",
+      "source_sha256": "6ad54b2b96a3769f7633e63a5650ec1d3f32077042d5334ffaa7b9b7c1f1d448"
+    },
+    {
+      "path": "results/current/section_05/frame_exclusion_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\frame_exclusion_audit.json",
+      "source_sha256": "5160ab1e47aa81f5ea3f564c8a22801cffc6833fff1f95eb183fccf797140f7f"
+    },
+    {
+      "path": "results/current/section_05/frame_guard_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\frame_guard_mask.png",
+      "source_sha256": "8dcdc836103c86f2e28780142945121e338fc29346e4723637dc63fde8f17b44"
+    },
+    {
+      "path": "results/current/section_05/graph.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\graph.json",
+      "source_sha256": "8ae38baa1b767a05f99c9ac186fd017c89b4d58026043fd2fff56c154548517a"
+    },
+    {
+      "path": "results/current/section_05/input.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\input.png",
+      "source_sha256": "50d3a2e878e89bc850819a3834c0978ada179e7fe400ce3a040ee84395412e1c"
+    },
+    {
+      "path": "results/current/section_05/job.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\job.json",
+      "source_sha256": "3ff420167b4c6d8df050adee3dc50269691017db33935766ec2d975a9155fc15"
+    },
+    {
+      "path": "results/current/section_05/metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\metadata.json",
+      "source_sha256": "5dd78066743f2257992db57357c3d08b4c5368ed8b663e1b8589683927c7cfc9"
+    },
+    {
+      "path": "results/current/section_05/metadata_evidence.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\metadata_evidence.json",
+      "source_sha256": "8a96e7c3d934af283bb144e53f6973d0c094bffc658380968d303c71b9a1301a"
+    },
+    {
+      "path": "results/current/section_05/micro_bend_cleanup_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\micro_bend_cleanup_audit.json",
+      "source_sha256": "6ac61b990e06d603b78a28256f16e5f91b8bda0d5213a267d2395a1e43edd7b1"
+    },
+    {
+      "path": "results/current/section_05/point_table_export.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\point_table_export.json",
+      "source_sha256": "7884d3c7ccffddb2401293e66c9d161025be094c1e663b0a859a79bb8b6d12b0"
+    },
+    {
+      "path": "results/current/section_05/prepared_boundary_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\prepared_boundary_mask.png",
+      "source_sha256": "e99d1e21aee1905d1ea694e1119540b1f5710a11d31d82ee5175f957b0ba8731"
+    },
+    {
+      "path": "results/current/section_05/review_notes.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\review_notes.md",
+      "source_sha256": "f920d48500da6cb6230110133bffcd4696fc24c99f5af7f58b48e3a3523fdba4"
+    },
+    {
+      "path": "results/current/section_05/run_metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\run_metadata.json",
+      "source_sha256": "5dd78066743f2257992db57357c3d08b4c5368ed8b663e1b8589683927c7cfc9"
+    },
+    {
+      "path": "results/current/section_05/sediment_region_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\sediment_region_mask.png",
+      "source_sha256": "cbfe0cd8bb507c31c39729e651b8248986c546de9db195bee30ba7e71915a71d"
+    },
+    {
+      "path": "results/current/section_05/source_preview.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\source_preview.png",
+      "source_sha256": "50d3a2e878e89bc850819a3834c0978ada179e7fe400ce3a040ee84395412e1c"
+    },
+    {
+      "path": "results/current/section_05/trace_summary.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\trace_summary.csv",
+      "source_sha256": "78eb64f2fc21af211453a8ee673beee343484bd1b05ed6ccf533810bd1e98638"
+    },
+    {
+      "path": "results/current/section_05/unresolved_connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\unresolved_connections.csv",
+      "source_sha256": "229334c810caef6914427451061c3abd2b65852da6b1a5eec2f4c8267a199188"
+    },
+    {
+      "path": "results/current/section_05/Yu2026_Fig9b_Fig9_end_Huagang_Fm_restored_basement_chainage_km.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_05\\Yu2026_Fig9b_Fig9_end_Huagang_Fm_restored_basement_chainage_km.csv",
+      "source_sha256": "7626c94b4ba927bc1bdbb7ffaca259e4ba252f7693502d487c5a7bc4b7af0d88"
+    },
+    {
+      "path": "results/current/section_06/all_intersections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\all_intersections.csv",
+      "source_sha256": "3d085a3e28a2d5a1f92fbc8d1fcafef44ff3ad6369abc54ddacc41b03083ef3c"
+    },
+    {
+      "path": "results/current/section_06/auto_boundary.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\auto_boundary.png",
+      "source_sha256": "96e9e3dbbf449c8fe08fe5b0aaaed8bd20cde481b5e89663d72746494e5ff684"
+    },
+    {
+      "path": "results/current/section_06/auto_centerline_before_cleanup.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\auto_centerline_before_cleanup.json",
+      "source_sha256": "0a25023455f8fbfd4eae2f3cc392734586b7b987c678b75291a943ca6bf49d59"
+    },
+    {
+      "path": "results/current/section_06/auto_centerline_candidates.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\auto_centerline_candidates.json",
+      "source_sha256": "9d0511074054282ef134a5dd8a8a03d16536c1a8c93609c8af3a61100289c7bc"
+    },
+    {
+      "path": "results/current/section_06/auto_frame_contact_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\auto_frame_contact_mask.png",
+      "source_sha256": "505139f7fcb951364a1c69a1a470af592d8ba30bba44784bc5fd9bac6b3d72fa"
+    },
+    {
+      "path": "results/current/section_06/auto_frame_exclusion_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\auto_frame_exclusion_mask.png",
+      "source_sha256": "94863667d9a84eebde2a8b84693ec181937bf1c269890d7f2d73e24d213f6783"
+    },
+    {
+      "path": "results/current/section_06/auto_sediment_region.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\auto_sediment_region.png",
+      "source_sha256": "ca1fe875782d490a54e17a31b597ff583fb4aa6c79d568e96b69f036fb9b00f4"
+    },
+    {
+      "path": "results/current/section_06/auto_uncertain_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\auto_uncertain_mask.png",
+      "source_sha256": "595c30945e66946ee7159aef43558d856f57f02afd4a9ffe84efec15ce8ee4ce"
+    },
+    {
+      "path": "results/current/section_06/automatic_preparation.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\automatic_preparation.json",
+      "source_sha256": "8d488e1a7b7502af63aaa0d1cb661b6b39b0b2a320fd75247371c4a4868071e4"
+    },
+    {
+      "path": "results/current/section_06/bottom_depth.svg",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\bottom_depth.svg",
+      "source_sha256": "c97a4b694d1c92adfc24e5ae521385267897e844e1eee5c1a24168e309eb7e9c"
+    },
+    {
+      "path": "results/current/section_06/bottom_overlay.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\bottom_overlay.png",
+      "source_sha256": "f343d88abb0edcb1d9b4b7bc465ef2d576e68d062ea587318177da5142707410"
+    },
+    {
+      "path": "results/current/section_06/bottom_review.html",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\bottom_review.html",
+      "source_sha256": "dd6b0f3a53eb656ea34912535cbffcca9db767833aca53ff9f894c10c63c335b"
+    },
+    {
+      "path": "results/current/section_06/connection_attempts.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\connection_attempts.csv",
+      "source_sha256": "a017990a3dff1c904cc1a3cd829ec2b13307c309769e861afd6d64896608bb7d"
+    },
+    {
+      "path": "results/current/section_06/connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\connections.csv",
+      "source_sha256": "a788477e40a858d924bca6d06ab9d61d48ef1a79fd3b3b81b2ae005207fcd8f4"
+    },
+    {
+      "path": "results/current/section_06/endpoint_audit.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\endpoint_audit.csv",
+      "source_sha256": "6d61390a101ea0daebf6a39d6831f49d30d42fa0412e39e1b90a27830321f647"
+    },
+    {
+      "path": "results/current/section_06/fault_junction_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\fault_junction_audit.json",
+      "source_sha256": "14893c8b2dd0e8159378e4e73ddc5d24f08cfa4e1fb42cd95f7067e30deeae12"
+    },
+    {
+      "path": "results/current/section_06/frame_exclusion_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\frame_exclusion_audit.json",
+      "source_sha256": "815ddcb6ebbf16f7a88b74ac66236f484aa889474afc17ab4eb3e25a251e5140"
+    },
+    {
+      "path": "results/current/section_06/frame_guard_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\frame_guard_mask.png",
+      "source_sha256": "94863667d9a84eebde2a8b84693ec181937bf1c269890d7f2d73e24d213f6783"
+    },
+    {
+      "path": "results/current/section_06/graph.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\graph.json",
+      "source_sha256": "5665ecca0d5f83b962b54640740fcd9833e4756a3d4faa9c4e00b20784d098a9"
+    },
+    {
+      "path": "results/current/section_06/input.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\input.png",
+      "source_sha256": "1ecb23b4ef51b03e6f537a5a4cebd981e45e28c26b33a4382484009b598d82e6"
+    },
+    {
+      "path": "results/current/section_06/job.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\job.json",
+      "source_sha256": "50c36572bcad8b7029aec6bfb4416038ce986cf076824b6eeb9757decd5ba11f"
+    },
+    {
+      "path": "results/current/section_06/metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\metadata.json",
+      "source_sha256": "40652e16ff3cf433084ecc4d2359a207a20e0801256b9730567ea9e5aa45419e"
+    },
+    {
+      "path": "results/current/section_06/metadata_evidence.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\metadata_evidence.json",
+      "source_sha256": "ddc9e1ff3d99fa7e24f03ae8af270dc1544058a90eb088522b4e02b662be585c"
+    },
+    {
+      "path": "results/current/section_06/micro_bend_cleanup_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\micro_bend_cleanup_audit.json",
+      "source_sha256": "6687c605738a272b38871d77943b17a8faa9abddeb3a011f462f1e87b5dcdeed"
+    },
+    {
+      "path": "results/current/section_06/point_table_export.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\point_table_export.json",
+      "source_sha256": "d1b189619c9957bc2871c5792c82041bcc9138cb0b30f2d0860dc11008d83e30"
+    },
+    {
+      "path": "results/current/section_06/prepared_boundary_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\prepared_boundary_mask.png",
+      "source_sha256": "6d8b92a906b33e49b7635ceaee04e3d3941798717e7e10b616803353781355b5"
+    },
+    {
+      "path": "results/current/section_06/review_notes.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\review_notes.md",
+      "source_sha256": "f920d48500da6cb6230110133bffcd4696fc24c99f5af7f58b48e3a3523fdba4"
+    },
+    {
+      "path": "results/current/section_06/run_metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\run_metadata.json",
+      "source_sha256": "40652e16ff3cf433084ecc4d2359a207a20e0801256b9730567ea9e5aa45419e"
+    },
+    {
+      "path": "results/current/section_06/sediment_region_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\sediment_region_mask.png",
+      "source_sha256": "ca1fe875782d490a54e17a31b597ff583fb4aa6c79d568e96b69f036fb9b00f4"
+    },
+    {
+      "path": "results/current/section_06/source_preview.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\source_preview.png",
+      "source_sha256": "1ecb23b4ef51b03e6f537a5a4cebd981e45e28c26b33a4382484009b598d82e6"
+    },
+    {
+      "path": "results/current/section_06/trace_summary.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\trace_summary.csv",
+      "source_sha256": "8f24eaf574bc905b394766c42f3d4a49a8db5f0638ca4c79f41d176c876f2ee5"
+    },
+    {
+      "path": "results/current/section_06/unresolved_connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\unresolved_connections.csv",
+      "source_sha256": "fdf597c618e16c1e776d0010974a3ae39c62ee8634cabc6c296267b566fc7b09"
+    },
+    {
+      "path": "results/current/section_06/Yu2026_Fig9a_Fig9_end_Pinghu_Fm_restored_basement_chainage_km.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\section_06\\Yu2026_Fig9a_Fig9_end_Pinghu_Fm_restored_basement_chainage_km.csv",
+      "source_sha256": "6cbfcf1bb502e0c8542f7d8195777c1678a12b5f5266dbeb4c7ad02f551d66f5"
+    },
+    {
+      "path": "results/current/source_preview.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\source_preview.png",
+      "source_sha256": "157127a3ee575ea9a7132f96029bb233ab5c7515efda4a093d7cbefe74ea92ce"
+    },
+    {
+      "path": "results/current/split_overview.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\split_overview.png",
+      "source_sha256": "d9726992f87ba6b1fede4dc6912a0cd326e9361f0b1f36542b3ae6c73ae3cf3c"
+    },
+    {
+      "path": "results/current/verification.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\verification.json",
+      "source_sha256": "710eab8143ba44501c1491d331970e7829672a30026aa9ed887a347e06da3fed"
+    },
+    {
+      "path": "results/current/核对说明.txt",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\核对说明.txt",
+      "source_sha256": "e1f84f05fef6c93761d327bd597227f827a5625cbee09173add7dfbaf8973c14"
+    },
+    {
+      "path": "results/current/网页复测.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\网页复测.json",
+      "source_sha256": "efd60a81605bfdaccca35dc399a105bb515a433193f37e793c52409fc38ecea4"
+    },
+    {
+      "path": "results/current/表格格式核对.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\表格格式核对.json",
+      "source_sha256": "c139454130da779289e08cd1d025ccdb3ac776e8fc2a44d1a723566cc74b8d8f"
+    },
+    {
+      "path": "results/current/论文元数据核实记录.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\current\\论文元数据核实记录.json",
+      "source_sha256": "46f656665173aea3158b024d79a6b29a389759732affa0ca2eb8999e1ca40396"
+    },
+    {
+      "path": "results/native_reference/all_intersections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\all_intersections.csv",
+      "source_sha256": "ef90dd69926344dd8a13fd0bc89d94455cbeb0c0110082017405ba2873007542"
+    },
+    {
+      "path": "results/native_reference/bottom_depth.svg",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\bottom_depth.svg",
+      "source_sha256": "0b215464a16e48b6e12b74b140f68a572e957fd1fab3166d0d1b1c9a57a3c2de"
+    },
+    {
+      "path": "results/native_reference/bottom_overlay.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\bottom_overlay.png",
+      "source_sha256": "13663345c0fd66f176013f2595a1655f27f9b48e0c46eefc7f0190f1bf31ce6b"
+    },
+    {
+      "path": "results/native_reference/bottom_review.html",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\bottom_review.html",
+      "source_sha256": "ecf2c178c35b3d98c0eee6c5a3c1ee783a351c51b25117d0468f5a5df401eaf8"
+    },
+    {
+      "path": "results/native_reference/connection_attempts.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\connection_attempts.csv",
+      "source_sha256": "01102957c95eeb9109e77a904838c3f7273679a52be3dfcd8a737dfe2089f7b0"
+    },
+    {
+      "path": "results/native_reference/connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\connections.csv",
+      "source_sha256": "46508e201ea9b9716740f69e91a70d30d5e72288e569e43be46e14c3bc466cd1"
+    },
+    {
+      "path": "results/native_reference/endpoint_audit.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\endpoint_audit.csv",
+      "source_sha256": "453a2de91168db1275798dd354558b3dd51ff730798f05d46c95cc6b5bad7371"
+    },
+    {
+      "path": "results/native_reference/frame_change_audit.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\frame_change_audit.csv",
+      "source_sha256": "c1a9ecf3d4f0717e11356b5f1728d1a2a91a6a3c096915eb0ba64e0b220cebf8"
+    },
+    {
+      "path": "results/native_reference/frame_correction_check.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\frame_correction_check.json",
+      "source_sha256": "68e83fcdb2f81f286f355d5a216eee69399fa6fea99b1ce280ecde1e72bf04d7"
+    },
+    {
+      "path": "results/native_reference/frame_exclusion_audit.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\frame_exclusion_audit.json",
+      "source_sha256": "364e2eda914e1a27606d5640bb9f29b47a599161c4999a9ee95fef30657a8836"
+    },
+    {
+      "path": "results/native_reference/frame_guard_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\frame_guard_mask.png",
+      "source_sha256": "53ee7cf7bbad6cc21791a5ef06aa7a9924f01f52d502a73a17ba322a187ecef6"
+    },
+    {
+      "path": "results/native_reference/frame_zoom_comparison.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\frame_zoom_comparison.png",
+      "source_sha256": "8ba39067b755c37bcd2ac283b99078929bf2338e37bdbdb4c954e89bfa93ee50"
+    },
+    {
+      "path": "results/native_reference/graph.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\graph.json",
+      "source_sha256": "5a9c4f8021a366789376946cdfeb950b4d5e8f29cb46d81ba840fda7bba7d796"
+    },
+    {
+      "path": "results/native_reference/job.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\job.json",
+      "source_sha256": "f78ed28bf79bddac2274e869bf3e9991e05555a5941a2d1f2c609997b71b8647"
+    },
+    {
+      "path": "results/native_reference/metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\metadata.json",
+      "source_sha256": "66dbcdb4223ebfa3c98b6505c1c3a422f17769f2a2021da3397ee9206463be24"
+    },
+    {
+      "path": "results/native_reference/metadata_evidence.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\metadata_evidence.json",
+      "source_sha256": "6cbffd10e2822ca18136a1d64e10f8b7a8bac4ea4f7e8504d56f908b4fc331a0"
+    },
+    {
+      "path": "results/native_reference/point_table_export.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\point_table_export.json",
+      "source_sha256": "fa63ffbb11262a1c87cad52d4c4aaa6381bf7a9511bd3917503eab12a3636291"
+    },
+    {
+      "path": "results/native_reference/prepared_boundary_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\prepared_boundary_mask.png",
+      "source_sha256": "faaba773dc83904de53336378505c53d9601af871190925937a95079f4a00139"
+    },
+    {
+      "path": "results/native_reference/README.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\README.md",
+      "source_sha256": "46dc877c7541085eae7600ba5d06eb77f7a4d9c91e01926d996bc33fca25fea6"
+    },
+    {
+      "path": "results/native_reference/result.zip",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\result.zip",
+      "source_sha256": "4261eea3835a99a9b92b34b5b903eb81435c3e2d11e48b786541da18af9b3b96"
+    },
+    {
+      "path": "results/native_reference/review_notes.md",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\review_notes.md",
+      "source_sha256": "b5498f31f84f3e11e7be2144336367b9ed4f916c5239779a9f9870e2843533ec"
+    },
+    {
+      "path": "results/native_reference/run_metadata.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\run_metadata.json",
+      "source_sha256": "66dbcdb4223ebfa3c98b6505c1c3a422f17769f2a2021da3397ee9206463be24"
+    },
+    {
+      "path": "results/native_reference/sediment_region_mask.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\sediment_region_mask.png",
+      "source_sha256": "aeb2e38f6c7eed65a044fc7f0755174a4753944018b058ca495b2910507176ab"
+    },
+    {
+      "path": "results/native_reference/source_preview.png",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\source_preview.png",
+      "source_sha256": "b5e1725ff6b144aed25fc0ade5b4f5e5008305b780914ebaf1061d7218b7f545"
+    },
+    {
+      "path": "results/native_reference/trace_summary.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\trace_summary.csv",
+      "source_sha256": "8d8d2619d6a5268433283f194d63f2d428217880e760966be93c50a326151eeb"
+    },
+    {
+      "path": "results/native_reference/unresolved_connections.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\unresolved_connections.csv",
+      "source_sha256": "6be8b92c4149b629fb606484edce2b90fc91abecb9f3ffd6e48b06c0586ed561"
+    },
+    {
+      "path": "results/native_reference/verification.json",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\verification.json",
+      "source_sha256": "419c341c5a22db1b676e3ce28f978be42ed5c80fcd9d61d4cf60ab348550c5de"
+    },
+    {
+      "path": "results/native_reference/Yu2026_Fig9e_Fig9_end_Liulang_Fm_restored_basement_chainage_km.csv",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\results\\native_reference\\Yu2026_Fig9e_Fig9_end_Liulang_Fm_restored_basement_chainage_km.csv",
+      "source_sha256": "9f945915c0e7bf356c7766bd274be86a84e4cd312dabb401cba50ab0c33dfd40"
+    },
+    {
+      "path": "src/app.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\app.py",
+      "source_sha256": "0cd99ef456991cd43159fbbc0d3a198c075175032dfadfe5cd191d89cbe98d45"
+    },
+    {
+      "path": "src/engine/auto_paper.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\engine\\auto_paper.py",
+      "source_sha256": "5e2e73c81c9ba589fc0d38b7cd73cb3e4eaf2d1f216db26a30a4099d1301fb4b"
+    },
+    {
+      "path": "src/engine/auto_prepare.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\engine\\auto_prepare.py",
+      "source_sha256": "886d1b52fecfa9f6c539948130cc32cc18c0b85d167414d7bbbdb274d3b96c7e"
+    },
+    {
+      "path": "src/engine/centerline_geometry.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\engine\\centerline_geometry.py",
+      "source_sha256": "9b971a546f0bba8ccfff4ab225ad9a98ab3757fd5ca2fe552b7937d88455cef0"
+    },
+    {
+      "path": "src/engine/extract_bottom_up.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\engine\\extract_bottom_up.py",
+      "source_sha256": "01434775c9b91c72c569dc686fd21df3a541c63d6bc3501935920c9c1dfdb8cf"
+    },
+    {
+      "path": "src/engine/extract_fig9e.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\engine\\extract_fig9e.py",
+      "source_sha256": "d598e58d7c8b131aea48d4139f6488d15d4bdb8ff908a74cd1d655f27d0368ed"
+    },
+    {
+      "path": "src/engine/ocr_words.ps1",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\engine\\ocr_words.ps1",
+      "source_sha256": "a009497a3885b9e5cff41c931936e081acd3c2de79cec3d6184d7ad42f00be0d"
+    },
+    {
+      "path": "src/engine/point_table.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\engine\\point_table.py",
+      "source_sha256": "1a6c07d11d2fa8aaaaf6b4cd4317ac174bbe643b526b047ecdfc715ec0aed304"
+    },
+    {
+      "path": "src/engine/run_agent.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\engine\\run_agent.py",
+      "source_sha256": "7e37168b72f0948bf89ff219551293b16a4e29afe51c2be9330febc0d6307665"
+    },
+    {
+      "path": "src/engine/validated_bottom.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\engine\\validated_bottom.py",
+      "source_sha256": "5383d499e9e7005628e84f1d46da781f66e08d49c10d61ea655ebf80c5dd8771"
+    },
+    {
+      "path": "src/engine/validated_review.html",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\engine\\validated_review.html",
+      "source_sha256": "3141bdab4b62a6a25d1978c53aec9f144324239428512b49f4420c6a81fab7b2"
+    },
+    {
+      "path": "src/index.html",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\src\\index.html",
+      "source_sha256": "dd2f85d0e5d1ede72b52be345b25b945f82aec6ae31a3b126240cb780a72ca91"
+    },
+    {
+      "path": "start.ps1",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\start.ps1",
+      "source_sha256": "60914b0d7f18c0486fbf3d2903bc636b5732487b15564f2d2caddeabcddd4b66"
+    },
+    {
+      "path": "tests/test_boundaries.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tests\\test_boundaries.py",
+      "source_sha256": "5eff7aa29af1cea5ddc87b0707332591297a3f7ce0266f9eee4d14d5274b0b7d"
+    },
+    {
+      "path": "tests/test_fault_junctions.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tests\\test_fault_junctions.py",
+      "source_sha256": "4564edab4836fd4cdfc17de51dfda25272d9bd524b8fb061403da40d2c4976f2"
+    },
+    {
+      "path": "tests/test_frame.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tests\\test_frame.py",
+      "source_sha256": "980500644e3647ca860f98066796c11c2b12474ddbd5ee1be6a8fdc9d12bf31e"
+    },
+    {
+      "path": "tests/test_frontend.cjs",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tests\\test_frontend.cjs",
+      "source_sha256": "9ba17ba1cd1a466656f56bc1733570178f983742cf71c003622264bc99d3851d"
+    },
+    {
+      "path": "tests/test_micro_bends.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tests\\test_micro_bends.py",
+      "source_sha256": "45cded2e9e29cfbcacc834d5195685cc8a94ca4919e84466cdec5dd9efa9f366"
+    },
+    {
+      "path": "tests/test_point_tables.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tests\\test_point_tables.py",
+      "source_sha256": "43349ba03b93763d8fc1a7aeb9f7b8008b492e633787cc12655614d4ea0e2583"
+    },
+    {
+      "path": "tests/test_review.cjs",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tests\\test_review.cjs",
+      "source_sha256": "01ce616d98a9b3c5b30164a20eb2a1810aaa3462c0bc5dbcec1631c377018787"
+    },
+    {
+      "path": "tests/test_review_csv.cjs",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tests\\test_review_csv.cjs",
+      "source_sha256": "9b0b0572946637c8d874d2eb1d32cf1dd080a161e5d8d5b62bb3f8b9119fdb7a"
+    },
+    {
+      "path": "tests/test_routes.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tests\\test_routes.py",
+      "source_sha256": "0454162fbd9217c77791944afff790a8db41cd5108ecbe90780a5de37f2eca55"
+    },
+    {
+      "path": "tools/generate_manifest.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tools\\generate_manifest.py",
+      "source_sha256": "8e928fa98356d45d9879d0e2e19ad240e31757b8d0d6f30dc585d08deeae1417"
+    },
+    {
+      "path": "tools/run_checks.ps1",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tools\\run_checks.ps1",
+      "source_sha256": "165f5549bd9d38e09c694f71ebc0b70be1623d822705c3874d4d3f4e6338aeb1"
+    },
+    {
+      "path": "tools/run_checks.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tools\\run_checks.py",
+      "source_sha256": "7096c97da59b30d3a757dbda0a75e9be937c376951858ce51f1b10b03562776d"
+    },
+    {
+      "path": "tools/verify_delivery.py",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\tools\\verify_delivery.py",
+      "source_sha256": "7fad9f2f38024e2e741069181daab6e7138f8b89cc7b6127dee5b1e09e702dc2"
+    },
+    {
+      "path": "打开提取网页.cmd",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\打开提取网页.cmd",
+      "source_sha256": "6861b4a517dfa641ce08045a3141e1ba70ef6e1e08ffa1ddb9beb92bbe9574ac"
+    },
+    {
+      "path": "运行检查.cmd",
+      "source": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付\\运行检查.cmd",
+      "source_sha256": "83ee78ecd3641cdb5ea95f7e9b8b4653a2556bf00c88f42d43a95291cca29867"
+    }
+  ],
+  "note": "Source snapshot remains unchanged; adaptations recorded separately."
+}

@@ -1,0 +1,2 @@
+# Preserve original bytes so delivery SHA-256 checks also pass after cloning.
+* -text

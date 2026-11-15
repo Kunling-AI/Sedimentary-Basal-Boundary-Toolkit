@@ -1,0 +1,19 @@
+{
+  "algorithm": "published-survey-origin-v2",
+  "section_id": "section_06",
+  "source_pdf_sha256": "b2f35300798581765a1c633477a1b7641e7744c7b9b2b2e4389c99be7d2314f9",
+  "status": "unresolved",
+  "reason_codes": [
+    "no_explicit_start_coordinate",
+    "no_supported_location_map"
+  ],
+  "reasons": [
+    "未读取到可唯一匹配、且坐标基准明确的原文起点经纬度。",
+    "未找到能自动配准并对应当前测线的位置图。"
+  ],
+  "profile_id": "Fig9",
+  "profile_evidence": null,
+  "record_id": null,
+  "source_figure_id": "Fig9",
+  "note": "自动查证已执行；找到有依据的坐标才填表，未确定时留空并记录原因。"
+}

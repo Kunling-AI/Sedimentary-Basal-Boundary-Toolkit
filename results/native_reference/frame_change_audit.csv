@@ -1,0 +1,16 @@
+﻿change,pixel_x,pixel_y,source_segment_id,point_kind
+excluded,1361.0,290.3439133199023,L201_0_7,vertical_intersection
+excluded,1361.0,290.3466393197613,L191_0_15,vertical_intersection
+excluded,1362.0,289.1159452842829,L201_0_7,vertical_intersection
+excluded,1362.0,289.1186282503926,L191_0_15,vertical_intersection
+excluded,1363.0,287.88797724866345,L201_0_7,vertical_intersection
+excluded,1363.0,287.8906171810239,L191_0_15,vertical_intersection
+excluded,1387.0,133.8240144590666,L220_0_4,vertical_intersection
+excluded,1387.0,133.83353434397029,L191_0_23,vertical_intersection
+excluded,1388.0,133.39506285082678,L220_0_4,vertical_intersection
+excluded,1388.0,133.41519296272634,L191_0_23,vertical_intersection
+excluded,1393.0,87.33151007867191,L223_0_36,vertical_intersection
+excluded,1394.0,87.13142498844914,L223_0_36,vertical_intersection
+excluded,1396.0,75.0,prepared_raster,region_boundary_fallback
+excluded,1396.4097280267472,77.24201373724554,L226_0_26,vertical_intersection
+native_endpoint_added,1395.7431042242654,86.78872930479997,L220_0_3,vertical_intersection

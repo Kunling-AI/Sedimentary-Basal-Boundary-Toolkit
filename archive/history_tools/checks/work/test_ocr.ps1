@@ -1,0 +1,1 @@
+& 'C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe' -NoProfile -NonInteractive -ExecutionPolicy Bypass -File 'outputs/sediment_bottom_app/engine/ocr_words.ps1' -ImagePath 'C:/Users/26766/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg'

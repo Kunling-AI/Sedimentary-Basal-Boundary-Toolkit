@@ -1,0 +1,141 @@
+{
+  "schema": "sediment-architecture-v1",
+  "description": "Allowed source-layer dependencies. The checker resolves local Python imports; engine siblings remain one preserved layer.",
+  "layers": [
+    {
+      "id": "entry",
+      "paths": [
+        "src/app.py"
+      ],
+      "depends_on": [
+        "configuration",
+        "http",
+        "services"
+      ],
+      "responsibility": "启动兼容入口，只组装与转交"
+    },
+    {
+      "id": "configuration",
+      "paths": [
+        "src/toolkit_config.py"
+      ],
+      "depends_on": [],
+      "responsibility": "版本、路径、公开输出白名单"
+    },
+    {
+      "id": "http",
+      "paths": [
+        "src/server/"
+      ],
+      "depends_on": [
+        "configuration",
+        "services",
+        "batch",
+        "model_api"
+      ],
+      "responsibility": "本地鉴权、路由、请求和响应、服务生命周期"
+    },
+    {
+      "id": "services",
+      "paths": [
+        "src/services/"
+      ],
+      "depends_on": [
+        "configuration",
+        "batch",
+        "model_api",
+        "engine",
+        "navigation",
+        "paper_import"
+      ],
+      "responsibility": "任务登记、输入准备、引擎调用、结果包装、模型用例"
+    },
+    {
+      "id": "batch",
+      "paths": [
+        "src/batch_import/"
+      ],
+      "depends_on": [],
+      "responsibility": "上传、配对、持久化队列、暂停重试、汇总下载；通过传入 state 调用取点"
+    },
+    {
+      "id": "model_api",
+      "paths": [
+        "src/model_api/"
+      ],
+      "depends_on": [],
+      "responsibility": "服务商协议、密钥配置、外部模型请求"
+    },
+    {
+      "id": "engine",
+      "paths": [
+        "src/engine/"
+      ],
+      "depends_on": [],
+      "responsibility": "已验证的拆图、标定、交点、断层、连接及标准点表"
+    },
+    {
+      "id": "navigation",
+      "paths": [
+        "src/navigation/"
+      ],
+      "depends_on": [],
+      "responsibility": "现代测线起点配准、误差检查、论文线索与独立证据记录"
+    },
+    {
+      "id": "paper_import",
+      "paths": [
+        "src/paper_import/"
+      ],
+      "depends_on": [],
+      "responsibility": "仅PDF输入的图注检索、恢复剖面选图、页面渲染与裁图证据"
+    },
+    {
+      "id": "web",
+      "paths": [
+        "src/web/",
+        "src/index.html"
+      ],
+      "depends_on": [],
+      "responsibility": "展示与操作；使用 HTTP JSON 访问后台"
+    }
+  ],
+  "entrypoints": {
+    "web": "src/app.py",
+    "workflow": "workflows/run.py",
+    "checks": "tools/run_checks.py",
+    "architecture_check": "tools/check_architecture.py"
+  },
+  "contracts": [
+    {
+      "name": "job.json",
+      "producer": "services.state / workflows",
+      "consumer": "engine/run_agent.py",
+      "purpose": "一张输入图的处理模式、输入路径、输出路径与有依据的标定；不含密钥"
+    },
+    {
+      "name": "batch manifest.json",
+      "producer": "batch_import.manager",
+      "consumer": "batch_import.manager / web/batch.js",
+      "purpose": "文件偏移、配对、任务、尝试次数、状态与结果索引；本地持久化"
+    },
+    {
+      "name": "graph.json",
+      "producer": "engine",
+      "consumer": "services.results / 核对页 / 点表导出",
+      "purpose": "独立node_id的点和连接；点位与连接待核对独立分类，局部图像证据只消除弱墨迹警告；重合段保留原图深度，不制造沉积填充"
+    },
+    {
+      "name": "每剖面标准 CSV",
+      "producer": "engine/point_table.py",
+      "consumer": "用户",
+      "purpose": "固定17列与约定文件名；TWT毫秒独立保存，缺少依据的物理或地理坐标留空"
+    },
+    {
+      "name": "最终点表17列",
+      "producer": "services.joint_export",
+      "consumer": "用户 / 批量联合下载",
+      "purpose": "最终表固定17列；depth_method、twt_ms位于depth_km之前；TWT未换算时深度留空；无尺度时chainage_km留空；路线坐标只写已核对的S/T/E对应行；人工海图配准优先，不按恢复距离插值；路线及绑定完整才标记完成"
+    }
+  ]
+}

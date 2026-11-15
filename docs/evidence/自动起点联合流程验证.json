@@ -1,0 +1,51 @@
+{
+  "build": "20261101-automatic-origin-v9",
+  "automatic_navigation": true,
+  "standalone_navigation": false,
+  "jobs": [
+    {
+      "job_id": "b_20261101_110325_d341fdb0aa74_t_774e6bbdba1ed67d_a1",
+      "sections": 24,
+      "profile_ids": [
+        "85d202",
+        "86w206",
+        "96w181"
+      ],
+      "located": 0,
+      "unresolved": 24,
+      "algorithm": [
+        "published-survey-origin-v2"
+      ],
+      "reasons": [
+        "no_explicit_start_coordinate",
+        "no_supported_location_map",
+        "section_start_direction_missing"
+      ]
+    },
+    {
+      "job_id": "b_20261101_110325_d341fdb0aa74_t_f5789236638c6e13_a1",
+      "sections": 8,
+      "profile_ids": [
+        "X4",
+        "X7"
+      ],
+      "located": 0,
+      "unresolved": 8,
+      "algorithm": [
+        "published-survey-origin-v2"
+      ],
+      "reasons": [
+        "no_explicit_start_coordinate",
+        "no_supported_location_map"
+      ]
+    }
+  ],
+  "final_archive_checks": {
+    "tables": 31,
+    "columns": 18,
+    "per_section_navigation_analyses": 31,
+    "all_missing_coordinates_remain_blank": true,
+    "archive": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\batches\\b_20261101_110325_d341fdb0aa74\\downloads\\joint_11_a084a113ff8b.zip"
+  },
+  "synthetic_tests": "9 cases: automatic coordinate fill, ordered turns, vector-grid estimates, ambiguity/datum/direction blocking, source-hash isolation, known-profile conflict, changed-caption cache isolation and pre-completion execution. Synthetic coordinates are not real survey locations."
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "chart-sources-v1",
+  "checked_date": "2026-10-28",
+  "providers": [
+    {
+      "id": "openseamap",
+      "name": "OpenSeaMap 公开航海参考图",
+      "kind": "public_nautical_reference",
+      "official_enc": false,
+      "crs": "EPSG:3857",
+      "coordinate_crs": "EPSG:4326",
+      "max_zoom": 17,
+      "base_url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "overlay_url": "https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",
+      "source_url": "https://openseamap.org/index.php?L=1&id=faq",
+      "attribution": [
+        {
+          "label": "© OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "label": "OpenSeaMap · 航海图层",
+          "url": "https://openseamap.org/index.php?L=1&id=faq"
+        }
+      ],
+      "policy_url": "https://operations.osmfoundation.org/policies/tiles/",
+      "note": "公开参考图层，非官方 ENC；只加载当前可见视窗，不批量下载。没有原测线定位资料时，海图不能自行确定测线起点。"
+    },
+    {
+      "id": "china_msa",
+      "name": "中国海事航海图书在线服务",
+      "kind": "official_portal",
+      "official_enc": true,
+      "source_url": "https://www.chart.msa.gov.cn/",
+      "note": "官方资料入口；本程序未接通授权ENC数据接口，不抓取受限海图、不把公开图层标为官方ENC。"
+    }
+  ]
+}

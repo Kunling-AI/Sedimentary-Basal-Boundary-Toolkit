@@ -1,0 +1,164 @@
+{
+  "organized_at": "2026-10-19T16:37:41+08:00",
+  "root": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界提取_整理交付",
+  "test_suite": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "delivery_integrity",
+        "passed": true,
+        "seconds": 0.84,
+        "output": "{\"passed\": true, \"manifest_files\": 312, \"tables\": 6, \"points\": 8277, \"pending_connections\": 9, \"missing_depth_panels\": [\"Fig9f\", \"Fig9a\"], \"csv_matches_geometry_and_browser_contract\": true, \"relative_example_paths\": true, \"build_labels_match\": true}"
+      },
+      {
+        "name": "test_boundaries.py",
+        "passed": true,
+        "seconds": 0.49,
+        "output": "{\"two_crossings_per_ray\": \"passed\", \"both_region_orientations\": \"passed\", \"interior_and_fault_tail_rejection\": \"passed\", \"try_farther_candidate_after_nearest_fails\": \"passed\", \"unmatched_point_retained_and_flagged\": \"passed\", \"coincident_vertical_edge_endpoints\": \"passed\", \"generic_vector_and_raster_runs\": \"passed\", \"required_region_mask\": \"passed\"}"
+      },
+      {
+        "name": "test_frame.py",
+        "passed": true,
+        "seconds": 0.39,
+        "output": "{\"left_and_right_wall_segments_excluded\": \"passed\", \"real_boundary_meeting_wall_retained\": \"passed\", \"steep_and_interior_vertical_edges_retained\": \"passed\", \"vector_frame_contact_endpoints_preserved\": \"passed\", \"raster_frame_guard_kept_empty\": \"passed\", \"invalid_frame_options_rejected\": \"passed\"}"
+      },
+      {
+        "name": "test_fault_junctions.py",
+        "passed": true,
+        "seconds": 0.12,
+        "output": "{\"center_of_thick_stroke\": true, \"normal_and_reverse_throws\": [{\"reverse_throw\": false, \"endpoints\": [[40.5, 30.0], [40.5, 60.0]]}, {\"reverse_throw\": true, \"endpoints\": [[40.5, 70.0], [40.5, 40.0]]}], \"independent_displaced_levels\": true, \"caps_do_not_overshoot\": true, \"curved_or_short_evidence_deferred\": true, \"semantic_conflict_deferred\": true}"
+      },
+      {
+        "name": "test_micro_bends.py",
+        "passed": true,
+        "seconds": 0.14,
+        "output": "{\"pixel_hooks_removed\": true, \"short_junction_bevel_collapsed\": true, \"normal_and_reverse_throws_preserved\": true, \"no_evidence_no_change\": true, \"terminal_curl_straightened\": true, \"frame_not_bridged\": true}"
+      },
+      {
+        "name": "test_point_tables.py",
+        "passed": true,
+        "seconds": 0.23,
+        "output": "{\"schema_fields\": 16, \"native_rows\": 1389, \"no_node_discarded\": true, \"independent_x_and_depth_calibration\": true, \"normalized_column_renamed\": true, \"unknown_horizon_not_assumed_basement\": true, \"geographic_pairs_and_movement\": true, \"before_after_preserved\": true, \"verified_cross_figure_T80\": true, \"fault_F2_not_used_as_profile\": true, \"stale_metadata_corrected\": true, \"unknown_paper_not_given_known_labels\": true}"
+      },
+      {
+        "name": "test_routes.py",
+        "passed": true,
+        "seconds": 0.24,
+        "output": "PASS v3 result routing: registered auto example, nested section files, batch review, downloads and traversal rejection."
+      },
+      {
+        "name": "test_frontend.cjs",
+        "passed": true,
+        "seconds": 0.08,
+        "output": "PASS v3 UI: only PDF and image required; advanced fields hidden; batch result tabs, section review and whole ZIP available."
+      },
+      {
+        "name": "test_review.cjs",
+        "passed": true,
+        "seconds": 0.25,
+        "output": "PASS v2 review: independent points/lines, pending rendering, edit invalidation, manual pairing, complete CSV/JSON exports."
+      },
+      {
+        "name": "test_review_csv.cjs",
+        "passed": true,
+        "seconds": 0.73,
+        "output": "PASS six current tables match every field; native coordinates and identity match, with 48 documented dynamic pending-reason additions. 7 fixtures, 9666 rows, 16 columns."
+      }
+    ],
+    "skipped": []
+  },
+  "engine_file_checks": [
+    {
+      "file": "auto_paper.py",
+      "unchanged": true,
+      "sha256": "5e2e73c81c9ba589fc0d38b7cd73cb3e4eaf2d1f216db26a30a4099d1301fb4b"
+    },
+    {
+      "file": "auto_prepare.py",
+      "unchanged": true,
+      "sha256": "886d1b52fecfa9f6c539948130cc32cc18c0b85d167414d7bbbdb274d3b96c7e"
+    },
+    {
+      "file": "centerline_geometry.py",
+      "unchanged": true,
+      "sha256": "9b971a546f0bba8ccfff4ab225ad9a98ab3757fd5ca2fe552b7937d88455cef0"
+    },
+    {
+      "file": "extract_bottom_up.py",
+      "unchanged": true,
+      "sha256": "01434775c9b91c72c569dc686fd21df3a541c63d6bc3501935920c9c1dfdb8cf"
+    },
+    {
+      "file": "extract_fig9e.py",
+      "unchanged": true,
+      "sha256": "d598e58d7c8b131aea48d4139f6488d15d4bdb8ff908a74cd1d655f27d0368ed"
+    },
+    {
+      "file": "ocr_words.ps1",
+      "unchanged": true,
+      "sha256": "a009497a3885b9e5cff41c931936e081acd3c2de79cec3d6184d7ad42f00be0d"
+    },
+    {
+      "file": "point_table.py",
+      "unchanged": true,
+      "sha256": "1a6c07d11d2fa8aaaaf6b4cd4317ac174bbe643b526b047ecdfc715ec0aed304"
+    },
+    {
+      "file": "run_agent.py",
+      "unchanged": true,
+      "sha256": "7e37168b72f0948bf89ff219551293b16a4e29afe51c2be9330febc0d6307665"
+    },
+    {
+      "file": "validated_bottom.py",
+      "unchanged": true,
+      "sha256": "5383d499e9e7005628e84f1d46da781f66e08d49c10d61ea655ebf80c5dd8771"
+    },
+    {
+      "file": "validated_review.html",
+      "unchanged": true,
+      "sha256": "3141bdab4b62a6a25d1978c53aec9f144324239428512b49f4420c6a81fab7b2"
+    }
+  ],
+  "result_checks": [
+    {
+      "folder": "results/current/section_01",
+      "graph_and_coordinates_unchanged": true,
+      "csv_sha256": "3a34251db03b1999166b4fded2992f7334d33e21b43640dec3c31b71b4d55ba1"
+    },
+    {
+      "folder": "results/current/section_02",
+      "graph_and_coordinates_unchanged": true,
+      "csv_sha256": "281ad36a4e9f4b05b9bdbafe424b282393acc30eeaaea9cc95194fc0cd8d979d"
+    },
+    {
+      "folder": "results/current/section_03",
+      "graph_and_coordinates_unchanged": true,
+      "csv_sha256": "a2dd5609bf86bd77c24a1467ab10f31faab99eb011c724b78cacd0e38be5bd88"
+    },
+    {
+      "folder": "results/current/section_04",
+      "graph_and_coordinates_unchanged": true,
+      "csv_sha256": "6d1541bd4db3e6fce60be53c6c8ca643889fd0d2370a223f22be50cf95cb46c6"
+    },
+    {
+      "folder": "results/current/section_05",
+      "graph_and_coordinates_unchanged": true,
+      "csv_sha256": "7626c94b4ba927bc1bdbb7ffaca259e4ba252f7693502d487c5a7bc4b7af0d88"
+    },
+    {
+      "folder": "results/current/section_06",
+      "graph_and_coordinates_unchanged": true,
+      "csv_sha256": "6cbfcf1bb502e0c8542f7d8195777c1678a12b5f5266dbeb4c7ad02f551d66f5"
+    },
+    {
+      "folder": "results/native_reference",
+      "graph_and_coordinates_unchanged": true,
+      "csv_sha256": "9f945915c0e7bf356c7766bd274be86a84e4cd312dabb401cba50ab0c33dfd40"
+    }
+  ],
+  "algorithm_and_existing_coordinates_unchanged": true,
+  "adapted_files": "app.py/index.html/start.ps1 and test paths only; distinct build 20261019-organized-v1",
+  "known_reference_difference": "原生单图核对页动态补充connection_unconfirmed原因，固定CSV的notes没有该后缀。检查严格限定此说明差异；当前六图逐字段一致；原始点表未重写。",
+  "packaging": "Only the readable project snapshot; runtime/test artifacts and external historical file bodies excluded.",
+  "not_performed": "未启动新的网页服务、未重新处理真实论文图像、未调用模型API、未同步已安装技能、未发布公网服务。"
+}

@@ -1,0 +1,7 @@
+﻿section_id,status,point_count,physical_calibrated,pending_connections,adjusted_visible_tip_trace_count
+section_01,done,1311,False,0,4
+section_02,done,1316,True,3,3
+section_03,done,1322,True,2,3
+section_04,done,1450,True,2,3
+section_05,done,1429,True,0,4
+section_06,done,1449,False,2,3

@@ -1,0 +1,1503 @@
+{
+  "build": "20261101-adaptive-thin-edges-v11",
+  "source_batch": "b_20261101_110325_d341fdb0aa74",
+  "datasets": [
+    {
+      "job_id": "b_20261101_110325_d341fdb0aa74_t_774e6bbdba1ed67d_a2",
+      "profile_url": "http://127.0.0.1:8893/profiles?job=b_20261101_110325_d341fdb0aa74_t_774e6bbdba1ed67d_a2",
+      "section_count": 24,
+      "success_count": 24,
+      "point_count": 35297,
+      "sections": [
+        {
+          "section": "section_01",
+          "status": "done",
+          "points": 1443,
+          "pending": 37,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              951,
+              192
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 7,
+                "verified_point_count": 3,
+                "review_point_count": 4,
+                "visible_target_pixel_count": 7,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 7,
+                "verified_point_count": 6,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 961,
+            "ambiguous_point_count": 147,
+            "protected_source_count": 25,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1443,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig9_86w206_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_02",
+          "status": "done",
+          "points": 1461,
+          "pending": 18,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              951,
+              171
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              },
+              "right": {
+                "examined_point_count": 7,
+                "verified_point_count": 6,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 971,
+            "ambiguous_point_count": 95,
+            "protected_source_count": 20,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1461,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig9_86w206_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_03",
+          "status": "done",
+          "points": 1481,
+          "pending": 44,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              951,
+              182
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 9,
+                "verified_point_count": 3,
+                "review_point_count": 6,
+                "visible_target_pixel_count": 9,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 7,
+                "verified_point_count": 6,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1005,
+            "ambiguous_point_count": 173,
+            "protected_source_count": 25,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1481,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig9_86w206_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_04",
+          "status": "done",
+          "points": 1501,
+          "pending": 41,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              949,
+              157
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 14,
+                "verified_point_count": 3,
+                "review_point_count": 11,
+                "visible_target_pixel_count": 13,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 8,
+                "verified_point_count": 6,
+                "review_point_count": 2,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1034,
+            "ambiguous_point_count": 204,
+            "protected_source_count": 33,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1501,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig9_86w206_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_05",
+          "status": "done",
+          "points": 1463,
+          "pending": 9,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              939,
+              144
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 6,
+                "verified_point_count": 4,
+                "review_point_count": 2,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 7,
+                "verified_point_count": 5,
+                "review_point_count": 2,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 913,
+            "ambiguous_point_count": 133,
+            "protected_source_count": 26,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1463,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig9_86w206_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_06",
+          "status": "done",
+          "points": 1330,
+          "pending": 4,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              927,
+              121
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 9,
+                "verified_point_count": 7,
+                "review_point_count": 2,
+                "visible_target_pixel_count": 7,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 798,
+            "ambiguous_point_count": 84,
+            "protected_source_count": 22,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1330,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig9_86w206_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_07",
+          "status": "done",
+          "points": 1139,
+          "pending": 28,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              848,
+              103
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 9,
+                "verified_point_count": 5,
+                "review_point_count": 4,
+                "visible_target_pixel_count": 8,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 728,
+            "ambiguous_point_count": 128,
+            "protected_source_count": 26,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1139,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig9_86w206_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_08",
+          "status": "done",
+          "points": 884,
+          "pending": 11,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              801,
+              67
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              },
+              "right": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 547,
+            "ambiguous_point_count": 66,
+            "protected_source_count": 17,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 884,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig9_86w206_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_09",
+          "status": "done",
+          "points": 1770,
+          "pending": 99,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1227,
+              147
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 7,
+                "verified_point_count": 6,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 7,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 6,
+                "verified_point_count": 5,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1247,
+            "ambiguous_point_count": 496,
+            "protected_source_count": 23,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1770,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig10_96w181_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_10",
+          "status": "done",
+          "points": 2024,
+          "pending": 214,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1228,
+              131
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 7,
+                "verified_point_count": 7,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 7,
+                "status": "checked_visible_interface"
+              },
+              "right": {
+                "examined_point_count": 5,
+                "verified_point_count": 4,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 5,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1432,
+            "ambiguous_point_count": 713,
+            "protected_source_count": 28,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 2024,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig10_96w181_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_11",
+          "status": "done",
+          "points": 1920,
+          "pending": 191,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1227,
+              142
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 7,
+                "verified_point_count": 7,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 7,
+                "status": "checked_visible_interface"
+              },
+              "right": {
+                "examined_point_count": 7,
+                "verified_point_count": 4,
+                "review_point_count": 3,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1367,
+            "ambiguous_point_count": 711,
+            "protected_source_count": 33,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1920,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig10_96w181_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_12",
+          "status": "done",
+          "points": 1803,
+          "pending": 165,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1219,
+              128
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 7,
+                "verified_point_count": 7,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 7,
+                "status": "checked_visible_interface"
+              },
+              "right": {
+                "examined_point_count": 6,
+                "verified_point_count": 5,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1294,
+            "ambiguous_point_count": 540,
+            "protected_source_count": 25,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1803,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig10_96w181_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_13",
+          "status": "done",
+          "points": 1769,
+          "pending": 112,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1217,
+              119
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              },
+              "right": {
+                "examined_point_count": 5,
+                "verified_point_count": 4,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 5,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1195,
+            "ambiguous_point_count": 486,
+            "protected_source_count": 18,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1769,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig10_96w181_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_14",
+          "status": "done",
+          "points": 1847,
+          "pending": 144,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1201,
+              101
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 7,
+                "verified_point_count": 7,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 7,
+                "status": "checked_visible_interface"
+              },
+              "right": {
+                "examined_point_count": 6,
+                "verified_point_count": 5,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 5,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1307,
+            "ambiguous_point_count": 597,
+            "protected_source_count": 36,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1847,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig10_96w181_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_15",
+          "status": "done",
+          "points": 2627,
+          "pending": 100,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1127,
+              98
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 14,
+                "verified_point_count": 14,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 14,
+                "status": "checked_visible_interface"
+              },
+              "right": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1493,
+            "ambiguous_point_count": 473,
+            "protected_source_count": 30,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 2627,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig10_96w181_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_16",
+          "status": "done",
+          "points": 876,
+          "pending": 19,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1061,
+              62
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              },
+              "right": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 446,
+            "ambiguous_point_count": 57,
+            "protected_source_count": 12,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 876,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig10_96w181_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_17",
+          "status": "done",
+          "points": 1187,
+          "pending": 14,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              951,
+              132
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 9,
+                "verified_point_count": 7,
+                "review_point_count": 2,
+                "visible_target_pixel_count": 7,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 7,
+                "verified_point_count": 6,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 7,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 593,
+            "ambiguous_point_count": 38,
+            "protected_source_count": 14,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1187,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig11_85d202_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_18",
+          "status": "done",
+          "points": 1176,
+          "pending": 55,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              953,
+              118
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 7,
+                "verified_point_count": 3,
+                "review_point_count": 4,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 7,
+                "verified_point_count": 6,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 7,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 582,
+            "ambiguous_point_count": 112,
+            "protected_source_count": 15,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1176,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig11_85d202_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_19",
+          "status": "done",
+          "points": 1160,
+          "pending": 28,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              952,
+              128
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 9,
+                "verified_point_count": 5,
+                "review_point_count": 4,
+                "visible_target_pixel_count": 7,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 7,
+                "verified_point_count": 6,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 7,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 577,
+            "ambiguous_point_count": 65,
+            "protected_source_count": 13,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1160,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig11_85d202_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_20",
+          "status": "done",
+          "points": 1165,
+          "pending": 33,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              949,
+              126
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 8,
+                "verified_point_count": 4,
+                "review_point_count": 4,
+                "visible_target_pixel_count": 7,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 7,
+                "verified_point_count": 6,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 7,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 526,
+            "ambiguous_point_count": 65,
+            "protected_source_count": 13,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1165,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig11_85d202_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_21",
+          "status": "done",
+          "points": 1183,
+          "pending": 14,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              949,
+              122
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 10,
+                "verified_point_count": 3,
+                "review_point_count": 7,
+                "visible_target_pixel_count": 12,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 5,
+                "verified_point_count": 4,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 5,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 564,
+            "ambiguous_point_count": 32,
+            "protected_source_count": 14,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1183,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig11_85d202_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_22",
+          "status": "done",
+          "points": 1949,
+          "pending": 28,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              930,
+              91
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 17,
+                "verified_point_count": 8,
+                "review_point_count": 9,
+                "visible_target_pixel_count": 13,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 10,
+                "verified_point_count": 8,
+                "review_point_count": 2,
+                "visible_target_pixel_count": 11,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 706,
+            "ambiguous_point_count": 37,
+            "protected_source_count": 15,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1949,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig11_85d202_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_23",
+          "status": "done",
+          "points": 1480,
+          "pending": 44,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              894,
+              77
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 13,
+                "verified_point_count": 10,
+                "review_point_count": 3,
+                "visible_target_pixel_count": 13,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1008,
+            "ambiguous_point_count": 127,
+            "protected_source_count": 11,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1480,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig11_85d202_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_24",
+          "status": "done",
+          "points": 659,
+          "pending": 32,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              859,
+              62
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              },
+              "right": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 467,
+            "ambiguous_point_count": 61,
+            "protected_source_count": 4,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 659,
+          "joint_table": "joint_points/paper_82e7d789e3_Fig11_85d202_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        }
+      ]
+    },
+    {
+      "job_id": "b_20261101_110325_d341fdb0aa74_t_f5789236638c6e13_a2",
+      "profile_url": "http://127.0.0.1:8893/profiles?job=b_20261101_110325_d341fdb0aa74_t_f5789236638c6e13_a2",
+      "section_count": 8,
+      "success_count": 8,
+      "point_count": 20068,
+      "sections": [
+        {
+          "section": "section_01",
+          "status": "done",
+          "points": 1680,
+          "pending": 74,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1035,
+              226
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 7,
+                "verified_point_count": 4,
+                "review_point_count": 3,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 6,
+                "verified_point_count": 5,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 824,
+            "ambiguous_point_count": 254,
+            "protected_source_count": 33,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 1680,
+          "joint_table": "joint_points/paper_129c7b95e7_Fig8_X4_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_02",
+          "status": "done",
+          "points": 3094,
+          "pending": 145,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1035,
+              216
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              },
+              "right": {
+                "examined_point_count": 14,
+                "verified_point_count": 10,
+                "review_point_count": 4,
+                "visible_target_pixel_count": 12,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1152,
+            "ambiguous_point_count": 481,
+            "protected_source_count": 47,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 3094,
+          "joint_table": "joint_points/paper_129c7b95e7_Fig8_X4_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_03",
+          "status": "done",
+          "points": 2934,
+          "pending": 56,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              972,
+              192
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              },
+              "right": {
+                "examined_point_count": 15,
+                "verified_point_count": 11,
+                "review_point_count": 4,
+                "visible_target_pixel_count": 14,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 948,
+            "ambiguous_point_count": 185,
+            "protected_source_count": 32,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 2934,
+          "joint_table": "joint_points/paper_129c7b95e7_Fig8_X4_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_04",
+          "status": "done",
+          "points": 200,
+          "pending": 8,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              910,
+              66
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              },
+              "right": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 162,
+            "ambiguous_point_count": 29,
+            "protected_source_count": 4,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 200,
+          "joint_table": "joint_points/paper_129c7b95e7_Fig8_X4_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_05",
+          "status": "done",
+          "points": 2246,
+          "pending": 142,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1510,
+              188
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 8,
+                "verified_point_count": 7,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 8,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 6,
+                "verified_point_count": 5,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1330,
+            "ambiguous_point_count": 312,
+            "protected_source_count": 50,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 2246,
+          "joint_table": "joint_points/paper_129c7b95e7_Fig9_X7_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_06",
+          "status": "done",
+          "points": 4595,
+          "pending": 158,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1481,
+              155
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 24,
+                "verified_point_count": 20,
+                "review_point_count": 4,
+                "visible_target_pixel_count": 20,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 21,
+                "verified_point_count": 14,
+                "review_point_count": 7,
+                "visible_target_pixel_count": 14,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 3196,
+            "ambiguous_point_count": 857,
+            "protected_source_count": 61,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 4595,
+          "joint_table": "joint_points/paper_129c7b95e7_Fig9_X7_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_07",
+          "status": "done",
+          "points": 2238,
+          "pending": 70,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1481,
+              124
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 11,
+                "verified_point_count": 7,
+                "review_point_count": 4,
+                "visible_target_pixel_count": 7,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 6,
+                "verified_point_count": 5,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 6,
+                "status": "needs_review"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 1414,
+            "ambiguous_point_count": 436,
+            "protected_source_count": 73,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 2238,
+          "joint_table": "joint_points/paper_129c7b95e7_Fig9_X7_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        },
+        {
+          "section": "section_08",
+          "status": "done",
+          "points": 3081,
+          "pending": 39,
+          "edge_audit": {
+            "schema": "sediment-edge-audit-v1",
+            "frame_px": [
+              3,
+              3,
+              1466,
+              98
+            ],
+            "edge_band_px": 6,
+            "sides": {
+              "left": {
+                "examined_point_count": 5,
+                "verified_point_count": 4,
+                "review_point_count": 1,
+                "visible_target_pixel_count": 5,
+                "status": "needs_review"
+              },
+              "right": {
+                "examined_point_count": 0,
+                "verified_point_count": 0,
+                "review_point_count": 0,
+                "visible_target_pixel_count": 0,
+                "status": "no_visible_target"
+              }
+            },
+            "excluded_segment_count": 0,
+            "excluded_segments": [],
+            "note": "Only observed frame ink is excluded; visible geological tips remain, occluded contacts require review."
+          },
+          "thin_layer_audit": {
+            "schema": "sediment-thin-layer-audit-v1",
+            "guarded_point_count": 2773,
+            "ambiguous_point_count": 783,
+            "protected_source_count": 42,
+            "learning_window_px": 3,
+            "thin_tip_projection": false
+          },
+          "final_columns": 18,
+          "final_rows": 3081,
+          "joint_table": "joint_points/paper_129c7b95e7_Fig9_X7_stage_uncertain_uncertain_boundary_x_normalized.csv"
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "suite_count": 25,
+    "skipped": [],
+    "synthetic_adaptive_cases": 9
+  },
+  "scope": "Successful candidate generation is not a geological accuracy claim; frame-occluded contacts remain review candidates. Native 8277/9 dataset and 10 engine hashes retained."
+}

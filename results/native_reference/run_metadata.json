@@ -1,0 +1,644 @@
+{
+  "algorithm": "all-intersections-validated-nearest-v3",
+  "regular_trace_count": 1297,
+  "regular_detected_count": 1296,
+  "regular_missing_count": 1,
+  "frame_excluded_trace_count": 1,
+  "unexplained_missing_trace_count": 0,
+  "multi_intersection_trace_count": 17,
+  "valid_point_count": 1389,
+  "continuous_point_count": 1389,
+  "validated_connection_count": 1361,
+  "pending_connection_count": 34,
+  "polyline_count": 28,
+  "constructed_point_count": 0,
+  "endpoint_candidate_count": 46,
+  "valid_endpoint_count": 46,
+  "all_valid_points_preserved": true,
+  "validation": {
+    "probe_px": 1.5,
+    "boundary_tolerance_px": 2.5,
+    "minimum_interface_support": 0.8,
+    "maximum_off_boundary_run_px": 2.0,
+    "maximum_trace_gap_px": 2.1,
+    "maximum_connection_px": 60.0
+  },
+  "calibration": {
+    "distance_origin": "left frame of restored Fig.9e; not a geodetic origin",
+    "depth_reference": "figure depth=0; geodetic vertical datum not supplied",
+    "depth_positive": "down",
+    "form_origin": "top-left of PDF Form /I10",
+    "form_left_x": 14.534699999999987,
+    "form_zero_depth_y": 138.14620000000002,
+    "form_scale_bar_x": [
+      99.0769,
+      115.8659
+    ],
+    "scale_bar_length_km": 10,
+    "depth_km_per_form_unit": 0.11910906419978562,
+    "distance_km_per_form_unit": 0.5956280898207159,
+    "form_to_screenshot": {
+      "sx": 6.943997942519127,
+      "sy": 6.943065867312503,
+      "tx": -0.4289268951326619,
+      "ty": -894.1581659189267
+    },
+    "tick_checks": [
+      {
+        "nominal_depth_km": 0,
+        "form_y": 138.14620000000002,
+        "screenshot_y": 65.0,
+        "axis_linear_residual_km": 0.0,
+        "registration_residual_px": 0.0
+      },
+      {
+        "nominal_depth_km": 2,
+        "form_y": 154.73520000000002,
+        "screenshot_y": 180.0,
+        "axis_linear_residual_km": -0.024099733989756622,
+        "registration_residual_px": 0.1785196728471874
+      },
+      {
+        "nominal_depth_km": 4,
+        "form_y": 171.88170000000002,
+        "screenshot_y": 299.0,
+        "axis_linear_residual_km": 0.01820383531186831,
+        "registration_residual_px": 0.2277985667210487
+      },
+      {
+        "nominal_depth_km": 6,
+        "form_y": 188.75170000000003,
+        "screenshot_y": 416.5,
+        "axis_linear_residual_km": 0.02757374836225157,
+        "registration_residual_px": -0.14268025171713816
+      },
+      {
+        "nominal_depth_km": 8,
+        "form_y": 205.57420000000002,
+        "screenshot_y": 533.0,
+        "axis_linear_residual_km": 0.03128598086314405,
+        "registration_residual_px": 0.15704530114749105
+      },
+      {
+        "nominal_depth_km": 10,
+        "form_y": 222.2812,
+        "screenshot_y": 649.0,
+        "axis_linear_residual_km": 0.021241116448962316,
+        "registration_residual_px": 0.15484674633739814
+      },
+      {
+        "nominal_depth_km": 12,
+        "form_y": 238.8942,
+        "screenshot_y": 764.5,
+        "axis_linear_residual_km": 0.0,
+        "registration_residual_px": 0.0
+      }
+    ],
+    "max_internal_tick_residual_m": 31.285980863144047,
+    "image_pixel_origin": "top-left, zero-based; x right, y down",
+    "km_per_screenshot_x_pixel": 0.08577596000908885,
+    "km_per_screenshot_y_pixel": 0.017155110793423873
+  },
+  "physical_calibrated": true,
+  "coordinate_units": "km",
+  "image_provenance": {},
+  "automatic_preparation": null,
+  "distance_range_km": [
+    0.0,
+    111.10072070998869
+  ],
+  "depth_range_km": [
+    0.3737880652717653,
+    11.046341366577998
+  ],
+  "geographic_start": {
+    "longitude": null,
+    "latitude": null
+  },
+  "review_status": "visual_checked_pending_connections",
+  "preparation": {
+    "layer_polygon_count": 74,
+    "source_boundary_count": 23,
+    "frame_px": [
+      100.5,
+      64.99999999999989,
+      1396.6944319423903,
+      795.9173730495891
+    ],
+    "frame_guard_half_width_px": 3.0,
+    "frame_segments_excluded": [
+      {
+        "source_segment_id": "L181_0_25",
+        "points_px": [
+          [
+            100.5000000000001,
+            150.49899600984645
+          ],
+          [
+            100.5000000000001,
+            164.40595694207332
+          ]
+        ]
+      },
+      {
+        "source_segment_id": "L207_0_26",
+        "points_px": [
+          [
+            100.53402558991844,
+            164.70103724143405
+          ],
+          [
+            100.49930560020584,
+            184.59986401715173
+          ]
+        ]
+      },
+      {
+        "source_segment_id": "L209_0_22",
+        "points_px": [
+          [
+            100.5590239825115,
+            130.58906032874097
+          ],
+          [
+            100.49652800102884,
+            150.50177323619323
+          ]
+        ]
+      },
+      {
+        "source_segment_id": "L221_0_20",
+        "points_px": [
+          [
+            100.5000000000001,
+            95.55018412276183
+          ],
+          [
+            100.56249598148277,
+            130.59183755508798
+          ]
+        ]
+      },
+      {
+        "source_segment_id": "L223_0_37",
+        "points_px": [
+          [
+            1394.8278852954413,
+            86.96577748441666
+          ],
+          [
+            1394.8348292933838,
+            77.27325753364823
+          ]
+        ]
+      },
+      {
+        "source_segment_id": "L225_0_20",
+        "points_px": [
+          [
+            100.56249598148277,
+            76.75322190018653
+          ],
+          [
+            100.56249598148277,
+            95.55504426886876
+          ]
+        ]
+      },
+      {
+        "source_segment_id": "L226_0_26",
+        "points_px": [
+          [
+            1396.2291840802416,
+            72.54155814507487
+          ],
+          [
+            1396.4097280267472,
+            77.24201373724554
+          ]
+        ]
+      },
+      {
+        "source_segment_id": "L227_0_6",
+        "points_px": [
+          [
+            100.56457918086551,
+            64.99583416047949
+          ],
+          [
+            100.56457918086551,
+            76.75738773970704
+          ]
+        ]
+      },
+      {
+        "source_segment_id": "L229_0_4",
+        "points_px": [
+          [
+            1394.8410788915319,
+            72.56516456902364
+          ],
+          [
+            1394.8410788915319,
+            66.28863302497325
+          ]
+        ]
+      }
+    ],
+    "strict_outline_frame_neighborhood_px": 40.0,
+    "nearby_internal_segments_rejected": 7,
+    "rejected_internal_segments": [
+      {
+        "source_segment_id": "L191_0_14",
+        "points_px": [
+          [
+            1357.1842988490966,
+            294.9588545182039
+          ],
+          [
+            1360.394270397994,
+            291.090481976069
+          ]
+        ],
+        "normal_interface_support": 0.0
+      },
+      {
+        "source_segment_id": "L191_0_15",
+        "points_px": [
+          [
+            1360.394270397994,
+            291.090481976069
+          ],
+          [
+            1363.4903169806466,
+            287.2885025012904
+          ]
+        ],
+        "normal_interface_support": 0.5555555555555556
+      },
+      {
+        "source_segment_id": "L191_0_23",
+        "points_px": [
+          [
+            1388.412325596348,
+            133.2427001032279
+          ],
+          [
+            1384.5989857262264,
+            134.8379779716472
+          ]
+        ],
+        "normal_interface_support": 0.0
+      },
+      {
+        "source_segment_id": "L201_0_7",
+        "points_px": [
+          [
+            1363.491011380441,
+            287.2850309683565
+          ],
+          [
+            1360.3948562978203,
+            291.08701044313534
+          ]
+        ],
+        "normal_interface_support": 0.5555555555555556
+      },
+      {
+        "source_segment_id": "L201_0_8",
+        "points_px": [
+          [
+            1360.3948562978203,
+            291.08701044313534
+          ],
+          [
+            1357.1841252491479,
+            294.95538298527003
+          ]
+        ],
+        "normal_interface_support": 0.0
+      },
+      {
+        "source_segment_id": "L207_0_27",
+        "points_px": [
+          [
+            100.49930560020584,
+            184.59986401715173
+          ],
+          [
+            102.48589593346149,
+            185.1306576735219
+          ]
+        ],
+        "normal_interface_support": 0.5555555555555556
+      },
+      {
+        "source_segment_id": "L220_0_4",
+        "points_px": [
+          [
+            1388.6255063331832,
+            133.12675090324365
+          ],
+          [
+            1381.827332347457,
+            136.042838567515
+          ]
+        ],
+        "normal_interface_support": 0.0
+      }
+    ],
+    "preparation": "PDF layer polygons without RGB classification; 3x3 median removes subpixel fill seams; target components seeded by prepared basal strokes; frame-following segments removed and native outline normals checked at 0.75 px",
+    "scope": "Yu Fig.9e adapter; a new paper requires its own target-boundary preparation."
+  },
+  "limits": [
+    "All crossings of prepared target boundaries are tested; unseen or unprepared horizons cannot be inferred.",
+    "Either region orientation is eligible. Target preparation excludes unrelated top surfaces.",
+    "Links that fail validation remain pending; disconnected points are retained without forced interpolation.",
+    "Distances for nearest pairing and validation thresholds are in original image pixels."
+  ],
+  "agent_skill": "sediment-bottom-agent",
+  "job": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\agent_jobs\\yu_fig9e_v2.json",
+  "job_config": {
+    "name": "Yu2026_Fig9e_EndLiulang_validated_nearest_v2",
+    "mode": "yu-fig9e",
+    "pdf": "C:/Users/26766/Desktop/Lang2026_jiang/文献/files/63/Yu 等 - 2026 - Structural styles and growth of inversion structures in the Xihu Depression, East China Sea Shelf Ba.pdf",
+    "image": "C:/Users/26766/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg",
+    "out": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\agent_example_v2",
+    "step_px": 1,
+    "export_metadata": {
+      "profile_id": "Fig9",
+      "source_type": "restored_section",
+      "horizon_name": "T80",
+      "horizon_type": "restored_basement",
+      "profile_note": "profile_id=Fig9 采用原文第2页 Fig.1b 对此测线的标注，Fig.9 图注与之对应；未给出独立测线代号。F2 为断层编号，不当作测线名。",
+      "horizon_note": "原文第9页 Fig.9 图例灰色 E2b 对应第4页 Fig.2 宝石组，其底界为 T80。restored_basement 是项目对恢复剖面底界的分类，不等同于变质基底 Tg。",
+      "metadata_evidence": {
+        "schema": "literature-metadata-evidence-v1",
+        "status": "verified_cross_figure",
+        "paper_doi": "10.1016/j.marger.2026.207821",
+        "verified_pdf_sha256": [
+          "b1814def40c8f26ed3f48460736722608aa674b464e60e2052f226adb178d634",
+          "b2f35300798581765a1c633477a1b7641e7744c7b9b2b2e4389c99be7d2314f9"
+        ],
+        "profile_id": {
+          "value": "Fig9",
+          "kind": "published_map_line_label",
+          "independent_line_code": null,
+          "sources": [
+            {
+              "pdf_page": 2,
+              "figure": "Fig1b",
+              "observation": "目标黑色地震测线标注为 Fig.9。"
+            },
+            {
+              "pdf_page": 9,
+              "figure": "Fig9",
+              "observation": "图注明确说明剖面位置见 Fig.1b；a-f 为同一条平衡剖面的阶段。"
+            }
+          ],
+          "excluded_label": {
+            "value": "F2",
+            "reason": "正文第5页和 Fig.4b 将 F2 明确定义为断层。"
+          }
+        },
+        "horizon_name": {
+          "value": "T80",
+          "formation": "Baoshi Formation",
+          "sources": [
+            {
+              "pdf_page": 9,
+              "figure": "Fig9 legend",
+              "observation": "目标最下部灰色地层图例标为 E2b。"
+            },
+            {
+              "pdf_page": 4,
+              "figure": "Fig2",
+              "observation": "E2b 对应宝石组 Baoshi；其底界的 Horizon number 为 T80，T50 在组内，T40 为其顶界。"
+            }
+          ],
+          "not_crystalline_basement": "Tg 位于白垩系下方，不能与 T80 混用。"
+        },
+        "horizon_type": {
+          "value": "restored_basement",
+          "basis": "用户点表分类：恢复剖面中的基底或沉积底界。",
+          "figure_context": "Fig.9 为平衡恢复剖面组；f 为该组的现今参考状态，source_stage=present。"
+        },
+        "source_type": {
+          "value": "restored_section",
+          "sources": [
+            {
+              "pdf_page": 9,
+              "figure": "Fig9",
+              "observation": "Balanced cross-section；a-f 阶段按面板标签读取。"
+            }
+          ]
+        },
+        "navigation": "Fig.1b 无可用于可靠经纬度配准的经纬网；不由线位示意图捏造坐标。"
+      },
+      "figure_id": "Fig9e",
+      "source_stage": "end_Liulang_Fm",
+      "paper_id": "Yu2026",
+      "literature_search": {
+        "status": "text_candidates_require_cross_figure_review",
+        "pages_searched": 12,
+        "candidate_pages": [
+          {
+            "pdf_page": 2,
+            "candidate_snippets": [
+              "t hydrocarbon-rich area and is characterized by the typical inversion Fig. 1. Location and structural subdivision of the ECSSB and the Xihu Depression. (a) Regional structural framework showing the tectonic"
+            ]
+          },
+          {
+            "pdf_page": 3,
+            "candidate_snippets": [
+              "rgence zone of the Indian- Australian, Pacific, and Eurasian plates ( Fig. 1 a) ( Suo et al., 2015 ; Zhang et al., 2016a , b ; Zhou et al., 2019 ; Cheng et al., 2023 ). Its for - mation and evolution are cl",
+              "sion Belt, the Central Uplift Belt, and the Eastern Depression Belt ( Fig. 1 a) ( Zhang et al., 2014a , b ). The ECSSB has un - dergone a complex Mesozoic – Cenozoic evolution histories. Due to the limitati",
+              "ft folded belt to the east, and the Diaobei depression to the south ( Fig. 1 a) ( Zhang et al., 2013 ; Yu et al., 2024 ). The Cenozoic strata within the Xihu Depression are predominantly composed of clastic",
+              "et confirmed by drilling, only interpreted from seismic data), Eocene Baoshi and Pinghu formations; the Oligocene Huagang Forma - tion; the Miocene Longjing, Yuquan, and Liulang formations; the Pliocene San",
+              "ns; the Pliocene Santan Formation; and the Quaternary Donghai Group ( Fig. 2 ), with a maximum thickness of approximately 15,000 m ( Zhou, 2020 ; Yu et al., 2024 ). The syn-rift sequences in the depression ",
+              " structural belt (CSB), and the Eastern faulted terrace belt (EFTB) ( Fig. 1 b) ( Wang et al., 2020a , b ; Yu et al., 2023 ). Since the Late Mesozoic, the ECSSB has experienced multiple phases of tectonic a",
+              "epresentative structural belt for inversion structures in the ECSSB ( Fig. 1 ). Because of its favorable structural configurations, large-scale traps, and other good hydrocarbon conditions, this CSB is serv",
+              "on grid in combination with variance time slices to enhance fault and horizon interpretation. These datasets provided the basis for delineating Cenozoic inversion structures in the Xihu Depression. Seismic h",
+              "eted through closed-loop seismic correlation. In undrilled intervals, horizon identification relied mainly on seismic reflection configurations. Fault interpretation was based on reflection offsets and disco",
+              "have not yet been penetrated by drilling within the Xihu Depression ( Fig. 2 ), their deep geometric reconstruction in the balanced sections carries inherent uncertainties and relies on regional structural "
+            ]
+          },
+          {
+            "pdf_page": 4,
+            "candidate_snippets": [
+              "to the fault and the position of the null point within the sequence ( Fig. 3 ) ( Williams et al., 1989 ). Specif - ically, we targeted the Tg – T20 interval to capture the Oligocene Hua - gang event and the",
+              " Fig. 3 ) ( Williams et al., 1989 ). Specif - ically, we targeted the Tg – T20 interval to capture the Oligocene Hua - gang event and the Tg – T12 interval for the Miocene Longjing event, ensuring full ",
+              " 3 ) ( Williams et al., 1989 ). Specif - ically, we targeted the Tg – T20 interval to capture the Oligocene Hua - gang event and the Tg – T12 interval for the Miocene Longjing event, ensuring full alignm",
+              "e Tg – T20 interval to capture the Oligocene Hua - gang event and the Tg – T12 interval for the Miocene Longjing event, ensuring full alignment with the displacement-distance plots ( Figs. 10 and 11 ). ",
+              "– T20 interval to capture the Oligocene Hua - gang event and the Tg – T12 interval for the Miocene Longjing event, ensuring full alignment with the displacement-distance plots ( Figs. 10 and 11 ). For ex",
+              "values indicate stronger inversion deformation. By combining balanced cross-section restoration from different structural belts with the regional tectonic evolution framework, inversion ratios for different invers",
+              "stories. Only one inversion stage associated with the Longjing event (T12) was recognized in the JX structural belt, and inversion ratios were therefore calculated for the Tg – T12 interval. In contrast,",
+              "ructural belt, and inversion ratios were therefore calculated for the Tg – T12 interval. In contrast, the NB and TT structural belts record both Huagang (T20) and Longjing (T12) inversion stages, Fig. 2",
+              "ral belt, and inversion ratios were therefore calculated for the Tg – T12 interval. In contrast, the NB and TT structural belts record both Huagang (T20) and Longjing (T12) inversion stages, Fig. 2. Comp",
+              "val. In contrast, the NB and TT structural belts record both Huagang (T20) and Longjing (T12) inversion stages, Fig. 2. Comprehensive stratigraphic column of the Xihu Depression. Lithologies, key seismic",
+              "he NB and TT structural belts record both Huagang (T20) and Longjing (T12) inversion stages, Fig. 2. Comprehensive stratigraphic column of the Xihu Depression. Lithologies, key seismic horizon numbers, S",
+              " belts record both Huagang (T20) and Longjing (T12) inversion stages, Fig. 2. Comprehensive stratigraphic column of the Xihu Depression. Lithologies, key seismic horizon numbers, Sedimentary facies, major t"
+            ]
+          },
+          {
+            "pdf_page": 5,
+            "candidate_snippets": [
+              "allowing calculation of inversion ratios for both the Tg – T20 and Tg – T12 intervals. 4. Styles and distribution of inversion structures 4.1. Characteristics of inversion structures Sei",
+              "allowing calculation of inversion ratios for both the Tg – T20 and Tg – T12 intervals. 4. Styles and distribution of inversion structures 4.1. Characteristics of inversion structures Seismic i",
+              "allowing calculation of inversion ratios for both the Tg – T20 and Tg – T12 intervals. 4. Styles and distribution of inversion structures 4.1. Characteristics of inversion structures Seismic interpre",
+              "lowing calculation of inversion ratios for both the Tg – T20 and Tg – T12 intervals. 4. Styles and distribution of inversion structures 4.1. Characteristics of inversion structures Seismic interpretation",
+              " a S-shaped configuration and extends about 260 km along its strike ( Fig. 1 b). In addition, there are also some inversion structures in the WSB and EFTB ( Fig. 1 b). Although the inversion structures in t",
+              "ition, there are also some inversion structures in the WSB and EFTB ( Fig. 1 b). Although the inversion structures in the depression are generally linked to faulting and folding processes, their geometries ",
+              "tries, with steep eastern limbs and relatively gentle western limbs ( Fig. 4 a). Fault F1 is an east-dipping basement-involved fault that was reactivated during late-stage compression, showing normal displa",
+              " resulted in significant thinning of the Yuquan – Liulang formations (T16 – T10) in the CSB ( Fig. 4 a). In the NB structural belt of the middle-northern segment of the CSB, inversion structures exhibit ",
+              "ted in significant thinning of the Yuquan – Liulang formations (T16 – T10) in the CSB ( Fig. 4 a). In the NB structural belt of the middle-northern segment of the CSB, inversion structures exhibit a comp",
+              " thinning of the Yuquan – Liulang formations (T16 – T10) in the CSB ( Fig. 4 a). In the NB structural belt of the middle-northern segment of the CSB, inversion structures exhibit a composite Y-shaped geomet",
+              "exhibit a composite Y-shaped geometry controlled by multiple faults ( Fig. 4 b). Fault F2 is an east-dipping basement- involved fault, with numerous east- or west-dipping secondary faults developing in its ",
+              ". Influenced by the Longjing event, the Huagang – Liulang formations (T30 – T10) underwent significant up - lift, whereas the top of the Yuquan Formation (T16 – T12) was strongly eroded. The associated f"
+            ]
+          },
+          {
+            "pdf_page": 6,
+            "candidate_snippets": [
+              " areal extent. Isolated anticlines occur mainly in the central part ( Fig. 1 b), and the overall inversion intensity is low. Most faults terminate upward at the T30 interface and have limited influence on i",
+              "erall inversion intensity is low. Most faults terminate upward at the T30 interface and have limited influence on inversion development ( Figs. 5 Fig. 5. NW – SE seismic profiles across the central-south",
+              "terface and have limited influence on inversion development ( Figs. 5 Fig. 5. NW – SE seismic profiles across the central-southern Xihu Depression (location shown in Fig. 1 b). (a) Seismic profile showing t",
+              "ofiles across the central-southern Xihu Depression (location shown in Fig. 1 b). (a) Seismic profile showing tight faulted fold inversion in the WSB and gentle faulted fold inversion in the EFTB. Broad and ",
+              "al-southern Xihu Depression (location shown in Fig. 1 b). (a) Seismic profile showing tight faulted fold inversion in the WSB and gentle faulted fold inversion in the EFTB. Broad and gentle folds developed i",
+              "oped in the Oligocene – Miocene succession, and the Yuquan Formation (T16 – T12) was weakly eroded. (b) Seismic profile across the TT structural belt showing low-amplitude bend anticlines in the CSB and ",
+              "n the Oligocene – Miocene succession, and the Yuquan Formation (T16 – T12) was weakly eroded. (b) Seismic profile across the TT structural belt showing low-amplitude bend anticlines in the CSB and faulte",
+              ", and the Yuquan Formation (T16 – T12) was weakly eroded. (b) Seismic profile across the TT structural belt showing low-amplitude bend anticlines in the CSB and faulted terrace inversion in the EFTB. Y-shape",
+              "g indicate a lower inversion intensity than that in the northern CSB. Fig. 6. NW – SE seismic profile across the northern WSB of the Xihu Depression (location shown in Fig. 1 b). A special anticlinal flower",
+              "sion intensity than that in the northern CSB. Fig. 6. NW – SE seismic profile across the northern WSB of the Xihu Depression (location shown in Fig. 1 b). A special anticlinal flower-like inversion structure",
+              "ile across the northern WSB of the Xihu Depression (location shown in Fig. 1 b). A special anticlinal flower-like inversion structure developed above the strike-slip fault. Secondary faults converge downwar",
+              "ng and low inversion strength. Most faults terminated at or below the T30 horizon. L. Yu et al. Marine Geoscience and Energy Resources 192 (2026) 207821 6 "
+            ]
+          },
+          {
+            "pdf_page": 7,
+            "candidate_snippets": [
+              "wer-like structures on seismic profiles, with low-amplitude folding ( Fig. 6 ). The central segment represents the main inversion zone of the WSB, where anticlines with relatively higher inversion intensity",
+              "velop along high-angle reverse faults. The Yuquan–Liulang formations (T16–T10) show significant thinning within anticline cores, with a steeper eastern limb than western limb. Fault F3 exhibits normal di",
+              "p along high-angle reverse faults. The Yuquan–Liulang formations (T16–T10) show significant thinning within anticline cores, with a steeper eastern limb than western limb. Fault F3 exhibits normal displa",
+              "ent in the deeper part and reverse displacement in the shallow part ( Fig. 5 a). In the southern segment, inversion structures are locally developed. Under strike-slip faulting of basement faults, arcuate f",
+              "the two limbs of the folds display a generally symmetrical geometry ( Fig. 5 b). Under late-stage compressional stress, the EFTB experienced folding accompanied by strong uplift and erosion along structural",
+              "ccompanied by strong uplift and erosion along structural boundaries ( Fig. 4 ). Coeval uplift of the EFTB and the adjacent Diaoyu Island Uplift Folded Belt intensified tectonic reworking along the eastern m",
+              "- angle reverse faults, and the two limbs are basically symmetrical ( Fig. 5 a), and faulted terrace inversion structures controlled by bound - ary faults ( Fig. 5 b). Overall, the EFTB differs from the CSB",
+              "ulted terrace inversion structures controlled by bound - ary faults ( Fig. 5 b). Overall, the EFTB differs from the CSB in inversion characteristics, showing a scattered distribution in plan view with sig -",
+              "in plan view with sig - nificant differences in inversion intensity ( Fig. 1 b). 4.2. Types and distribution of inversion structures The above seismic profiles show that inversion structures in the Xihu Dep",
+              "faulted fold, faulted terrace and anticlinal flower-like structures ( Fig. 7 ). The different types of inversion structures also exhibit a certain degree of spatial regularity ( Fig. 1 b). Gentle faulted fo",
+              "sion structures also exhibit a certain degree of spatial regularity ( Fig. 1 b). Gentle faulted folds are characterized by compressional deformation of post-rift strata, forming broad and gentle anticlines ",
+              "he strata are locally eroded and overlain by angular unconformities ( Fig. 5 ). These structures occur mainly in the southern CSB and the EFTB. In plan view, they are distributed in a near N–S orientation, "
+            ]
+          },
+          {
+            "pdf_page": 8,
+            "candidate_snippets": [
+              "hemselves still exhibited normal fault characteristics in the seismic profile. These faults generally propagate upward only to the T20 horizon. Syn-rift and post-rift strata display pronounced flexural defor",
+              " seismic profile. These faults generally propagate upward only to the T20 horizon. Syn-rift and post-rift strata display pronounced flexural defor - mation, whereas syn-inversion strata remain only weakl",
+              "smic profile. These faults generally propagate upward only to the T20 horizon. Syn-rift and post-rift strata display pronounced flexural defor - mation, whereas syn-inversion strata remain only weakly deform",
+              "rosion becomes progressively more intense toward the eastern margin ( Fig. 5 b). These structures are mainly distributed within the EFTB ( Fig. 1 b). Anticlinal flower-like structures represent a distinctiv",
+              " Fig. 5 b). These structures are mainly distributed within the EFTB ( Fig. 1 b). Anticlinal flower-like structures represent a distinctive style of inversion structure in the study area. They occur above ba",
+              "res are mainly distributed in the northern WSB and the southern CSB ( Fig. 1 b). Notably, most inversion structures in the Xihu Depression are concentrated along the eastern margins of rigid basement blocks",
+              "are concentrated along the eastern margins of rigid basement blocks ( Fig. 1 b). These basement highs are identified from integrated gravity, magnetic, and seismic data and are characterized by high-magneti",
+              " initial stage of Cenozoic inversion in the Xihu Depression, with the T30 unconformity as a key stratigraphic marker. Driven by the reorientation of the Pacific Plate subduction and its subsequent rollba",
+              "ntation of the Pacific Plate subduction and its subsequent rollback ( Fig. 8 a), compressional stresses transmitted from the western part of the ECSSB progressively propagated eastward. This geodynamic shif",
+              "ly marginal faults in the WSB show minor compressional reactivation ( Fig. 5 a). Stratigraphic thickness variation and erosion patterns suggest that inversion initiated earliest in the WSB, where the top of",
+              "angular unconformity with the overlying Oligocene Huagang Formation ( Fig. 4 ). In contrast, strata in the CSB and EFTB show continuous deposition without significant thinning, and no clear inversion-relate",
+              "lear inversion-related anticlines or thrust structures are observed ( Fig. 9 a). Overall, the Yuquan event was short-lived and spatially limited, reflecting a regional tectonic transition rather than the de"
+            ]
+          },
+          {
+            "pdf_page": 9,
+            "candidate_snippets": [
+              "(T30–T16) and resulted in distinct top truncation, accompanied by the development of a small number of secondary thrust faults in the ",
+              "(T30–T16) and resulted in distinct top truncation, accompanied by the development of a small number of secondary thrust faults in the hang",
+              "nt of a small number of secondary thrust faults in the hanging wall ( Fig. 5 a). Stratigraphic evidence indicates pronounced thinning of the Huagang–Longjing formations (T30–T16) in the EFTB and the cen - t",
+              "nce indicates pronounced thinning of the Huagang–Longjing formations (T30–T16) in the EFTB and the cen - tral–southern segments of the CSB ( Fig. 9 c), with clear top truncation. Erosion intensity shows ",
+              "indicates pronounced thinning of the Huagang–Longjing formations (T30–T16) in the EFTB and the cen - tral–southern segments of the CSB ( Fig. 9 c), with clear top truncation. Erosion intensity shows a so",
+              "30–T16) in the EFTB and the cen - tral–southern segments of the CSB ( Fig. 9 c), with clear top truncation. Erosion intensity shows a south-strong and north-weak pattern. Broad, gentle embryonic folds devel",
+              "Broad, gentle embryonic folds developed in the central–southern CSB ( Fig. 5 b). In contrast, the WSB was dominated by regional uplift with weak faulting and folding. Overall, during this stage, tectonic in",
+              "e peak stage of inversion in the Xihu Depression and is marked by the T12 regional unconformity. Enhanced westward sub - duction of the Pacific and Philippine Sea plates ( Fig. 8 c) led to matu - ration ",
+              "ced westward sub - duction of the Pacific and Philippine Sea plates ( Fig. 8 c) led to matu - ration of the trench–arc–basin system, with E–W-directed compressional stresses reaching their peak ( Zhou et al",
+              "nal faults within the CSB were extensively reactivated and inverted ( Fig. 9 d), forming numerous tight faulted fold inversion structures ( Fig. 4 ). In the EFTB, boundary faults underwent strong synchronou",
+              "Fig. 9 d), forming numerous tight faulted fold inversion structures ( Fig. 4 ). In the EFTB, boundary faults underwent strong synchronous reverse reactivation, accompanied by significant uplift and intense ",
+              "accompanied by significant uplift and intense erosion of the strata ( Fig. 5 a). In contrast, the WSB was characterized by weak inversion and development of anticlinal flower structures ( Fig. 6 ). Stratigr"
+            ]
+          },
+          {
+            "pdf_page": 10,
+            "candidate_snippets": [
+              "ver. Consequently, faults were driven to propagate upward through the T12 interface, resulting in inversion intensities significantly higher than those in other structural belts. Ultimately, this localiz",
+              "hows intermediate inversion intensity, with inversion ratios of ~0.2 (Tg – T20) ( Fig. 11 a) and ~0.65 (Tg – T12) ( Fig. 10 b). As a transitional zone between the northern and southern structural domain",
+              "intermediate inversion intensity, with inversion ratios of ~0.2 (Tg – T20) ( Fig. 11 a) and ~0.65 (Tg – T12) ( Fig. 10 b). As a transitional zone between the northern and southern structural domains, thi",
+              "diate inversion intensity, with inversion ratios of ~0.2 (Tg – T20) ( Fig. 11 a) and ~0.65 (Tg – T12) ( Fig. 10 b). As a transitional zone between the northern and southern structural domains, this belt is c",
+              "ity, with inversion ratios of ~0.2 (Tg – T20) ( Fig. 11 a) and ~0.65 (Tg – T12) ( Fig. 10 b). As a transitional zone between the northern and southern structural domains, this belt is characterized by a",
+              "with inversion ratios of ~0.2 (Tg – T20) ( Fig. 11 a) and ~0.65 (Tg – T12) ( Fig. 10 b). As a transitional zone between the northern and southern structural domains, this belt is characterized by alterna",
+              "version ratios of ~0.2 (Tg – T20) ( Fig. 11 a) and ~0.65 (Tg – T12) ( Fig. 10 b). As a transitional zone between the northern and southern structural domains, this belt is characterized by alternating strong",
+              " belt shows the lowest inversion intensity. During the Huagang event (Tg – T20), inversion ratios are ~0.1 ( Fig. 11 b), increasing to ~0.42 during the Longjing event (Tg – T12) ( Fig. 10 c). This belt ",
+              " shows the lowest inversion intensity. During the Huagang event (Tg – T20), inversion ratios are ~0.1 ( Fig. 11 b), increasing to ~0.42 during the Longjing event (Tg – T12) ( Fig. 10 c). This belt is loc",
+              "ity. During the Huagang event (Tg – T20), inversion ratios are ~0.1 ( Fig. 11 b), increasing to ~0.42 during the Longjing event (Tg – T12) ( Fig. 10 c). This belt is located farther from the plate convergenc",
+              "are ~0.1 ( Fig. 11 b), increasing to ~0.42 during the Longjing event (Tg – T12) ( Fig. 10 c). This belt is located farther from the plate convergence zone and thus expe - riences weaker compressional st",
+              "0.1 ( Fig. 11 b), increasing to ~0.42 during the Longjing event (Tg – T12) ( Fig. 10 c). This belt is located farther from the plate convergence zone and thus expe - riences weaker compressional stress. "
+            ]
+          },
+          {
+            "pdf_page": 11,
+            "candidate_snippets": [
+              "tivated as reverse faults, forming large-scale inversion anticlines ( Fig. 4 ). The EFTB shows intermediate inversion intensity, with inversion ratios of ~0.40 during the Longjing event ( Fig. 10 d). This b",
+              "intensity, with inversion ratios of ~0.40 during the Longjing event ( Fig. 10 d). This belt is located adjacent to the Diaoyu Island Uplift Folded Belt and is therefore directly influenced by plate-driven co",
+              "ed inversion, with locally developed gentle faulted fold structures ( Fig. 5 b). In contrast, the WSB exhibited the lowest inversion intensity, with an inversion ratio of only ~0.25 during the Longjing even",
+              "ty, with an inversion ratio of only ~0.25 during the Longjing event ( Fig. 10 e). Being distal from the plate collision front, compressional stresses are attenuated after transmission through the CSB. Invers",
+              " structures were primarily simple anticlinal flower-like structures ( Fig. 6 ), accompanied by sparse and discontinuous weak inversion structures with a limited planar distribution. The Huagang event (late "
+            ]
+          },
+          {
+            "pdf_page": 12,
+            "candidate_snippets": [
+              "X.J., Zhang, T., Zhang, S.L., Yu, Y.F., 2012. Application of balanced cross section technique to the research of tectonic evolution of Xihu Sag in the East China Sea. Marine Geology Frontiers 28 (8), 31–37 (in Chi"
+            ]
+          }
+        ],
+        "policy": "文字匹配仅为线索；定位图、原剖面、恢复图和地层柱状图需互相核实，F编号不能默认当作剖面号。"
+      }
+    }
+  },
+  "image_sha256": "501367c403f836a3c776dadffc64a7259abd6d4f83af47adc84e32ba7ba1d2b3",
+  "pdf_sha256": "b2f35300798581765a1c633477a1b7641e7744c7b9b2b2e4389c99be7d2314f9",
+  "point_table": {
+    "filename": "Yu2026_Fig9e_Fig9_end_Liulang_Fm_restored_basement_chainage_km.csv",
+    "fields": [
+      "paper_id",
+      "figure_id",
+      "profile_id",
+      "point_id",
+      "source_type",
+      "source_stage",
+      "horizon_name",
+      "horizon_type",
+      "chainage_km",
+      "x_type",
+      "depth_km",
+      "longitude_deg_e",
+      "latitude_deg_n",
+      "depth_method",
+      "navigation_method",
+      "notes"
+    ],
+    "column_count": 16,
+    "row_count": 1389,
+    "x_type": "chainage_km",
+    "horizon_type": "restored_basement",
+    "depth_available": true,
+    "identity": {
+      "paper_id": "Yu2026",
+      "figure_id": "Fig9e",
+      "profile_id": "Fig9",
+      "source_type": "restored_section",
+      "source_stage": "end_Liulang_Fm",
+      "horizon_name": "T80",
+      "horizon_type": "restored_basement"
+    },
+    "metadata_evidence_status": "verified_cross_figure"
+  }
+}

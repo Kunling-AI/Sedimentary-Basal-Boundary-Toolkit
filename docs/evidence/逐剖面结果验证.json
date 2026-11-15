@@ -1,0 +1,49 @@
+{
+  "build": "20261101-per-section-results-v8",
+  "jobs": [
+    {
+      "job_id": "b_20261101_110325_d341fdb0aa74_t_774e6bbdba1ed67d_a1",
+      "sections": 24,
+      "done": 24,
+      "failed": 0,
+      "storage_path": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\profile_results\\b_20261101_110325_d341fdb0aa74_t_774e6bbdba1ed67d_a1\\ba9d3c2167c254c5",
+      "distinct_profile_targets": 24
+    },
+    {
+      "job_id": "b_20261101_110325_d341fdb0aa74_t_f5789236638c6e13_a1",
+      "sections": 8,
+      "done": 7,
+      "failed": 1,
+      "storage_path": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\profile_results\\b_20261101_110325_d341fdb0aa74_t_f5789236638c6e13_a1\\6b5b8889e5a583bf",
+      "distinct_profile_targets": 7
+    },
+    {
+      "job_id": "auto-example",
+      "sections": 6,
+      "done": 6,
+      "failed": 0,
+      "storage_path": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\profile_results\\auto-example\\4cfac4131aa08c81",
+      "distinct_profile_targets": 6
+    },
+    {
+      "job_id": "example",
+      "sections": 1,
+      "done": 1,
+      "failed": 0,
+      "storage_path": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\profile_results\\example\\3466f5c87087c52f",
+      "distinct_profile_targets": 1
+    }
+  ],
+  "batch_package": {
+    "url": "/batch-results/b_20261101_110325_d341fdb0aa74/results_11_84c09f4c7ad0.zip",
+    "filename": "b_20261101_110325_d341fdb0aa74_results.zip",
+    "files": 1434
+  },
+  "archive_checks": {
+    "original_images": 32,
+    "comparison_images": 31,
+    "profile_records": 32,
+    "navigation_statuses": 32,
+    "source_discovery_audits": 2
+  }
+}

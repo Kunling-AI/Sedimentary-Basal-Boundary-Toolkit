@@ -1,0 +1,7 @@
+{
+  "schema": "sediment-application-v1",
+  "app_id": "sediment-bottom-local",
+  "app_build": "20261114-paper-survey-location-v50",
+  "engine_version": "all-intersections-validated-nearest-v3",
+  "default_port": 8894
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Yu2026 Fig9e verified native adapter",
+  "mode": "yu-fig9e",
+  "pdf": "../inputs/paper.pdf",
+  "image": "../inputs/native_fig9e.jpg",
+  "out": "../../runtime/reproduced_native_fig9e",
+  "step_px": 1
+}

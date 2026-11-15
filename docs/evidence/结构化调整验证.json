@@ -1,0 +1,37 @@
+{
+  "build": "20261026-structured-v3",
+  "client_date": "2026-10-26",
+  "status": "passed",
+  "entry_lines_before": 429,
+  "entry_lines_after": 22,
+  "scope": [
+    "启动入口与HTTP分离",
+    "任务、预览、引擎调用、结果与模型用例拆分",
+    "集中版本配置",
+    "可执行的分层依赖检查",
+    "数据约定与统一索引更新"
+  ],
+  "algorithm_change": false,
+  "notes": "结构检查只覆盖本地静态Python导入；这次重构不增加地质准确率承诺。",
+  "verified_at": "2026-10-26T09:09:28+08:00",
+  "automated_checks": 16,
+  "skipped": [],
+  "layer_count": 8,
+  "application_engine_integration": {
+    "mode": "auto-raster",
+    "status": "done",
+    "point_count": 1385,
+    "pending_connections": 92,
+    "csv_columns": 16,
+    "csv_rows": 1385,
+    "table_name": "paper_uncertain_figure_uncertain_profile_uncertain_stage_uncertain_uncertain_boundary_x_normalized.csv",
+    "review_file_created": true,
+    "result_zip_created": true,
+    "fixture": "examples/inputs/native_fig9e.jpg",
+    "scope": "One known image validates application wiring, not general geological accuracy."
+  },
+  "unchanged_engine_files": 10,
+  "unchanged_example_points": 8277,
+  "unchanged_example_pending_connections": 9,
+  "live_http_scope": "本次通过路由用例和真实本地引擎验证；未额外运行浏览器上传流程。上一版批量浏览器验证仍为历史证据。"
+}

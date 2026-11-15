@@ -1,0 +1,21 @@
+{
+  "build": "20261028-navigation-v4",
+  "client_date": "2026-10-29",
+  "automated_checks": 18,
+  "passed": true,
+  "skipped": [],
+  "navigation_tests": 9,
+  "browser_observation_date": "2026-10-28",
+  "browser_paper_page2_loaded": true,
+  "browser_online_base_and_seamarks_loaded": true,
+  "browser_source_and_chart_click_pairing_checked": true,
+  "browser_test_point_not_saved_as_real_location": true,
+  "input_coordinate_role": "modern_original_survey_start",
+  "official_enc_connected": false,
+  "paper_actual_origin_generated": false,
+  "reason": "Original Fig1b has no directly readable coordinate grid or sufficiently established tie points; no unsupported origin was filled.",
+  "unchanged_engine_files": 10,
+  "unchanged_example_points": 8277,
+  "unchanged_example_pending_connections": 9,
+  "scope": "Numerical and record/download tests use synthetic controls; actual browser verified the map/page and one click pairing, not true survey coordinates."
+}

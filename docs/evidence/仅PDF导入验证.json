@@ -1,0 +1,161 @@
+{
+  "batch_id": "b_20261031_103757_52ce4786f47b",
+  "job_id": "b_20261031_103757_52ce4786f47b_t_2bdfe1565a8ee0e7_a3",
+  "attempt": 3,
+  "mode": "auto-pdf",
+  "only_pdf_and_zip_uploaded": true,
+  "selected_figures": [
+    {
+      "figure_id": "Fig9",
+      "page": 9,
+      "native_frames": 6
+    }
+  ],
+  "section_count": 6,
+  "success_count": 6,
+  "task_status": "done",
+  "tables": [
+    {
+      "section": "section_01",
+      "file": "Yu2026_Fig9f_Fig9_present_restored_basement_x_normalized.csv",
+      "points": 796,
+      "pending": 1,
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9f",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "present",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      }
+    },
+    {
+      "section": "section_02",
+      "file": "Yu2026_Fig9c_Fig9_end_Longjing_Fm_restored_basement_x_normalized.csv",
+      "points": 872,
+      "pending": 1,
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9c",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "end_Longjing_Fm",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      }
+    },
+    {
+      "section": "section_03",
+      "file": "Yu2026_Fig9b_Fig9_end_Huagang_Fm_restored_basement_x_normalized.csv",
+      "points": 859,
+      "pending": 0,
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9b",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "end_Huagang_Fm",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      }
+    },
+    {
+      "section": "section_04",
+      "file": "Yu2026_Fig9e_Fig9_end_Liulang_Fm_restored_basement_chainage_km.csv",
+      "points": 798,
+      "pending": 0,
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9e",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "end_Liulang_Fm",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      }
+    },
+    {
+      "section": "section_05",
+      "file": "Yu2026_Fig9a_Fig9_end_Pinghu_Fm_restored_basement_chainage_km.csv",
+      "points": 872,
+      "pending": 0,
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9a",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "end_Pinghu_Fm",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      }
+    },
+    {
+      "section": "section_06",
+      "file": "Yu2026_Fig9d_Fig9_end_Longjing_Event_restored_basement_chainage_km.csv",
+      "points": 801,
+      "pending": 0,
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9d",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "end_Longjing_Event",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      }
+    }
+  ],
+  "out": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\batches\\b_20261031_103757_52ce4786f47b\\tasks\\t_2bdfe1565a8ee0e7\\attempt_3\\results",
+  "geographic_coordinates_generated": false,
+  "points_archive": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\batches\\b_20261031_103757_52ce4786f47b\\downloads\\points_13.zip",
+  "build": "20261031-pdf-only-v5",
+  "total_candidate_points": 4998,
+  "pending_connections": 2,
+  "automatic_checks_passed": 20,
+  "zip_crc_verified": true,
+  "archive_tables": [
+    {
+      "file": "0001_paper/section_01/Yu2026_Fig9f_Fig9_present_restored_basement_x_normalized.csv",
+      "columns": 16,
+      "rows": 796
+    },
+    {
+      "file": "0001_paper/section_02/Yu2026_Fig9c_Fig9_end_Longjing_Fm_restored_basement_x_normalized.csv",
+      "columns": 16,
+      "rows": 872
+    },
+    {
+      "file": "0001_paper/section_03/Yu2026_Fig9b_Fig9_end_Huagang_Fm_restored_basement_x_normalized.csv",
+      "columns": 16,
+      "rows": 859
+    },
+    {
+      "file": "0001_paper/section_04/Yu2026_Fig9e_Fig9_end_Liulang_Fm_restored_basement_chainage_km.csv",
+      "columns": 16,
+      "rows": 798
+    },
+    {
+      "file": "0001_paper/section_05/Yu2026_Fig9a_Fig9_end_Pinghu_Fm_restored_basement_chainage_km.csv",
+      "columns": 16,
+      "rows": 872
+    },
+    {
+      "file": "0001_paper/section_06/Yu2026_Fig9d_Fig9_end_Longjing_Event_restored_basement_chainage_km.csv",
+      "columns": 16,
+      "rows": 801
+    }
+  ],
+  "visual_review": "六幅叠加图及浏览器任务/选图页面已查看",
+  "limitations": [
+    "真实完整输入验证为本篇原PDF；复杂扫描和其他论文需核对。",
+    "候选点和未确认连接不代表地质解释已全部确定。",
+    "未知身份不套用本例信息；不足的物理标定和经纬度保持空值。"
+  ],
+  "source_review_url": "http://127.0.0.1:8892/results/b_20261031_103757_52ce4786f47b_t_2bdfe1565a8ee0e7_a3/pdf_discovery_review.html",
+  "screenshots": [
+    "仅PDF导入页面.png",
+    "仅PDF选图核对.png",
+    "仅PDF六剖面核对.png"
+  ]
+}

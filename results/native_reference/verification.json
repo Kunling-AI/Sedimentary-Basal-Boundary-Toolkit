@@ -1,0 +1,27 @@
+{
+  "algorithm": "all-intersections-validated-nearest-v3",
+  "regular_trace_count": 1297,
+  "regular_missing_count": 1,
+  "multi_intersection_trace_count": 17,
+  "valid_point_count": 1389,
+  "validated_connection_count": 1361,
+  "pending_connection_count": 34,
+  "polyline_count": 28,
+  "endpoint_candidate_count": 46,
+  "valid_endpoint_count": 46,
+  "all_valid_points_preserved": true,
+  "native_endpoint_coordinate_check": "46/46 passed",
+  "all_accepted_edges_rechecked": "passed",
+  "frame_excluded_trace_count": 1,
+  "unexplained_missing_trace_count": 0,
+  "left_and_right_frame_segments": "excluded; no accepted or pending edge follows a frame wall",
+  "real_left_endpoint_retained": "passed",
+  "right_native_endpoint_retained": {
+    "pixel_x": 1395.7431042242654,
+    "pixel_y": 86.78872930479997
+  },
+  "nearby_internal_contacts_rejected": "passed",
+  "frame_guard_raster_fallback_disabled": "passed",
+  "circled_original_endpoint": "N000695",
+  "source_preview_check": "PNG viewed; pending connections remain flagged"
+}

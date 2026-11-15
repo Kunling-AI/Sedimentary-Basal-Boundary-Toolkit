@@ -1,0 +1,137 @@
+{
+  "revision": "20261018-centered-junctions",
+  "sections": [
+    {
+      "section": "section_01",
+      "before_points": 1336,
+      "after_points": 1313,
+      "before_pending": 1,
+      "after_pending": 0,
+      "after_missing": 0,
+      "bounded_faults": 10,
+      "fault_candidates": 17
+    },
+    {
+      "section": "section_02",
+      "before_points": 1341,
+      "after_points": 1318,
+      "before_pending": 0,
+      "after_pending": 0,
+      "after_missing": 0,
+      "bounded_faults": 12,
+      "fault_candidates": 18,
+      "before_native_distance_px": {
+        "median": 0.6160705242699578,
+        "p95": 1.9054905067076744,
+        "max": 5.515719220680435
+      },
+      "before_endpoint_distance_px": {
+        "median": 1.3418522531438892,
+        "p95": 2.634100682059838,
+        "max": 3.1424442149015217
+      },
+      "after_native_distance_px": {
+        "median": 0.3621130310911269,
+        "p95": 1.4800027047191178,
+        "max": 5.211594890538834
+      },
+      "after_endpoint_distance_px": {
+        "median": 1.1069365915695797,
+        "p95": 2.022303518108374,
+        "max": 2.538386694660811
+      }
+    },
+    {
+      "section": "section_03",
+      "before_points": 1348,
+      "after_points": 1327,
+      "before_pending": 0,
+      "after_pending": 0,
+      "after_missing": 0,
+      "bounded_faults": 14,
+      "fault_candidates": 17
+    },
+    {
+      "section": "section_04",
+      "before_points": 1482,
+      "after_points": 1455,
+      "before_pending": 4,
+      "after_pending": 2,
+      "after_missing": 0,
+      "bounded_faults": 12,
+      "fault_candidates": 18
+    },
+    {
+      "section": "section_05",
+      "before_points": 1458,
+      "after_points": 1430,
+      "before_pending": 0,
+      "after_pending": 0,
+      "after_missing": 0,
+      "bounded_faults": 5,
+      "fault_candidates": 11
+    },
+    {
+      "section": "section_06",
+      "before_points": 1445,
+      "after_points": 1448,
+      "before_pending": 2,
+      "after_pending": 0,
+      "after_missing": 0,
+      "bounded_faults": 6,
+      "fault_candidates": 11
+    }
+  ],
+  "point_count": 8291,
+  "constrained_fault_count": 59,
+  "pending_connections": 2,
+  "review_reason_counts": {
+    "frame_contact": 12,
+    "thin_ink_near_interface": 888,
+    "extension_conflicts_with_region": 184,
+    "extension_exceeds_local_support": 7,
+    "normal_trace_fit_insufficient": 6,
+    "fault_fit_unresolved": 5,
+    "connection_unconfirmed": 4
+  },
+  "synthetic_checks": {
+    "center_of_thick_stroke": true,
+    "normal_and_reverse_throws": [
+      {
+        "reverse_throw": false,
+        "endpoints": [
+          [
+            40.5,
+            30.0
+          ],
+          [
+            40.5,
+            60.0
+          ]
+        ]
+      },
+      {
+        "reverse_throw": true,
+        "endpoints": [
+          [
+            40.5,
+            70.0
+          ],
+          [
+            40.5,
+            40.0
+          ]
+        ]
+      }
+    ],
+    "independent_displaced_levels": true,
+    "caps_do_not_overshoot": true,
+    "curved_or_short_evidence_deferred": true,
+    "semantic_conflict_deferred": true
+  },
+  "visual_check": "Six-panel final overlays and four enlarged comparison crops viewed.",
+  "endpoint_label": "estimated_centerline_endpoint; these are raster estimates, not original PDF endpoints",
+  "benchmark_limit": "Frame-aligned comparison to this panel only, in image pixels; not a guarantee of geological or absolute coordinate accuracy.",
+  "native_adapter": "Unchanged: 46/46 original endpoints retained at original coordinates.",
+  "uncertainty_note": "A red marker indicates a specific review reason, not proof of an incorrect point. All automatic region estimates still require review."
+}

@@ -1,0 +1,85 @@
+{
+  "installed": true,
+  "algorithm": "all-intersections-validated-nearest-v3",
+  "root": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\.agents\\skills\\sediment-bottom-agent",
+  "delivered_version_installed": false,
+  "pending_write_permission": true,
+  "files": [
+    {
+      "file": "agents\\openai.yaml",
+      "delivered_sha256": "70062f344ad942249efc094437945967ab5e356f2176e822876728fc3b6abc77",
+      "installed_sha256": "70062f344ad942249efc094437945967ab5e356f2176e822876728fc3b6abc77"
+    },
+    {
+      "file": "references\\processing.md",
+      "delivered_sha256": "06d9f571dfdc25887627e39c84135de3943af2301674eb94cb50eef5a67b1796",
+      "installed_sha256": "5d063e54a8ba9c211de4040cf5ad7b25c21e565a7588c194ba1e8ca67c2a5de6"
+    },
+    {
+      "file": "scripts\\auto_paper.py",
+      "delivered_sha256": "5e2e73c81c9ba589fc0d38b7cd73cb3e4eaf2d1f216db26a30a4099d1301fb4b",
+      "installed_sha256": "8cdeb8d6a8810234b2d2ef4b001a95b6f0cf59746b18b6ed2de433fe9d38b8ff"
+    },
+    {
+      "file": "scripts\\auto_prepare.py",
+      "delivered_sha256": "886d1b52fecfa9f6c539948130cc32cc18c0b85d167414d7bbbdb274d3b96c7e",
+      "installed_sha256": "886d1b52fecfa9f6c539948130cc32cc18c0b85d167414d7bbbdb274d3b96c7e"
+    },
+    {
+      "file": "scripts\\centerline_geometry.py",
+      "delivered_sha256": "9b971a546f0bba8ccfff4ab225ad9a98ab3757fd5ca2fe552b7937d88455cef0",
+      "installed_sha256": "9b971a546f0bba8ccfff4ab225ad9a98ab3757fd5ca2fe552b7937d88455cef0"
+    },
+    {
+      "file": "scripts\\extract_bottom_up.py",
+      "delivered_sha256": "01434775c9b91c72c569dc686fd21df3a541c63d6bc3501935920c9c1dfdb8cf",
+      "installed_sha256": "01434775c9b91c72c569dc686fd21df3a541c63d6bc3501935920c9c1dfdb8cf"
+    },
+    {
+      "file": "scripts\\extract_fig9e.py",
+      "delivered_sha256": "d598e58d7c8b131aea48d4139f6488d15d4bdb8ff908a74cd1d655f27d0368ed",
+      "installed_sha256": "d598e58d7c8b131aea48d4139f6488d15d4bdb8ff908a74cd1d655f27d0368ed"
+    },
+    {
+      "file": "scripts\\ocr_words.ps1",
+      "delivered_sha256": "a009497a3885b9e5cff41c931936e081acd3c2de79cec3d6184d7ad42f00be0d",
+      "installed_sha256": "a009497a3885b9e5cff41c931936e081acd3c2de79cec3d6184d7ad42f00be0d"
+    },
+    {
+      "file": "scripts\\point_table.py",
+      "delivered_sha256": "1a6c07d11d2fa8aaaaf6b4cd4317ac174bbe643b526b047ecdfc715ec0aed304",
+      "installed_sha256": "10f6d4b2b68d852870f5c5420cf3c5a47c2bc5d00065ec3a933fdc39292a928f"
+    },
+    {
+      "file": "scripts\\run_agent.py",
+      "delivered_sha256": "7e37168b72f0948bf89ff219551293b16a4e29afe51c2be9330febc0d6307665",
+      "installed_sha256": "a540dcd3ad62a2311a49ce1a50d0cb9fc00f98a07681a5123b81c71ead309e6f"
+    },
+    {
+      "file": "scripts\\validated_bottom.py",
+      "delivered_sha256": "5383d499e9e7005628e84f1d46da781f66e08d49c10d61ea655ebf80c5dd8771",
+      "installed_sha256": "5383d499e9e7005628e84f1d46da781f66e08d49c10d61ea655ebf80c5dd8771"
+    },
+    {
+      "file": "scripts\\validated_review.html",
+      "delivered_sha256": "3141bdab4b62a6a25d1978c53aec9f144324239428512b49f4420c6a81fab7b2",
+      "installed_sha256": "e39ec1b07004a84cb3e7d6758345b64b4af12913a3652f1e22aa54c3c4f85ed7"
+    },
+    {
+      "file": "SKILL.md",
+      "delivered_sha256": "863420f5572dcd8a355ecbe0508b4a7edeffe70ed9aa2ee2b90bc95ec13270aa",
+      "installed_sha256": "9c5390752afe372e62c493722bc5a33f560e1b0fcb9f769b6ac0a635e1e74199"
+    }
+  ],
+  "pending_files": [
+    "references\\processing.md",
+    "scripts\\auto_paper.py",
+    "scripts\\point_table.py",
+    "scripts\\run_agent.py",
+    "scripts\\validated_review.html",
+    "SKILL.md"
+  ],
+  "page_version": "20261018-literature-metadata-v5",
+  "online_retest": "HTTP input page, all six point tables, evidence records and ZIP download passed at http://127.0.0.1:8879/",
+  "note": "页面版及交付技能源码已更新；本次未写入受保护的已安装技能目录。"
+}

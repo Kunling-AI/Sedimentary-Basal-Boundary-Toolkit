@@ -1,0 +1,397 @@
+[
+  {
+    "path_index": 0,
+    "original_endpoints_px": [
+      [
+        93.91575285983933,
+        47.0
+      ],
+      [
+        98.08424714016067,
+        76.0
+      ]
+    ],
+    "endpoints": [
+      {
+        "point_px": [
+          94.01014125491209,
+          46.032266444968414
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 0.9723257698212479
+      },
+      {
+        "point_px": [
+          98.12081016807105,
+          76.39636385238583
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 0.39804667878040717
+      }
+    ],
+    "maximum_shift_px": 4.0,
+    "fault_fit_residual_px": 0.19654158170666325,
+    "applied": true
+  },
+  {
+    "path_index": 0,
+    "original_endpoints_px": [
+      [
+        228.91575285983933,
+        130.0
+      ],
+      [
+        238.0,
+        179.00061584827176
+      ]
+    ],
+    "endpoints": [
+      {
+        "point_px": [
+          228.533861860758,
+          128.59827499653125
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 1.4528157902944236
+      },
+      {
+        "point_px": [
+          238.3187843228978,
+          181.61426494685819
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 2.6330182405496223
+      }
+    ],
+    "maximum_shift_px": 4.0,
+    "fault_fit_residual_px": 0.19326583115859336,
+    "not_applied_reason": "extension_conflicts_with_region"
+  },
+  {
+    "path_index": 0,
+    "original_endpoints_px": [
+      [
+        286.9157528598393,
+        181.0
+      ],
+      [
+        289.0,
+        192.00061584827176
+      ]
+    ],
+    "endpoints": [
+      {
+        "point_px": [
+          286.5413706860055,
+          179.3988933099078
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 1.6442945737131471
+      },
+      {
+        "point_px": [
+          289.7319884636487,
+          194.63848968620832
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 2.7375510033211965
+      }
+    ],
+    "maximum_shift_px": 4.0,
+    "fault_fit_residual_px": 0.16260456675927434,
+    "not_applied_reason": "extension_conflicts_with_region"
+  },
+  {
+    "path_index": 0,
+    "original_endpoints_px": [
+      [
+        698.9157528598394,
+        211.0
+      ],
+      [
+        704.0,
+        248.00061584827176
+      ]
+    ],
+    "endpoints": [
+      {
+        "point_px": [
+          698.5340605847923,
+          210.65057646297498
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 0.5174802421906197
+      },
+      {
+        "point_px": [
+          704.5530180428159,
+          250.3784363197318
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 2.441282275808017
+      }
+    ],
+    "maximum_shift_px": 4.0,
+    "fault_fit_residual_px": 0.1882558654859499,
+    "applied": true
+  },
+  {
+    "path_index": 0,
+    "original_endpoints_px": [
+      [
+        827.8940581113969,
+        291.0
+      ],
+      [
+        829.0,
+        299.00061584827176
+      ]
+    ],
+    "endpoints": [
+      {
+        "point_px": [
+          827.3808802839424,
+          290.26612869929295
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 0.895499061190156
+      },
+      {
+        "point_px": [
+          829.9117518609204,
+          302.0000502657511
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 3.134947891217874
+      }
+    ],
+    "maximum_shift_px": 4.0,
+    "fault_fit_residual_px": 0.1684867717999166,
+    "applied": true
+  },
+  {
+    "path_index": 0,
+    "original_endpoints_px": [
+      [
+        889.804001707585,
+        302.0
+      ],
+      [
+        891.0,
+        312.00029944553955
+      ]
+    ],
+    "endpoints": [
+      {
+        "point_px": [
+          889.3459696594857,
+          300.6471997754182
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 1.4282373068627825
+      },
+      {
+        "point_px": [
+          891.620303777492,
+          314.13969297487006
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 2.227505656493857
+      }
+    ],
+    "maximum_shift_px": 4.0,
+    "fault_fit_residual_px": 0.19100140553428374,
+    "applied": true
+  },
+  {
+    "path_index": 0,
+    "original_endpoints_px": [
+      [
+        943.804001707585,
+        311.0
+      ],
+      [
+        946.0,
+        324.00061584827176
+      ]
+    ],
+    "endpoints": [
+      {
+        "point_px": [
+          943.2605685901856,
+          309.6124511952538
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 1.490171546715027
+      },
+      {
+        "point_px": [
+          946.9144786605257,
+          327.33732008920543
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 3.459749472436057
+      }
+    ],
+    "maximum_shift_px": 4.0,
+    "fault_fit_residual_px": 0.17338347321009082,
+    "not_applied_reason": "extension_conflicts_with_region"
+  },
+  {
+    "path_index": 0,
+    "original_endpoints_px": [
+      [
+        1030.9157528598394,
+        322.0
+      ],
+      [
+        1033.9157528598394,
+        336.0
+      ]
+    ],
+    "endpoints": [
+      {
+        "point_px": [
+          1030.6297985174772,
+          320.3661559037308
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 1.6586791181025375
+      },
+      {
+        "point_px": [
+          1033.951181019662,
+          337.29974399501685
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 1.3002267521824007
+      }
+    ],
+    "maximum_shift_px": 4.0,
+    "fault_fit_residual_px": 0.17340143401989572,
+    "not_applied_reason": "extension_conflicts_with_region"
+  },
+  {
+    "path_index": 0,
+    "original_endpoints_px": [
+      [
+        1293.0,
+        337.00061584827176
+      ],
+      [
+        1294.0000499974988,
+        323.0
+      ]
+    ],
+    "endpoints": [
+      {
+        "point_px": [
+          1292.6247344737385,
+          338.5972900533501
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 1.6401807011310787
+      },
+      {
+        "point_px": [
+          1293.893061261154,
+          321.67898819919014
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 1.3253372278720508
+      }
+    ],
+    "maximum_shift_px": 4.0,
+    "fault_fit_residual_px": 0.11835677489481813,
+    "applied": true
+  },
+  {
+    "path_index": 0,
+    "original_endpoints_px": [
+      [
+        1357.9157528598394,
+        293.0
+      ],
+      [
+        1357.5,
+        276.0
+      ]
+    ],
+    "endpoints": [
+      {
+        "point_px": [
+          1358.0787545939415,
+          292.8841324723151
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 0.19998712281575917
+      },
+      {
+        "point_px": [
+          1357.7962644689846,
+          275.042269854619
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 1.0025066917254222
+      }
+    ],
+    "maximum_shift_px": 4.0,
+    "fault_fit_residual_px": 0.11093208228591829,
+    "applied": true
+  },
+  {
+    "path_index": 0,
+    "original_endpoints_px": [
+      [
+        1388.195998292415,
+        266.0
+      ],
+      [
+        1433.195998292415,
+        41.0
+      ]
+    ],
+    "endpoints": [
+      {
+        "point_px": [
+          1390.8509159240505,
+          264.92266788607554
+        ],
+        "accepted": true,
+        "reason": null,
+        "shift_px": 2.865175756295237
+      },
+      {
+        "point_px": [
+          1433.195998292415,
+          41.0
+        ],
+        "accepted": false,
+        "reason": "normal_trace_fit_insufficient",
+        "shift_px": null
+      }
+    ],
+    "maximum_shift_px": 4.0,
+    "fault_fit_residual_px": 0.4970626313257654
+  }
+]

@@ -1,0 +1,481 @@
+{
+  "created_at": "2026-10-19T15:54:40+08:00",
+  "scope": "盘点所有可见交付物及工作记录；重查当前六张CSV与主交付ZIP。未重新进行地质解释或新的图像提取。",
+  "current_results": "outputs/论文核实后的结果",
+  "section_count": 6,
+  "total_points": 8277,
+  "pending_connections": 9,
+  "all_current_csv_checks_pass": true,
+  "errors": [],
+  "sections": [
+    {
+      "id": "section_01",
+      "panel": "Fig9f",
+      "stage": "present",
+      "stage_zh": "现今参考状态",
+      "point_count": 1311,
+      "pending_connections": 0,
+      "x_type": "x_normalized",
+      "depth_available": false,
+      "depth_rows": 0,
+      "fields": [
+        "paper_id",
+        "figure_id",
+        "profile_id",
+        "point_id",
+        "source_type",
+        "source_stage",
+        "horizon_name",
+        "horizon_type",
+        "x_normalized",
+        "x_type",
+        "depth_km",
+        "longitude_deg_e",
+        "latitude_deg_n",
+        "depth_method",
+        "navigation_method",
+        "notes"
+      ],
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9f",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "present",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      },
+      "file": "outputs/论文核实后的结果/section_01/Yu2026_Fig9f_Fig9_present_restored_basement_x_normalized.csv",
+      "sha256": "3a34251db03b1999166b4fded2992f7334d33e21b43640dec3c31b71b4d55ba1",
+      "review": "outputs/论文核实后的结果/section_01/bottom_review.html",
+      "overlay": "outputs/论文核实后的结果/section_01/bottom_overlay.png",
+      "source": "outputs/论文核实后的结果/section_01/source_preview.png",
+      "evidence": "outputs/论文核实后的结果/section_01/metadata_evidence.json",
+      "graph": "outputs/论文核实后的结果/section_01/graph.json",
+      "checks": {
+        "schema_matches_16_columns": true,
+        "all_rows_have_16_fields": true,
+        "row_count_matches_graph": true,
+        "identity_matches_export": true,
+        "profile_Fig9_horizon_T80_restored": true,
+        "no_fabricated_geographic_coordinates": true,
+        "aliases_are_standard_table": true
+      },
+      "passed": true
+    },
+    {
+      "id": "section_02",
+      "panel": "Fig9e",
+      "stage": "end_Liulang_Fm",
+      "stage_zh": "柳浪组末期",
+      "point_count": 1316,
+      "pending_connections": 3,
+      "x_type": "chainage_km",
+      "depth_available": true,
+      "depth_rows": 1316,
+      "fields": [
+        "paper_id",
+        "figure_id",
+        "profile_id",
+        "point_id",
+        "source_type",
+        "source_stage",
+        "horizon_name",
+        "horizon_type",
+        "chainage_km",
+        "x_type",
+        "depth_km",
+        "longitude_deg_e",
+        "latitude_deg_n",
+        "depth_method",
+        "navigation_method",
+        "notes"
+      ],
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9e",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "end_Liulang_Fm",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      },
+      "file": "outputs/论文核实后的结果/section_02/Yu2026_Fig9e_Fig9_end_Liulang_Fm_restored_basement_chainage_km.csv",
+      "sha256": "281ad36a4e9f4b05b9bdbafe424b282393acc30eeaaea9cc95194fc0cd8d979d",
+      "review": "outputs/论文核实后的结果/section_02/bottom_review.html",
+      "overlay": "outputs/论文核实后的结果/section_02/bottom_overlay.png",
+      "source": "outputs/论文核实后的结果/section_02/source_preview.png",
+      "evidence": "outputs/论文核实后的结果/section_02/metadata_evidence.json",
+      "graph": "outputs/论文核实后的结果/section_02/graph.json",
+      "checks": {
+        "schema_matches_16_columns": true,
+        "all_rows_have_16_fields": true,
+        "row_count_matches_graph": true,
+        "identity_matches_export": true,
+        "profile_Fig9_horizon_T80_restored": true,
+        "no_fabricated_geographic_coordinates": true,
+        "aliases_are_standard_table": true
+      },
+      "passed": true
+    },
+    {
+      "id": "section_03",
+      "panel": "Fig9d",
+      "stage": "end_Longjing_Event",
+      "stage_zh": "龙井事件末期",
+      "point_count": 1322,
+      "pending_connections": 2,
+      "x_type": "chainage_km",
+      "depth_available": true,
+      "depth_rows": 1322,
+      "fields": [
+        "paper_id",
+        "figure_id",
+        "profile_id",
+        "point_id",
+        "source_type",
+        "source_stage",
+        "horizon_name",
+        "horizon_type",
+        "chainage_km",
+        "x_type",
+        "depth_km",
+        "longitude_deg_e",
+        "latitude_deg_n",
+        "depth_method",
+        "navigation_method",
+        "notes"
+      ],
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9d",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "end_Longjing_Event",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      },
+      "file": "outputs/论文核实后的结果/section_03/Yu2026_Fig9d_Fig9_end_Longjing_Event_restored_basement_chainage_km.csv",
+      "sha256": "a2dd5609bf86bd77c24a1467ab10f31faab99eb011c724b78cacd0e38be5bd88",
+      "review": "outputs/论文核实后的结果/section_03/bottom_review.html",
+      "overlay": "outputs/论文核实后的结果/section_03/bottom_overlay.png",
+      "source": "outputs/论文核实后的结果/section_03/source_preview.png",
+      "evidence": "outputs/论文核实后的结果/section_03/metadata_evidence.json",
+      "graph": "outputs/论文核实后的结果/section_03/graph.json",
+      "checks": {
+        "schema_matches_16_columns": true,
+        "all_rows_have_16_fields": true,
+        "row_count_matches_graph": true,
+        "identity_matches_export": true,
+        "profile_Fig9_horizon_T80_restored": true,
+        "no_fabricated_geographic_coordinates": true,
+        "aliases_are_standard_table": true
+      },
+      "passed": true
+    },
+    {
+      "id": "section_04",
+      "panel": "Fig9c",
+      "stage": "end_Longjing_Fm",
+      "stage_zh": "龙井组末期",
+      "point_count": 1450,
+      "pending_connections": 2,
+      "x_type": "chainage_km",
+      "depth_available": true,
+      "depth_rows": 1450,
+      "fields": [
+        "paper_id",
+        "figure_id",
+        "profile_id",
+        "point_id",
+        "source_type",
+        "source_stage",
+        "horizon_name",
+        "horizon_type",
+        "chainage_km",
+        "x_type",
+        "depth_km",
+        "longitude_deg_e",
+        "latitude_deg_n",
+        "depth_method",
+        "navigation_method",
+        "notes"
+      ],
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9c",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "end_Longjing_Fm",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      },
+      "file": "outputs/论文核实后的结果/section_04/Yu2026_Fig9c_Fig9_end_Longjing_Fm_restored_basement_chainage_km.csv",
+      "sha256": "6d1541bd4db3e6fce60be53c6c8ca643889fd0d2370a223f22be50cf95cb46c6",
+      "review": "outputs/论文核实后的结果/section_04/bottom_review.html",
+      "overlay": "outputs/论文核实后的结果/section_04/bottom_overlay.png",
+      "source": "outputs/论文核实后的结果/section_04/source_preview.png",
+      "evidence": "outputs/论文核实后的结果/section_04/metadata_evidence.json",
+      "graph": "outputs/论文核实后的结果/section_04/graph.json",
+      "checks": {
+        "schema_matches_16_columns": true,
+        "all_rows_have_16_fields": true,
+        "row_count_matches_graph": true,
+        "identity_matches_export": true,
+        "profile_Fig9_horizon_T80_restored": true,
+        "no_fabricated_geographic_coordinates": true,
+        "aliases_are_standard_table": true
+      },
+      "passed": true
+    },
+    {
+      "id": "section_05",
+      "panel": "Fig9b",
+      "stage": "end_Huagang_Fm",
+      "stage_zh": "花港组末期",
+      "point_count": 1429,
+      "pending_connections": 0,
+      "x_type": "chainage_km",
+      "depth_available": true,
+      "depth_rows": 1429,
+      "fields": [
+        "paper_id",
+        "figure_id",
+        "profile_id",
+        "point_id",
+        "source_type",
+        "source_stage",
+        "horizon_name",
+        "horizon_type",
+        "chainage_km",
+        "x_type",
+        "depth_km",
+        "longitude_deg_e",
+        "latitude_deg_n",
+        "depth_method",
+        "navigation_method",
+        "notes"
+      ],
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9b",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "end_Huagang_Fm",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      },
+      "file": "outputs/论文核实后的结果/section_05/Yu2026_Fig9b_Fig9_end_Huagang_Fm_restored_basement_chainage_km.csv",
+      "sha256": "7626c94b4ba927bc1bdbb7ffaca259e4ba252f7693502d487c5a7bc4b7af0d88",
+      "review": "outputs/论文核实后的结果/section_05/bottom_review.html",
+      "overlay": "outputs/论文核实后的结果/section_05/bottom_overlay.png",
+      "source": "outputs/论文核实后的结果/section_05/source_preview.png",
+      "evidence": "outputs/论文核实后的结果/section_05/metadata_evidence.json",
+      "graph": "outputs/论文核实后的结果/section_05/graph.json",
+      "checks": {
+        "schema_matches_16_columns": true,
+        "all_rows_have_16_fields": true,
+        "row_count_matches_graph": true,
+        "identity_matches_export": true,
+        "profile_Fig9_horizon_T80_restored": true,
+        "no_fabricated_geographic_coordinates": true,
+        "aliases_are_standard_table": true
+      },
+      "passed": true
+    },
+    {
+      "id": "section_06",
+      "panel": "Fig9a",
+      "stage": "end_Pinghu_Fm",
+      "stage_zh": "平湖组末期",
+      "point_count": 1449,
+      "pending_connections": 2,
+      "x_type": "chainage_km",
+      "depth_available": false,
+      "depth_rows": 0,
+      "fields": [
+        "paper_id",
+        "figure_id",
+        "profile_id",
+        "point_id",
+        "source_type",
+        "source_stage",
+        "horizon_name",
+        "horizon_type",
+        "chainage_km",
+        "x_type",
+        "depth_km",
+        "longitude_deg_e",
+        "latitude_deg_n",
+        "depth_method",
+        "navigation_method",
+        "notes"
+      ],
+      "identity": {
+        "paper_id": "Yu2026",
+        "figure_id": "Fig9a",
+        "profile_id": "Fig9",
+        "source_type": "restored_section",
+        "source_stage": "end_Pinghu_Fm",
+        "horizon_name": "T80",
+        "horizon_type": "restored_basement"
+      },
+      "file": "outputs/论文核实后的结果/section_06/Yu2026_Fig9a_Fig9_end_Pinghu_Fm_restored_basement_chainage_km.csv",
+      "sha256": "6cbfcf1bb502e0c8542f7d8195777c1678a12b5f5266dbeb4c7ad02f551d66f5",
+      "review": "outputs/论文核实后的结果/section_06/bottom_review.html",
+      "overlay": "outputs/论文核实后的结果/section_06/bottom_overlay.png",
+      "source": "outputs/论文核实后的结果/section_06/source_preview.png",
+      "evidence": "outputs/论文核实后的结果/section_06/metadata_evidence.json",
+      "graph": "outputs/论文核实后的结果/section_06/graph.json",
+      "checks": {
+        "schema_matches_16_columns": true,
+        "all_rows_have_16_fields": true,
+        "row_count_matches_graph": true,
+        "identity_matches_export": true,
+        "profile_Fig9_horizon_T80_restored": true,
+        "no_fabricated_geographic_coordinates": true,
+        "aliases_are_standard_table": true
+      },
+      "passed": true
+    }
+  ],
+  "depth_available_panels": [
+    "Fig9e",
+    "Fig9d",
+    "Fig9c",
+    "Fig9b"
+  ],
+  "depth_missing_panels": [
+    "Fig9f",
+    "Fig9a"
+  ],
+  "summary_corrections": [
+    {
+      "file": "outputs/点坐标表导出验证.json",
+      "before_available": [
+        "Fig9e",
+        "Fig9d",
+        "Fig9c",
+        "Fig9b",
+        "Fig9a"
+      ],
+      "before_missing": [
+        "Fig9f"
+      ],
+      "after_available": [
+        "Fig9e",
+        "Fig9d",
+        "Fig9c",
+        "Fig9b"
+      ],
+      "after_missing": [
+        "Fig9f",
+        "Fig9a"
+      ],
+      "reason": "按当前CSV实际非空depth_km及point_table_spec复核；只更正汇总记录，未改坐标或标定。",
+      "backup": "work/catalog_audit_before/点坐标表导出验证.json"
+    }
+  ],
+  "zip_checks": [
+    {
+      "file": "outputs/论文核实_六剖面标准CSV.zip",
+      "passed": true,
+      "kind": "six_canonical_csv",
+      "sha256": "b113980fbade10acceb0d9a56a832df844ba10700c2f28d3dc6394819d47b795"
+    },
+    {
+      "file": "outputs/按手动样表_六剖面标准CSV.zip",
+      "passed": true,
+      "kind": "six_canonical_csv",
+      "sha256": "b113980fbade10acceb0d9a56a832df844ba10700c2f28d3dc6394819d47b795"
+    },
+    {
+      "file": "outputs/各剖面点坐标表.zip",
+      "passed": true,
+      "kind": "six_canonical_csv",
+      "sha256": "b113980fbade10acceb0d9a56a832df844ba10700c2f28d3dc6394819d47b795"
+    },
+    {
+      "file": "outputs/沉积底界智能体_页面版.zip",
+      "passed": true,
+      "member_count": 324,
+      "kind": "delivery_integrity"
+    },
+    {
+      "file": "outputs/沉积底界智能体.zip",
+      "passed": true,
+      "member_count": 13,
+      "kind": "delivery_integrity"
+    },
+    {
+      "file": "outputs/新版底界提取结果.zip",
+      "passed": true,
+      "member_count": 28,
+      "kind": "delivery_integrity"
+    },
+    {
+      "file": "outputs/论文核实后的结果/result.zip",
+      "passed": true,
+      "member_count": 225,
+      "kind": "delivery_integrity"
+    }
+  ],
+  "installed_skill_pending_files": [
+    "references/processing.md",
+    "scripts/auto_paper.py",
+    "scripts/point_table.py",
+    "scripts/run_agent.py",
+    "scripts/validated_review.html",
+    "SKILL.md"
+  ],
+  "source_copy_checks": [
+    {
+      "file": "auto_paper.py",
+      "matching": true
+    },
+    {
+      "file": "auto_prepare.py",
+      "matching": true
+    },
+    {
+      "file": "centerline_geometry.py",
+      "matching": true
+    },
+    {
+      "file": "extract_bottom_up.py",
+      "matching": true
+    },
+    {
+      "file": "extract_fig9e.py",
+      "matching": true
+    },
+    {
+      "file": "ocr_words.ps1",
+      "matching": true
+    },
+    {
+      "file": "point_table.py",
+      "matching": true
+    },
+    {
+      "file": "run_agent.py",
+      "matching": true
+    },
+    {
+      "file": "validated_bottom.py",
+      "matching": true
+    },
+    {
+      "file": "validated_review.html",
+      "matching": true
+    }
+  ],
+  "native_example": {
+    "points": 1389,
+    "pending_connections": 34,
+    "endpoint_count": 46,
+    "scope": "原始Fig9e矢量适配器；与六图自动栅格结果是不同数据集，不能混作一份点表。"
+  },
+  "current_capability": "本地自动处理工具；尚未接入自主通读新论文并反复核查的模型智能体，未部署为公网多人服务。",
+  "navigation": "本批次无可靠导航配准；所有经纬度列留空。"
+}

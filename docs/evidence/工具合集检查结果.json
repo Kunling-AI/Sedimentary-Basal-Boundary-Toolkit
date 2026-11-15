@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "delivery_integrity",
+      "passed": true,
+      "seconds": 1.59,
+      "output": "{\"passed\": true, \"manifest_files\": 538, \"tables\": 6, \"points\": 8277, \"pending_connections\": 9, \"missing_depth_panels\": [\"Fig9f\", \"Fig9a\"], \"csv_matches_geometry_and_browser_contract\": true, \"relative_example_paths\": true, \"build_labels_match\": true}"
+    },
+    {
+      "name": "test_boundaries.py",
+      "passed": true,
+      "seconds": 0.72,
+      "output": "{\"two_crossings_per_ray\": \"passed\", \"both_region_orientations\": \"passed\", \"interior_and_fault_tail_rejection\": \"passed\", \"try_farther_candidate_after_nearest_fails\": \"passed\", \"unmatched_point_retained_and_flagged\": \"passed\", \"coincident_vertical_edge_endpoints\": \"passed\", \"generic_vector_and_raster_runs\": \"passed\", \"required_region_mask\": \"passed\"}"
+    },
+    {
+      "name": "test_frame.py",
+      "passed": true,
+      "seconds": 0.55,
+      "output": "{\"left_and_right_wall_segments_excluded\": \"passed\", \"real_boundary_meeting_wall_retained\": \"passed\", \"steep_and_interior_vertical_edges_retained\": \"passed\", \"vector_frame_contact_endpoints_preserved\": \"passed\", \"raster_frame_guard_kept_empty\": \"passed\", \"invalid_frame_options_rejected\": \"passed\"}"
+    },
+    {
+      "name": "test_fault_junctions.py",
+      "passed": true,
+      "seconds": 0.2,
+      "output": "{\"center_of_thick_stroke\": true, \"normal_and_reverse_throws\": [{\"reverse_throw\": false, \"endpoints\": [[40.5, 30.0], [40.5, 60.0]]}, {\"reverse_throw\": true, \"endpoints\": [[40.5, 70.0], [40.5, 40.0]]}], \"independent_displaced_levels\": true, \"caps_do_not_overshoot\": true, \"curved_or_short_evidence_deferred\": true, \"semantic_conflict_deferred\": true}"
+    },
+    {
+      "name": "test_micro_bends.py",
+      "passed": true,
+      "seconds": 0.22,
+      "output": "{\"pixel_hooks_removed\": true, \"short_junction_bevel_collapsed\": true, \"normal_and_reverse_throws_preserved\": true, \"no_evidence_no_change\": true, \"terminal_curl_straightened\": true, \"frame_not_bridged\": true}"
+    },
+    {
+      "name": "test_point_tables.py",
+      "passed": true,
+      "seconds": 0.36,
+      "output": "{\"schema_fields\": 16, \"native_rows\": 1389, \"no_node_discarded\": true, \"independent_x_and_depth_calibration\": true, \"normalized_column_renamed\": true, \"unknown_horizon_not_assumed_basement\": true, \"geographic_pairs_and_movement\": true, \"before_after_preserved\": true, \"verified_cross_figure_T80\": true, \"fault_F2_not_used_as_profile\": true, \"stale_metadata_corrected\": true, \"unknown_paper_not_given_known_labels\": true}"
+    },
+    {
+      "name": "test_routes.py",
+      "passed": true,
+      "seconds": 0.62,
+      "output": "PASS v3 result routing: registered auto example, nested section files, batch review, downloads and traversal rejection."
+    },
+    {
+      "name": "test_model_api.py",
+      "passed": true,
+      "seconds": 0.88,
+      "output": "test_chat_and_image_roundtrip (__main__.TestRequests.test_chat_and_image_roundtrip) ... ok\ntest_empty_or_invalid_input_and_timeout (__main__.TestRequests.test_empty_or_invalid_input_and_timeout) ... ok\ntest_responses_roundtrip (__main__.TestRequests.test_responses_roundtrip) ... ok\ntest_secret_and_upstream_errors_are_not_echoed (__main__.TestRequests.test_secret_and_upstream_errors_are_not_echoed) ... ok\ntest_config_routes_and_no_key_export (__main__.TestRoutes.test_config_routes_and_no_key_export) ... ok\ntest_test_route_and_pending_guard (__main__.TestRoutes.test_test_route_and_pending_guard) ... ok\ntest_actual_windows_encryption_roundtrip (__main__.TestSettings.test_actual_windows_encryption_roundtrip) ... ok\ntest_invalid_configuration (__main__.TestSettings.test_invalid_configuration) ... ok\ntest_private_networks_rejected (__main__.TestSettings.test_private_networks_rejected) ... ok\ntest_session_and_secret_binding (__main__.TestSettings.test_session_and_secret_binding) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.120s\n\nOK"
+    },
+    {
+      "name": "test_tool_catalog.py",
+      "passed": true,
+      "seconds": 1.89,
+      "output": "PASS: 10 categories, 58 current tools, 10 unchanged engine files and runtime-free share selection."
+    },
+    {
+      "name": "test_bulk_import.py",
+      "passed": true,
+      "seconds": 3.27,
+      "output": "test_chunk_resume_and_size_bounds (__main__.BulkTests.test_chunk_resume_and_size_bounds) ... ok\ntest_image_only_and_large_manifest_do_not_require_pdf_or_body_buffer (__main__.BulkTests.test_image_only_and_large_manifest_do_not_require_pdf_or_body_buffer) ... ok\ntest_manual_pair_required_before_launch (__main__.BulkTests.test_manual_pair_required_before_launch) ... ok\ntest_one_failure_continues_retry_only_failed_and_no_name_collision (__main__.BulkTests.test_one_failure_continues_retry_only_failed_and_no_name_collision) ... ok\ntest_pairing_is_conservative (__main__.BulkTests.test_pairing_is_conservative) ... ok\ntest_pause_resume_and_restart_do_not_autorun (__main__.BulkTests.test_pause_resume_and_restart_do_not_autorun) ... ok\ntest_zip_folder_import_and_traversal (__main__.BulkTests.test_zip_folder_import_and_traversal) ... ok\ntest_binary_routes_auth_and_file_privacy (__main__.RouteTests.test_binary_routes_auth_and_file_privacy) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 3.016s\n\nOK"
+    },
+    {
+      "name": "test_structure.py",
+      "passed": true,
+      "seconds": 11.02,
+      "output": "test_layer_dependencies (__main__.StructureTests.test_layer_dependencies) ... ok\ntest_old_entrypoint_and_new_configuration (__main__.StructureTests.test_old_entrypoint_and_new_configuration) ... ok\ntest_policy_rejects_reverse_dependency_and_cycle (__main__.StructureTests.test_policy_rejects_reverse_dependency_and_cycle) ... ok\ntest_real_bulk_task_reaches_unchanged_engine_and_standard_table (__main__.StructureTests.test_real_bulk_task_reaches_unchanged_engine_and_standard_table) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 10.408s\n\nOK"
+    },
+    {
+      "name": "test_navigation.py",
+      "passed": true,
+      "seconds": 9.56,
+      "output": "test_bad_match_and_extrapolation_remain_candidates (__main__.GeometryTests.test_bad_match_and_extrapolation_remain_candidates) ... ok\ntest_degenerate_duplicate_unbounded_or_nonfinite_inputs_rejected (__main__.GeometryTests.test_degenerate_duplicate_unbounded_or_nonfinite_inputs_rejected) ... ok\ntest_known_grid_zero_coordinates_and_direction_reversal (__main__.GeometryTests.test_known_grid_zero_coordinates_and_direction_reversal) ... ok\ntest_rotated_affine_grid (__main__.GeometryTests.test_rotated_affine_grid) ... ok\ntest_authenticated_routes_and_downloads (__main__.ServiceTests.test_authenticated_routes_and_downloads) ... ok\ntest_multiple_profiles_do_not_share_a_single_origin (__main__.ServiceTests.test_multiple_profiles_do_not_share_a_single_origin) ... ok\ntest_pdf_clues_and_actual_reference_render (__main__.ServiceTests.test_pdf_clues_and_actual_reference_render) ... ok\ntest_save_requires_direction_evidence_reasonable_geometry_and_matching_identity (__main__.ServiceTests.test_save_requires_direction_evidence_reasonable_geometry_and_matching_identity) ... ok\ntest_save_sidecar_does_not_mutate_existing_point_tables (__main__.ServiceTests.test_save_sidecar_does_not_mutate_existing_point_tables) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 8.930s\n\nOK"
+    },
+    {
+      "name": "test_pdf_import.py",
+      "passed": true,
+      "seconds": 13.98,
+      "output": "test_bilingual_captions_are_one_figure (__main__.PdfImportTests.test_bilingual_captions_are_one_figure) ... ok\ntest_caption_without_graphic_is_not_a_crop (__main__.PdfImportTests.test_caption_without_graphic_is_not_a_crop) ... ok\ntest_frame_alignment_does_not_seed_detached_outer_antialiasing (__main__.PdfImportTests.test_frame_alignment_does_not_seed_detached_outer_antialiasing) ... ok\ntest_glued_words_and_spaced_chinese_captions (__main__.PdfImportTests.test_glued_words_and_spaced_chinese_captions) ... ok\ntest_open_bottom_axes_split_pastel_and_thin_stages_without_legend (__main__.PdfImportTests.test_open_bottom_axes_split_pastel_and_thin_stages_without_legend) ... ok\ntest_partial_fonts_trigger_ocr_without_claiming_scanned_page (__main__.PdfImportTests.test_partial_fonts_trigger_ocr_without_claiming_scanned_page) ... ok\ntest_pdf_only_tasks_never_require_or_guess_image_pairing (__main__.PdfImportTests.test_pdf_only_tasks_never_require_or_guess_image_pairing) ... ok\ntest_pdf_only_zip_queue_continues_and_packages_pdf_names (__main__.PdfImportTests.test_pdf_only_zip_queue_continues_and_packages_pdf_names) ... ok\ntest_real_paper_selects_fig9_on_page9_and_all_six_source_frames (__main__.PdfImportTests.test_real_paper_selects_fig9_on_page9_and_all_six_source_frames) ... ok\ntest_restored_caption_semantics_and_exclusions (__main__.PdfImportTests.test_restored_caption_semantics_and_exclusions) ... ok\ntest_rotated_figure_geometry_is_recordable (__main__.PdfImportTests.test_rotated_figure_geometry_is_recordable) ... ok\ntest_short_centered_caption_keeps_full_width_native_image (__main__.PdfImportTests.test_short_centered_caption_keeps_full_width_native_image) ... ok\ntest_source_frame_recovers_nonflat_top_panel (__main__.PdfImportTests.test_source_frame_recovers_nonflat_top_panel) ... ok\ntest_source_png_routes_require_registered_manifest (__main__.PdfImportTests.test_source_png_routes_require_registered_manifest) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 13.359s\n\nOK"
+    },
+    {
+      "name": "test_joint_export.py",
+      "passed": true,
+      "seconds": 1.78,
+      "output": "test_bad_or_duplicate_route_vertex_prevents_saving_valid_start_as_valid_route (__main__.JointTests.test_bad_or_duplicate_route_vertex_prevents_saving_valid_start_as_valid_route) ... ok\ntest_foreign_pdf_record_never_supplies_origin (__main__.JointTests.test_foreign_pdf_record_never_supplies_origin) ... ok\ntest_joint_download_requires_local_token_and_registered_job (__main__.JointTests.test_joint_download_requires_local_token_and_registered_job) ... ok\ntest_missing_origin_is_blank_and_original_16_columns_remain_unchanged (__main__.JointTests.test_missing_origin_is_blank_and_original_16_columns_remain_unchanged) ... ok\ntest_new_navigation_record_invalidates_job_and_batch_export_cache (__main__.JointTests.test_new_navigation_record_invalidates_job_and_batch_export_cache) ... ok\ntest_reviewed_zero_origin_binds_only_selected_line_and_preserves_node_coordinates (__main__.JointTests.test_reviewed_zero_origin_binds_only_selected_line_and_preserves_node_coordinates) ... ok\ntest_route_order_turns_and_end_are_saved_and_exported (__main__.JointTests.test_route_order_turns_and_end_are_saved_and_exported) ... ok\ntest_unknown_or_cross_figure_binding_requires_explicit_unambiguous_sections (__main__.JointTests.test_unknown_or_cross_figure_binding_requires_explicit_unambiguous_sections) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.157s\n\nOK"
+    },
+    {
+      "name": "test_profile_results.py",
+      "passed": true,
+      "seconds": 1.48,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.832s\n\nOK"
+    },
+    {
+      "name": "test_automatic_navigation.py",
+      "passed": true,
+      "seconds": 2.05,
+      "output": ".........\n----------------------------------------------------------------------\nRan 9 tests in 1.234s\n\nOK"
+    },
+    {
+      "name": "test_frontend.cjs",
+      "passed": true,
+      "seconds": 0.11,
+      "output": "PASS v3 UI: only PDF and image required; advanced fields hidden; batch result tabs, section review and whole ZIP available."
+    },
+    {
+      "name": "test_review.cjs",
+      "passed": true,
+      "seconds": 0.38,
+      "output": "PASS v2 review: independent points/lines, pending rendering, edit invalidation, manual pairing, complete CSV/JSON exports."
+    },
+    {
+      "name": "test_review_csv.cjs",
+      "passed": true,
+      "seconds": 1.09,
+      "output": "PASS six current tables match every field; native coordinates and identity match, with 48 documented dynamic pending-reason additions. 7 fixtures, 9666 rows, 16 columns."
+    },
+    {
+      "name": "test_model_ui.cjs",
+      "passed": true,
+      "seconds": 0.08,
+      "output": "PASS model UI: no automatic model calls, save/test/image/clear/error controls, no key in trial payload, catalog search."
+    },
+    {
+      "name": "test_bulk_ui.cjs",
+      "passed": true,
+      "seconds": 0.08,
+      "output": "PASS bulk UI: folder/multi-file input, bounded binary chunks, cropped mode preserved, editable pairing, queue controls, retry, download and 50-row pagination."
+    },
+    {
+      "name": "test_navigation_ui.cjs",
+      "passed": true,
+      "seconds": 0.06,
+      "output": "PASS navigation UI: map projection, all DOM controls, authenticated downloads, evidence labels and viewport-only online sources."
+    },
+    {
+      "name": "test_pdf_ui.cjs",
+      "passed": true,
+      "seconds": 0.08,
+      "output": "PASS PDF-only UI: PDF files without images, document task rows, queue controls, source-figure review, result downloads and pagination."
+    },
+    {
+      "name": "test_profiles_ui.cjs",
+      "passed": true,
+      "seconds": 0.06,
+      "output": "PASS per-section UI: independent cards, exact source pairing, distinct points/lines/review, toggles, shared zoom, automatic origin status, final table access, no separate locator and failed stages."
+    }
+  ],
+  "skipped": []
+}

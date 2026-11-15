@@ -1,0 +1,26 @@
+{
+  "build": "20261107-two-navigation-methods-v14",
+  "synthetic_demo": true,
+  "column_count": 16,
+  "point_count": 11,
+  "navigation_method_counts": {
+    "published_line_map": 3,
+    "not_georeferenced": 8
+  },
+  "annotated_point_ids": [
+    "p0001",
+    "p0006",
+    "p0011"
+  ],
+  "ordinary_coordinates_blank": true,
+  "download_matches_zip": true,
+  "checks": {
+    "suites": [
+      "test_time_depth.py",
+      "test_joint_export.py",
+      "test_profile_results.py"
+    ],
+    "test_count": 25,
+    "passed": true
+  }
+}

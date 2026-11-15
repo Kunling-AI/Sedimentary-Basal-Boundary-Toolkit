@@ -1,0 +1,8 @@
+{
+  "name": "Yu2026 Fig9e raster crop",
+  "mode": "auto-raster",
+  "pdf": "../inputs/paper.pdf",
+  "image": "../inputs/native_fig9e.jpg",
+  "out": "../../runtime/reproduced_auto_raster",
+  "step_px": 1
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "literature-metadata-evidence-v1",
+  "status": "verified_cross_figure",
+  "paper_doi": "10.1016/j.marger.2026.207821",
+  "verified_pdf_sha256": [
+    "b1814def40c8f26ed3f48460736722608aa674b464e60e2052f226adb178d634",
+    "b2f35300798581765a1c633477a1b7641e7744c7b9b2b2e4389c99be7d2314f9"
+  ],
+  "profile_id": {
+    "value": "Fig9",
+    "kind": "published_map_line_label",
+    "independent_line_code": null,
+    "sources": [
+      {
+        "pdf_page": 2,
+        "figure": "Fig1b",
+        "observation": "目标黑色地震测线标注为 Fig.9。"
+      },
+      {
+        "pdf_page": 9,
+        "figure": "Fig9",
+        "observation": "图注明确说明剖面位置见 Fig.1b；a-f 为同一条平衡剖面的阶段。"
+      }
+    ],
+    "excluded_label": {
+      "value": "F2",
+      "reason": "正文第5页和 Fig.4b 将 F2 明确定义为断层。"
+    }
+  },
+  "horizon_name": {
+    "value": "T80",
+    "formation": "Baoshi Formation",
+    "sources": [
+      {
+        "pdf_page": 9,
+        "figure": "Fig9 legend",
+        "observation": "目标最下部灰色地层图例标为 E2b。"
+      },
+      {
+        "pdf_page": 4,
+        "figure": "Fig2",
+        "observation": "E2b 对应宝石组 Baoshi；其底界的 Horizon number 为 T80，T50 在组内，T40 为其顶界。"
+      }
+    ],
+    "not_crystalline_basement": "Tg 位于白垩系下方，不能与 T80 混用。"
+  },
+  "horizon_type": {
+    "value": "restored_basement",
+    "basis": "用户点表分类：恢复剖面中的基底或沉积底界。",
+    "figure_context": "Fig.9 为平衡恢复剖面组；f 为该组的现今参考状态，source_stage=present。"
+  },
+  "source_type": {
+    "value": "restored_section",
+    "sources": [
+      {
+        "pdf_page": 9,
+        "figure": "Fig9",
+        "observation": "Balanced cross-section；a-f 阶段按面板标签读取。"
+      }
+    ]
+  },
+  "navigation": "Fig.1b 无可用于可靠经纬度配准的经纬网；不由线位示意图捏造坐标。"
+}

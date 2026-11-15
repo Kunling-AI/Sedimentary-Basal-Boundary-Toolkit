@@ -1,0 +1,541 @@
+{
+  "schema": "sediment-tool-catalog-v1",
+  "groups": [
+    {
+      "id": "01",
+      "title": "论文与图像读取",
+      "description": "读取论文线索、渲染页面、识别文字。",
+      "tools": [
+        {
+          "name": "PDF 页面预览",
+          "path": "src/services/pdf_preview.py",
+          "description": "preview_pdf：渲染指定论文页，供框选和裁剪"
+        },
+        {
+          "name": "Windows OCR",
+          "path": "src/engine/ocr_words.ps1",
+          "description": "读取阶段名称、刻度文字；结果仍需校验"
+        },
+        {
+          "name": "论文身份与文字线索",
+          "path": "src/engine/point_table.py",
+          "description": "document_context、literature_search；已知论文有核实缓存"
+        },
+        {
+          "name": "原始 PDF 矢量适配",
+          "path": "src/engine/extract_fig9e.py",
+          "description": "仅用于已核实的原始 Fig9e 输入，不泛化套用"
+        },
+        {
+          "name": "论文恢复剖面图注筛选",
+          "path": "src/paper_import/captions.py",
+          "description": "恢复语义、图号、图形区域和原PDF边框，保留未选理由"
+        },
+        {
+          "name": "仅PDF自动找图与裁图",
+          "path": "src/paper_import/discovery.py",
+          "description": "逐页检索、页面渲染、原图裁剪、本机OCR与来源清单"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "拆分剖面与尺度标定",
+      "description": "整图分面板，分别核对横向尺度和深度刻度。",
+      "tools": [
+        {
+          "name": "自动拆分剖面",
+          "path": "src/engine/auto_paper.py",
+          "description": "detect_panels：定位多条剖面并逐条处理"
+        },
+        {
+          "name": "刻度与比例尺校验",
+          "path": "src/engine/auto_paper.py",
+          "description": "infer_calibration：结合 OCR 与字形一致性判断"
+        },
+        {
+          "name": "坐标标定换算",
+          "path": "src/engine/run_agent.py",
+          "description": "calibration：像素与有依据的物理坐标转换"
+        },
+        {
+          "name": "逐剖面结果对比",
+          "path": "src/services/profile_results.py",
+          "description": "每条剖面/阶段独立保存参数、点表、定位和原图对比；网页 /profiles"
+        },
+        {
+          "name": "时间 / 距离轴自动分类",
+          "path": "src/services/axis_types.py",
+          "description": "读取轴单位和刻度，分为时间、距离及待确认；不把地质年代当传播时间"
+        },
+        {
+          "name": "独立深度标定与填值核查",
+          "path": "src/services/length_calibration.py",
+          "description": "不依赖横向比例尺，核对米/千米纵轴，生成原图依据与缺失统计"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "沉积区域与图框处理",
+      "description": "准备目标区域和候选底界，排除外伸线及图框墨迹。",
+      "tools": [
+        {
+          "name": "沉积区及候选准备",
+          "path": "src/engine/auto_prepare.py",
+          "description": "prepare：填充/背景区域估计与目标边界范围"
+        },
+        {
+          "name": "图框及外伸细线排除",
+          "path": "src/engine/validated_bottom.py",
+          "description": "区分图框墨迹、真实陡段和可见端点"
+        },
+        {
+          "name": "线条中心估计",
+          "path": "src/engine/centerline_geometry.py",
+          "description": "contours：从局部标签距离提取亚像素轮廓"
+        },
+        {
+          "name": "自适应薄层保护",
+          "path": "src/services/adaptive_preparation.py",
+          "description": "从本图学习可见填充；已核实纹理图按来源指纹区分沉积总体、基底花纹和注记；按像素厚度限制断层移动"
+        },
+        {
+          "name": "左右边框逐点核查",
+          "path": "src/services/adaptive_preparation.py",
+          "description": "仅排除实际图框墨迹；核查近边缘点的两侧区域与遮挡，输出独立审计表"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "交点与断层几何",
+      "description": "保留全部有效交点；检查连接、约束断层并清理小回折。",
+      "tools": [
+        {
+          "name": "逐道全部有效交点",
+          "path": "src/engine/validated_bottom.py",
+          "description": "all_vector_hits、raster_hits；不按最大 y 丢点"
+        },
+        {
+          "name": "沉积/非沉积分界检查",
+          "path": "src/engine/validated_bottom.py",
+          "description": "point_is_interface：结合两侧区域和邻域判定"
+        },
+        {
+          "name": "最近候选连接与检查",
+          "path": "src/engine/validated_bottom.py",
+          "description": "nearest_connections：不合格连接保留待确认提示"
+        },
+        {
+          "name": "断层交会约束",
+          "path": "src/engine/centerline_geometry.py",
+          "description": "constrain_faults：正常底界短段拟合与局部范围约束"
+        },
+        {
+          "name": "小回折清理",
+          "path": "src/engine/centerline_geometry.py",
+          "description": "clean_micro_bends：有干扰依据时受限简化"
+        },
+        {
+          "name": "基础几何兼容工具",
+          "path": "src/engine/extract_bottom_up.py",
+          "description": "当前引擎依赖的兼容工具；旧首交点逻辑非默认"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "原图核对与表格导出",
+      "description": "点、线和原图对应；每条剖面独立标准表。",
+      "tools": [
+        {
+          "name": "交互核对及人工修正",
+          "path": "src/engine/validated_review.html",
+          "description": "独立显示点线、拖点、确认连接和导出"
+        },
+        {
+          "name": "标准 17 列与命名",
+          "path": "src/engine/point_table.py",
+          "description": "schema_fields、rows_for、write_export；证据不足留空"
+        },
+        {
+          "name": "核对图与页面生成",
+          "path": "src/engine/validated_bottom.py",
+          "description": "render：叠加图、交点/连接记录和核对 HTML"
+        },
+        {
+          "name": "整图结果汇总",
+          "path": "src/engine/auto_paper.py",
+          "description": "write_batch_review：多剖面导航、汇总表与打包"
+        },
+        {
+          "name": "底界点表与测线路线逐点坐标导出",
+          "path": "src/services/joint_export.py",
+          "description": "17列副本；源PDF与剖面严格匹配；TWT毫秒独立保存；对应点或已核对直测线地图近似插值坐标"
+        },
+        {
+          "name": "TWT声速曲线转深度",
+          "path": "src/services/time_depth.py",
+          "description": "层速度曲线分段积分；支持s/ms及深度声速曲线；超范围不外推"
+        },
+        {
+          "name": "逐剖面坐标与时深后处理",
+          "path": "src/services/postprocessing.py",
+          "description": "将已核对路线节点坐标写入对应点行，版本化保存转换与原始时间"
+        },
+        {
+          "name": "连续描线连通性核查",
+          "path": "src/services/line_continuity.py",
+          "description": "分别核查已验证连接与含待确认连接的连通性，不增加配对或采样点"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "执行流程与批次入口",
+      "description": "网页默认大批量导入、配对与串行队列；仍使用固定取点流程。",
+      "tools": [
+        {
+          "name": "网页接收与任务状态",
+          "path": "src/services/state.py",
+          "description": "State.submit / run_paths / run：任务登记、调用提取服务及终态"
+        },
+        {
+          "name": "单任务与批次执行",
+          "path": "src/engine/run_agent.py",
+          "description": "run_job / main：按 mode 分流；支持 --job / --batch"
+        },
+        {
+          "name": "统一命令行入口",
+          "path": "workflows/run.py",
+          "description": "从合集任意位置启动既有单任务或批次流程"
+        },
+        {
+          "name": "Skill 工作规则",
+          "path": "skills/sediment-bottom-agent/SKILL.md",
+          "description": "供 Codex 阅读；说明算法约束、证据要求和交付要求"
+        },
+        {
+          "name": "大批量分块上传与下载",
+          "path": "src/batch_import/manager.py",
+          "description": "多文件 / 文件夹 / ZIP；4MB 二进制分块；每个任务独立保存与打包"
+        },
+        {
+          "name": "论文和图片保守配对",
+          "path": "src/batch_import/pairing.py",
+          "description": "优先同目录和文件名；歧义留待人工指定，不按顺序猜配"
+        },
+        {
+          "name": "持久化队列与失败重试",
+          "path": "src/batch_import/manager.py",
+          "description": "逐任务运行、暂停 / 继续、失败项重试、重启恢复状态"
+        },
+        {
+          "name": "批量导入页面",
+          "path": "src/web/batch.html",
+          "description": "默认导入入口；配对确认、状态、分页与统一下载"
+        },
+        {
+          "name": "批量页面交互",
+          "path": "src/web/batch.js",
+          "description": "不将所有文件转成 Base64；逐块上传、继续上传、50 项分页"
+        },
+        {
+          "name": "仅论文任务执行与核对",
+          "path": "src/services/pdf_document.py",
+          "description": "无需额外图片，自动拆面板、调用原引擎、标准点表及选图核对"
+        },
+        {
+          "name": "仅PDF命令行入口",
+          "path": "workflows/run_pdf.py",
+          "description": "从单个PDF运行完整固定处理流程，无需模型密钥"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "模型 API 接入（新增）",
+      "description": "后台连接模型；网页配置、测试与可选图文试用。",
+      "tools": [
+        {
+          "name": "服务商预设",
+          "path": "src/model_api/providers.py",
+          "description": "千问、Kimi、智谱、豆包、OpenAI 和自定义兼容地址"
+        },
+        {
+          "name": "配置及密钥保存",
+          "path": "src/model_api/config.py",
+          "description": "会话密钥或 Windows DPAPI 加密；不返回明文密钥"
+        },
+        {
+          "name": "实际模型调用",
+          "path": "src/model_api/client.py",
+          "description": "Chat Completions / Responses；图片校验、超时、错误说明"
+        },
+        {
+          "name": "API 设置页面",
+          "path": "src/web/model_api.html",
+          "description": "输入地址、模型、密钥及保存方式"
+        },
+        {
+          "name": "配置页面交互",
+          "path": "src/web/model_api.js",
+          "description": "保存、连接测试、图文试用、清除密钥；不自动调用模型"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "功能导航与代码阅读",
+      "description": "从网页按功能找到当前源码与使用说明。",
+      "tools": [
+        {
+          "name": "工具总览页面",
+          "path": "src/web/hub.html",
+          "description": "统一入口、功能分类、现有结果和保存地址"
+        },
+        {
+          "name": "功能搜索",
+          "path": "src/web/hub.js",
+          "description": "按功能名、说明和文件名搜索"
+        },
+        {
+          "name": "工具目录清单",
+          "path": "config/tool_catalog.json",
+          "description": "功能、源码及只读文件白名单"
+        },
+        {
+          "name": "命令行列出工具",
+          "path": "tools/list_tools.py",
+          "description": "支持按关键词查找并输出 JSON"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "检查、追溯与分享",
+      "description": "原有检查保留；新增 API、页面与密钥处理检查。",
+      "tools": [
+        {
+          "name": "统一运行检查",
+          "path": "tools/run_checks.py",
+          "description": "几何、表格、页面、API 及交付完整性检查"
+        },
+        {
+          "name": "文件和结果核验",
+          "path": "tools/verify_delivery.py",
+          "description": "验证文件 SHA、六面板表格和源码标签"
+        },
+        {
+          "name": "API 行为检查",
+          "path": "tests/test_model_api.py",
+          "description": "请求构造、错误处理、密钥保存和路由权限"
+        },
+        {
+          "name": "API 页面交互检查",
+          "path": "tests/test_model_ui.cjs",
+          "description": "验证初始化、保存、测试与清除操作"
+        },
+        {
+          "name": "更新阅读索引与文件清单",
+          "path": "tools/update_indexes.py",
+          "description": "从功能目录生成阅读表，刷新符号、来源；可显式更新清单"
+        },
+        {
+          "name": "生成分享包",
+          "path": "tools/package_toolkit.py",
+          "description": "打包源码/示例/文档，排除运行数据和密钥"
+        },
+        {
+          "name": "程序分层结构检查",
+          "path": "tools/check_architecture.py",
+          "description": "静态检查 Python 模块依赖，拒绝不允许的反向依赖和层级循环"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "海图与测线起点定位",
+      "description": "现代原测线起点的有依据配准，独立记录来源与误差。",
+      "tools": [
+        {
+          "name": "论文位置图线索",
+          "path": "src/navigation/pdf_context.py",
+          "description": "读取图注和位置线索，推荐原始测线位置图页面"
+        },
+        {
+          "name": "起点配准与误差检查",
+          "path": "src/navigation/geometry.py",
+          "description": "至少4个对应点、局部仿射、留一法、凸包及退化检查"
+        },
+        {
+          "name": "起点确认与任务关联",
+          "path": "src/services/navigation_service.py",
+          "description": "复用论文、核对端点方向、关联现代起点；不改原点表"
+        },
+        {
+          "name": "定位记录与地理导出",
+          "path": "src/navigation/store.py",
+          "description": "独立记录、起点CSV和GeoJSON，保留定位依据及历史"
+        },
+        {
+          "name": "联网航海参考图",
+          "path": "src/web/chart_map.js",
+          "description": "OpenSeaMap/OSM当前视窗，点选、平移与缩放，非官方ENC"
+        },
+        {
+          "name": "同任务测线路线拐点",
+          "path": "src/services/navigation_service.py",
+          "description": "起点/拐点/终点顺序、逐点配准检查、显式剖面组绑定与路线证据"
+        },
+        {
+          "name": "随提取自动查证起点",
+          "path": "src/services/automatic_navigation.py",
+          "description": "原文起点坐标、测线图经纬网和方向校验；证据充分才填表"
+        },
+        {
+          "name": "起点拐点图像核对",
+          "path": "src/web/postprocess.js",
+          "description": "在原位置图、路线坐标图与剖面对应点图核对，再保存节点对应关系"
+        }
+      ]
+    }
+  ],
+  "readable_files": [
+    "README.md",
+    "config/application.json",
+    "config/architecture.json",
+    "config/chart_sources.json",
+    "config/tool_catalog.json",
+    "docs/01_代码阅读路线.md",
+    "docs/02_数据处理逻辑.md",
+    "docs/03_表格与字段说明.md",
+    "docs/04_运行和测试.md",
+    "docs/05_当前限制与后续智能体.md",
+    "docs/06_来源与整理规则.md",
+    "docs/07_API接入使用说明.md",
+    "docs/08_工具功能与文件位置.md",
+    "docs/09_本次验证.md",
+    "docs/10_批量导入使用说明.md",
+    "docs/11_程序结构与维护规范.md",
+    "docs/12_输入输出与状态约定.md",
+    "docs/13_联网海图与起点定位.md",
+    "docs/14_只导入论文PDF的使用说明.md",
+    "docs/15_底界与测线定位联合使用.md",
+    "docs/evidence/两篇论文失败修正验证.json",
+    "docs/evidence/中心定位与断层约束验证.json",
+    "docs/evidence/仅PDF导入验证.json",
+    "docs/evidence/小回折清理验证.json",
+    "docs/evidence/工具合集检查结果.json",
+    "docs/evidence/成果盘点检查.json",
+    "docs/evidence/手动样表格式核对.json",
+    "docs/evidence/批量导入验证.json",
+    "docs/evidence/整理验证.json",
+    "docs/evidence/智能体安装状态.json",
+    "docs/evidence/海图起点定位验证.json",
+    "docs/evidence/点坐标导出规范.json",
+    "docs/evidence/点坐标表导出验证.json",
+    "docs/evidence/结构化调整验证.json",
+    "docs/evidence/联合定位与点表导出验证.json",
+    "docs/evidence/论文信息核实说明.md",
+    "docs/evidence/论文元数据核实记录.json",
+    "docs/模块符号索引.json",
+    "skills/sediment-bottom-agent/SKILL.md",
+    "src/app.py",
+    "src/batch_import/__init__.py",
+    "src/batch_import/manager.py",
+    "src/batch_import/pairing.py",
+    "src/engine/auto_paper.py",
+    "src/engine/auto_prepare.py",
+    "src/engine/centerline_geometry.py",
+    "src/engine/extract_bottom_up.py",
+    "src/engine/extract_fig9e.py",
+    "src/engine/ocr_words.ps1",
+    "src/engine/point_table.py",
+    "src/engine/run_agent.py",
+    "src/engine/validated_bottom.py",
+    "src/engine/validated_review.html",
+    "src/index.html",
+    "src/model_api/__init__.py",
+    "src/model_api/client.py",
+    "src/model_api/config.py",
+    "src/model_api/providers.py",
+    "src/navigation/__init__.py",
+    "src/navigation/geometry.py",
+    "src/navigation/pdf_context.py",
+    "src/navigation/store.py",
+    "src/paper_import/__init__.py",
+    "src/paper_import/captions.py",
+    "src/paper_import/discovery.py",
+    "src/server/__init__.py",
+    "src/server/bootstrap.py",
+    "src/server/handler.py",
+    "src/services/__init__.py",
+    "src/services/extraction.py",
+    "src/services/joint_export.py",
+    "src/services/model_service.py",
+    "src/services/navigation_service.py",
+    "src/services/pdf_document.py",
+    "src/services/pdf_preview.py",
+    "src/services/results.py",
+    "src/services/state.py",
+    "src/services/uploads.py",
+    "src/toolkit_config.py",
+    "src/web/batch.html",
+    "src/web/batch.js",
+    "src/web/chart_map.js",
+    "src/web/geolocation.css",
+    "src/web/geolocation.html",
+    "src/web/geolocation.js",
+    "src/web/hub.html",
+    "src/web/hub.js",
+    "src/web/model_api.html",
+    "src/web/model_api.js",
+    "src/web/toolkit.css",
+    "tests/test_bulk_import.py",
+    "tests/test_bulk_ui.cjs",
+    "tests/test_joint_export.py",
+    "tests/test_model_api.py",
+    "tests/test_model_ui.cjs",
+    "tests/test_navigation.py",
+    "tests/test_navigation_ui.cjs",
+    "tests/test_pdf_import.py",
+    "tests/test_pdf_ui.cjs",
+    "tests/test_structure.py",
+    "tools/check_architecture.py",
+    "tools/generate_manifest.py",
+    "tools/list_tools.py",
+    "tools/package_toolkit.py",
+    "tools/run_checks.ps1",
+    "tools/run_checks.py",
+    "tools/update_indexes.py",
+    "tools/verify_delivery.py",
+    "workflows/run.py",
+    "workflows/run_pdf.py",
+    "src/services/profile_results.py",
+    "src/web/profiles.html",
+    "src/web/profiles.js",
+    "src/web/profiles.css",
+    "docs/16_逐剖面结果与原图对比.md",
+    "src/services/automatic_navigation.py",
+    "src/navigation/automatic.py",
+    "docs/17_提取时自动查证起点.md",
+    "docs/18_自动识别与失败恢复流程详解.md",
+    "workflows/README.md",
+    "src/services/adaptive_preparation.py",
+    "src/services/adaptive_runner.py",
+    "docs/19_薄层保护与左右边框核查.md",
+    "src/services/axis_types.py",
+    "docs/20_路线对应点与时间剖面转深度.md",
+    "src/services/time_depth.py",
+    "src/services/postprocessing.py",
+    "src/web/postprocess.js",
+    "docs/21_最终16列与逐点经纬度.md",
+    "src/services/length_calibration.py",
+    "src/services/line_continuity.py",
+    "docs/22_空深度排查与连续描线.md"
+  ],
+  "historical_tool_count": 120,
+  "history_manifest": "archive/历史工具清单.json"
+}
