@@ -2,6 +2,8 @@
 
 A local toolkit for importing paper PDFs and figures, extracting sedimentary basal boundaries from restored geological sections, reviewing points and connections, and exporting coordinate tables. Part of the Kunling-AI organization.
 
+[Download Windows, macOS and Linux source packages](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/latest)
+
 ## Choose your operating system
 
 All three platforms share the same core source and Python requirements. These are source distributions, not standalone binaries.

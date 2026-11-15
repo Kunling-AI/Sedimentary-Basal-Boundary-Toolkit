@@ -2,6 +2,8 @@
 
 沉积底界工具合集 · [English guide](README.en.md)
 
+[下载 Windows / macOS / Linux 发行包](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/latest)
+
 ## 选择操作系统
 
 核心代码及 Python 依赖共用，各系统使用自己的安装、启动入口。
