@@ -2,9 +2,21 @@
 
 A local toolkit for importing paper PDFs and figures, extracting sedimentary basal boundaries from restored geological sections, reviewing points and connections, and exporting coordinate tables. Part of the Kunling-AI organization.
 
-[Download Windows, macOS and Linux source packages](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/latest)
+## Downloads
 
-## Choose your operating system
+One release contains three platform packages sharing the same core source. Choose your operating system:
+
+| Platform | Source distribution (~67 MB) | Install after extraction | Start |
+|---|---|---|---|
+| Windows | [Windows ZIP](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/download/v2026.11.15/sedimentary-basal-boundary-toolkit-windows.zip) | Double-click `install.cmd` | Double-click `start.cmd` |
+| macOS | [macOS ZIP](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/download/v2026.11.15/sedimentary-basal-boundary-toolkit-macos.zip) | `sh install.command` | `sh start.command` |
+| Linux | [Linux ZIP](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/download/v2026.11.15/sedimentary-basal-boundary-toolkit-linux.zip) | `sh install.sh` | `sh start.sh` |
+
+Run shell commands from the extracted directory. These source distributions require Python 3.10+ (3.12 recommended) and internet access for first-time dependency installation. macOS/Linux OCR additionally requires Tesseract.
+
+[All releases and assets](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases). Expand **Assets** to see all three packages. GitHub's automatic **Source code (zip / tar.gz)** links provide a generic source snapshot; use a platform ZIP above for the root-level install/start shortcuts.
+
+## Running from a Git clone or source snapshot
 
 All three platforms share the same core source and Python requirements. These are source distributions, not standalone binaries.
 

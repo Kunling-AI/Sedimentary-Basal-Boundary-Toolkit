@@ -2,11 +2,25 @@
 
 沉积底界工具合集 · [English guide](README.en.md)
 
-[下载 Windows / macOS / Linux 发行包](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/latest)
+## 下载与安装
 
-## 选择操作系统
+**请选择你的操作系统下载。** 三个包属于同一个发布版本，核心代码相同，各自提供对应系统的安装、启动入口。
 
-核心代码及 Python 依赖共用，各系统使用自己的安装、启动入口。
+| 操作系统 | 下载源码发行包（约 67 MB） | 解压后安装 | 启动 |
+|---|---|---|---|
+| Windows | [下载 Windows ZIP](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/download/v2026.11.15/sedimentary-basal-boundary-toolkit-windows.zip) | 双击 `install.cmd` | 双击 `start.cmd` |
+| macOS | [下载 macOS ZIP](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/download/v2026.11.15/sedimentary-basal-boundary-toolkit-macos.zip) | 终端运行 `sh install.command` | `sh start.command` |
+| Linux | [下载 Linux ZIP](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/download/v2026.11.15/sedimentary-basal-boundary-toolkit-linux.zip) | 终端运行 `sh install.sh` | `sh start.sh` |
+
+Mac 和 Linux 的命令请在解压后的工具目录执行。首次安装需要联网和 Python 3.10+（推荐 3.12）；Mac/Linux 的 OCR 另需 Tesseract。这些包会在本机创建 `.venv` 安装依赖。
+
+[查看所有发布版本与下载文件](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases) · **[完整安装说明与平台差异](docs/27_cross_platform.md)**
+
+GitHub 的 `1 release` 表示一个发布版本，其中包含三个系统包；Release 页的 **Assets** 可展开查看全部文件。自动生成的 **Source code (zip / tar.gz)** 是通用源码快照。普通使用者请优先下载上表对应系统的 ZIP。
+
+### 从 Git 仓库源码运行
+
+通过 `git clone` 或 **Code → Download ZIP** 获取源码时，使用下列平台入口。仓库保留一份共用源码，平台入口集中在 `platforms/`。
 
 | 系统 | 安装 | 启动 |
 |---|---|---|
@@ -14,9 +28,7 @@
 | macOS | `sh platforms/macos/install.command` | `sh platforms/macos/start.command` |
 | Linux | `sh platforms/linux/install.sh` | `sh platforms/linux/start.sh` |
 
-完整依赖安装、OCR 配置、检查方式和三个源码发行包见 **[跨平台使用说明](docs/27_cross_platform.md)**。需要 Python 3.10+，推荐 3.12；macOS/Linux 的 OCR 另需 Tesseract。
-
-**接收者首次使用：**先读 [使用说明_先读我.txt](使用说明_先读我.txt)，解压后双击 **首次使用_安装依赖.cmd**，安装成功再双击 **打开工具合集.cmd**。需要已安装的 Python（建议3.12）和首次安装时联网；脚本在本目录建立 `.venv`，无需 Codex。本包包含内置示例，不包含发送者的运行记录或 API 密钥。
+Windows 原有中文入口继续可用：先读 [使用说明_先读我.txt](使用说明_先读我.txt)，双击 **首次使用_安装依赖.cmd**，安装成功再双击 **打开工具合集.cmd**。无需 Codex；本包包含内置示例，不包含发送者的运行记录或 API 密钥。
 
 v31新增剖面内直接海图测量：为S/可选T/E取经纬度、选择对应剖面点，一次保存到最终17列点表。点位编辑器集中为移动点、确认点、连接两点、撤销一步和保存；刻度等工具默认收起。见[经纬度测量与简洁编辑](docs/26_经纬度测量与简洁编辑.md)。
 
