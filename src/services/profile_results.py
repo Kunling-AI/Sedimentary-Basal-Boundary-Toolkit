@@ -55,7 +55,8 @@ class ProfileResultsService:
         if not sections and (out/'point_table_export.json').is_file():sections=[dict(id='',name='剖面 1',status='done')]
         # Include valid legacy sections even when an old manifest omitted its list.
         known={s.get('id','') for s in sections}
-        for spec in sorted(out.glob('section_*/point_table_export.json')):
+        specs=sorted(out.glob('section_*/point_table_export.json'))
+        for spec in specs:
             if spec.parent.name not in known:sections.append(dict(id=spec.parent.name,name=spec.parent.name,status='done'))
         if any(s.get('id','') and not re.fullmatch(r'section_\d{2,4}',s['id']) for s in sections):raise ValueError('剖面清单含无效目录。')
         return job,sections
@@ -63,7 +64,7 @@ class ProfileResultsService:
     def signature(self,ident):
         job,sections=self.inputs(ident)
         if hasattr(self.state,'automatic_navigation'):self.state.automatic_navigation.ensure(job)
-        digest=hashlib.sha256(('profile-results-v14:manual-all-points:'+LAYOUT_VERSION).encode())
+        digest=hashlib.sha256(('profile-results-v16:printed-pages-and-panel-scales:'+LAYOUT_VERSION).encode())
         digest.update(json.dumps(sections,sort_keys=True,ensure_ascii=False).encode())
         for s in sections:
             folder=job['out']/s.get('id','')
@@ -97,7 +98,8 @@ class ProfileResultsService:
                 stage_decision=stages.get(sid)
                 if stage_decision and stage_decision['resolved']:display_identity['source_stage']=stage_decision['value']
                 item=dict(key=key,section_id=sid,name=section.get('name') or key,status=section.get('status','done'),reason=section.get('reason',''),identity=display_identity,automatic_navigation=analysis,
-                    source_pdf_page=section.get('source_pdf_page'),source_figure_id=section.get('source_figure_id') or identity.get('figure_id',''),
+                    source_pdf_page=section.get('source_pdf_page'),printed_page=section.get('printed_page'),
+                    screenshot_axes=spec.get('screenshot_axes'),source_figure_id=section.get('source_figure_id') or identity.get('figure_id',''),
                     valid_point_count=len(graph.get('nodes',[])) if graph else meta.get('valid_point_count',0),pending_connection_count=len(graph.get('pending',[])) if graph else meta.get('pending_connection_count',0),
                     review_point_count=sum(bool(n.get('position_needs_review',n.get('needs_review'))) for n in graph.get('nodes',[])),review_region_count=len(graph.get('position_review_regions',graph.get('review_regions',[]))),unexplained_missing_trace_count=meta.get('unexplained_missing_trace_count'),
                     thin_layer_audit=graph.get('thin_layer_audit'),edge_audit=graph.get('edge_audit'),review_status=graph.get('review_status','awaiting_visual_review'),coordinate_units=meta.get('coordinate_units'),navigation=record,files=[])
@@ -108,6 +110,7 @@ class ProfileResultsService:
                 item['deleted_point_count']=len(graph.get('deleted_node_ids',[]))
                 item['connection_repair']=graph.get('connection_repair')
                 item['source_stage_evidence']=stage_decision
+                item['measurement_selection']=section.get('measurement_selection')
                 item['line_continuity']=continuity_audit(graph)
                 write_json(target/'line_continuity_audit.json',item['line_continuity'])
                 # Everything belonging to this section stays together. Do not copy a whole-figure result or a source PDF into each record.
@@ -141,7 +144,7 @@ class ProfileResultsService:
                 if jt:
                     dest=target/'joint_points'/Path(jt['archive_path']).name;dest.parent.mkdir(exist_ok=True);shutil.copyfile(joint_folder/jt['archive_path'],dest)
                     item['joint_table']='joint_points/'+dest.name
-                    item.update(axis_info=jt.get('axis_info'),geometry_review_saved=jt.get('geometry_review_saved',False),point_navigation_summary=jt.get('point_navigation_summary'),time_depth_summary=jt.get('time_depth_summary'),data_completeness=jt.get('data_completeness'))
+                    item.update(axis_info=jt.get('axis_info'),geometry_review_saved=jt.get('geometry_review_saved',False),point_navigation_summary=jt.get('point_navigation_summary'),time_depth_summary=jt.get('time_depth_summary'),time_depth_status=jt.get('time_depth_status'),data_completeness=jt.get('data_completeness'))
                     for name in jt.get('postprocessing_files',[]):
                         dest=target/'postprocess'/Path(name).name;dest.parent.mkdir(exist_ok=True);shutil.copyfile(joint_folder/name,dest)
                 if record:

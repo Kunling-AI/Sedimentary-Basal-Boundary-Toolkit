@@ -21,6 +21,29 @@ class RouteWorkflowTests(unittest.TestCase):
         self.base=dict(job_id=self.f.jid,section_key='section_01',confirmed=True,coordinates_reviewed=True,require_complete=True)
         self.assignments=[dict(route_order=0,point_id='p1'),dict(route_order=1,point_id='p2'),dict(route_order=2,point_id='p4'),dict(route_order=3,point_id='p5')]
     def tearDown(self):self.fixture.tearDown()
+    def test_geographic_scale_uses_reviewed_span_and_leaves_originals_and_vertical_data_alone(self):
+        section_config=self.source/'job.json';config=json.loads(section_config.read_text());config['frame_px']=[10,5,270,110];section_config.write_text(json.dumps(config))
+        record=self.state.navigation.save(dict(self.f.payload,require_end=True))
+        service=self.state.postprocessing
+        def view():return service.public(self.f.jid,'section_01')['axis_info']
+        self.assertNotIn('distance_calibration',view());self.assertIn('候选水平比例尺',view()['horizontal_scale_notice']);self.assertIsNone(view()['x_km_per_px'])
+        picks=[dict(route_order=i,point_id='p'+str(i+2)) for i in range(4)]
+        service.save('navigation',dict(self.base,record_id=record['record_id'],assignments=picks))
+        estimate=view()['distance_calibration'];self.assertTrue(estimate['is_estimate']);self.assertEqual(estimate['endpoint_x_px'],[70,220]);self.assertEqual(len(estimate['segment_km']),3)
+        rate=sum(estimate['segment_km'])/150;self.assertAlmostEqual(estimate['linear_fit_km'][0],rate)
+        folder,manifest=self.state.joint_exports.prepare(self.f.jid);item=next(t for t in manifest['tables'] if t['section_id']=='section_01')
+        self.assertEqual(item['axis_info']['distance_calibration'],estimate)
+        with (folder/item['archive_path']).open(encoding='utf-8-sig',newline='') as stream:rows=list(csv.DictReader(stream))
+        self.assertEqual(rows[0]['chainage_km'],'');self.assertIn('不作外推',rows[0]['notes'])
+        self.assertAlmostEqual(float(rows[1]['chainage_km']),(70-10)*rate,places=5)
+        self.assertTrue(all('非原图标尺' in row['notes'] and not row['depth_km'] and not row['twt_ms'] for row in rows))
+        self.assertEqual((self.source/self.name).read_bytes(),self.original)
+        service.save('axis',dict(self.base,type='distance',distance_unit='km',distance_ticks_px=[[20,0],[120,5]]))
+        self.assertEqual(view()['distance_calibration']['source'],'user_reviewed_distance_ticks');self.assertAlmostEqual(view()['x_km_per_px'],.05)
+        service.save('axis',dict(self.base,type='time',axis='x',unit='s',ticks_px=[[20,0],[70,1],[120,2]]))
+        self.assertNotIn('distance_calibration',view());self.assertIsNone(view()['x_km_per_px'])
+        config['automatic_calibration']={'accepted_scale':{'scale_bar_px':[30,80],'scale_bar_km':5}};section_config.write_text(json.dumps(config))
+        self.assertNotIn('distance_calibration',view());self.assertAlmostEqual(view()['x_km_per_px'],.1)
     def test_chart_route_all_vertices_write_exactly_the_bound_rows_and_markers(self):
         record=self.state.navigation.save(dict(self.f.payload,require_end=True))
         public=self.state.postprocessing.save('navigation',dict(self.base,record_id=record['record_id'],assignments=self.assignments))

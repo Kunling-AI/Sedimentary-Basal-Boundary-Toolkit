@@ -1,12 +1,11 @@
 """Offline API integration checks; no external model calls or real keys."""
 from pathlib import Path
-import base64, importlib.util, io, json, os, socket, sys, tempfile, types, unittest
+import importlib.util, io, json, os, socket, sys, tempfile, types, unittest
 from unittest.mock import patch
 from urllib.error import HTTPError,URLError
-from PIL import Image
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
 from model_api.config import ModelSettings,validate_settings,normalize_url,DEFAULT
-from model_api.client import respond,build_request,validate_destination,NoRedirect
+from model_api.client import respond,validate_destination,NoRedirect,TEST_PROMPT
 spec=importlib.util.spec_from_file_location('model_test_app',ROOT/'src/app.py')
 app=importlib.util.module_from_spec(spec);spec.loader.exec_module(app)
 TEST_ROOT=ROOT/'runtime/tests/model_api';TEST_ROOT.mkdir(parents=True,exist_ok=True)
@@ -16,7 +15,7 @@ def work_temp():
     return temp
 KEY='test-only-not-a-provider-credential'
 def settings(**extra):
-    return dict(DEFAULT,model='test-vision-model',**extra)
+    return dict(DEFAULT,model='test-model',**extra)
 class Response:
     def __init__(self,value,raw=False):self.value=value if raw else json.dumps(value).encode()
     def __enter__(self):return self
@@ -28,9 +27,6 @@ class Opener:
         self.requests.append((request,timeout))
         if self.error:raise self.error
         return Response(self.value)
-def image():
-    buf=io.BytesIO();Image.new('RGB',(4,4),'white').save(buf,format='PNG')
-    return {'name':'test.png','data':base64.b64encode(buf.getvalue()).decode()}
 class TestSettings(unittest.TestCase):
     def test_session_and_secret_binding(self):
         with work_temp() as tmp:
@@ -72,35 +68,34 @@ class TestSettings(unittest.TestCase):
         with patch('model_api.client.socket.getaddrinfo',return_value=[(socket.AF_INET,socket.SOCK_STREAM,6,'',('1.1.1.1',443))]):
             validate_destination('https://example.com/v1')
 class TestRequests(unittest.TestCase):
-    def test_chat_and_image_roundtrip(self):
-        opener=Opener({'model':'test-returned-model','choices':[{'message':{'content':'图片理解成功'}}],'usage':{'total_tokens':8,'other':'ignore'}})
-        result=respond(settings(),KEY,'读取剖面',image(),opener=opener,check_destination=False)
+    def test_chat_sends_a_fixed_text_only_request(self):
+        opener=Opener({'model':'test-returned-model','choices':[{'message':{'content':'连接成功'}}],'usage':{'total_tokens':8,'other':'ignore'}})
+        result=respond(settings(),KEY,opener=opener,check_destination=False)
         request,timeout=opener.requests[0];payload=json.loads(request.data)
         self.assertTrue(request.full_url.endswith('/chat/completions'))
         self.assertEqual(request.get_header('Authorization'),'Bearer '+KEY)
-        self.assertEqual(payload['messages'][1]['content'][1]['type'],'image_url')
-        self.assertEqual(result['answer'],'图片理解成功');self.assertEqual(result['usage'],{'total_tokens':8})
+        self.assertEqual(payload['messages'],[{'role':'user','content':TEST_PROMPT}])
+        self.assertEqual(result['answer'],'连接成功');self.assertEqual(result['usage'],{'total_tokens':8})
     def test_responses_roundtrip(self):
         s=settings();s.update(protocol='responses',provider='openai')
         opener=Opener({'model':'test','output':[{'type':'message','content':[{'type':'output_text','text':'正常'}]}]})
-        result=respond(s,KEY,'检查',opener=opener,check_destination=False)
+        result=respond(s,KEY,opener=opener,check_destination=False)
         payload=json.loads(opener.requests[0][0].data)
         self.assertTrue(opener.requests[0][0].full_url.endswith('/responses'))
+        self.assertEqual(payload['input'],[{'role':'user','content':[{'type':'input_text','text':TEST_PROMPT}]}])
         self.assertFalse(payload['store']);self.assertEqual(result['answer'],'正常')
     def test_secret_and_upstream_errors_are_not_echoed(self):
         good=Opener({'choices':[{'message':{'content':'unexpected '+KEY}}]})
-        self.assertNotIn(KEY,respond(settings(),KEY,'test',opener=good,check_destination=False)['answer'])
+        self.assertNotIn(KEY,respond(settings(),KEY,opener=good,check_destination=False)['answer'])
         for code in [400,401,403,404,429,500,307]:
             error=HTTPError('https://example.com',code,'hidden '+KEY,{},io.BytesIO(KEY.encode()))
             with self.assertRaises(ValueError) as seen:
-                respond(settings(),KEY,'test',opener=Opener(error=error),check_destination=False)
+                respond(settings(),KEY,opener=Opener(error=error),check_destination=False)
             self.assertNotIn(KEY,str(seen.exception));self.assertIn(str(code),str(seen.exception))
         self.assertIsNone(NoRedirect().redirect_request(None,None,302,'',{},'https://other.example'))
-    def test_empty_or_invalid_input_and_timeout(self):
-        for prompt,img in [('',None),('test',{'data':'not base64'}),('test',{'data':base64.b64encode(b'not an image').decode()})]:
-            with self.assertRaises(ValueError):build_request(settings(),KEY,prompt,img)
-        with self.assertRaises(ValueError):respond(settings(),KEY,'test',opener=Opener({'choices':[]}),check_destination=False)
-        with self.assertRaises(ValueError):respond(settings(),KEY,'test',opener=Opener(error=URLError('hidden '+KEY)),check_destination=False)
+    def test_empty_response_and_timeout(self):
+        with self.assertRaises(ValueError):respond(settings(),KEY,opener=Opener({'choices':[]}),check_destination=False)
+        with self.assertRaises(ValueError):respond(settings(),KEY,opener=Opener(error=URLError('hidden '+KEY)),check_destination=False)
 class TestRoutes(unittest.TestCase):
     def setUp(self):
         self.tmp=work_temp();self.state=app.State(Path(self.tmp.name))
@@ -127,13 +122,19 @@ class TestRoutes(unittest.TestCase):
         for path in ['/runtime/private/model_api.json','/view/runtime/private/model_api.json','/view/../runtime/private/model_api.json']:
             self.assertEqual(self.route(path)['status'],404)
         self.assertEqual(self.route('/api/model/clear',{})['value']['has_key'],False)
+    def test_removed_trial_route_does_not_call_provider(self):
+        self.state.model_api.save(dict(settings(),api_key=KEY))
+        with patch('services.model_service.respond') as send:
+            removed=self.route('/api/model/message',{'prompt':'Trial question','image':{'data':'dGVzdA=='}})
+            self.assertEqual(removed['status'],404)
+            send.assert_not_called()
     def test_test_route_and_pending_guard(self):
         self.state.model_api.save(dict(settings(),api_key=KEY))
         result={'answer':'连接成功','model':'test','usage':{},'elapsed_ms':1}
         with patch('services.model_service.respond',return_value=result) as send:
-            seen=self.route('/api/model/test',{})
-            self.assertEqual(seen['status'],200);self.assertEqual(send.call_count,1)
-            self.assertIsNone(send.call_args.args[3])
+            seen=self.route('/api/model/test',{'prompt':'Extra text','image':{'data':'dGVzdA=='}})
+            self.assertEqual(seen['status'],200)
+            send.assert_called_once_with(self.state.model_api.credentials()[0],KEY)
             self.assertEqual(seen['value']['settings']['connection']['state'],'ok')
         self.state.model_lock.acquire()
         try:self.assertEqual(self.route('/api/model/test',{})['status'],400)

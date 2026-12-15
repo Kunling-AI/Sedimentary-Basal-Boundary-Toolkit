@@ -6,10 +6,13 @@ from reportlab.pdfgen.canvas import Canvas
 import pdfplumber
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
-from navigation.survey_location import search_plan,label_matches,match_map
+from navigation.survey_location import caption,figure_id,search_plan,label_matches,match_map
 from navigation.reference_selection import select_references,yu_candidates
 from navigation.regional_estimate import regional_sketch_route,PDF_SHA
-from services.survey_location import SurveyLocationService
+from services.survey_location import SurveyLocationService,caption_identifier
+from navigation.raster_survey import straight_strokes,unrotate_box
+from PIL import Image,ImageDraw
+import numpy as np
 
 
 def row(text,y):return dict(text=text,bbox=[30,y,570,y+10])
@@ -19,6 +22,18 @@ def page(paths,words=None):return dict(page=1,width=600,height=800,survey_paths=
 
 
 class MatchingTests(unittest.TestCase):
+    def test_chinese_map_caption_with_missing_text_layer_number_is_still_searched(self):
+        pages=[dict(page=3,lines=[row('图 东海陆架盆地区域位置与构造单元',600)]),
+            dict(page=8,lines=[row('图8 X4测线剖面恢复',600)])]
+        plan=search_plan(pages,'Fig8','X4')
+        self.assertEqual([(c['page'],c['figure']) for c in plan['candidate_maps']],[(3,'')])
+
+    def test_reverse_location_reference_does_not_search_restoration_figures_as_maps(self):
+        pages=[dict(page=3,lines=[row('Fig. 2. Total seismic data coverage and well locations.',600)]),
+            dict(page=14,lines=[row('Fig.19. Sequential restoration of Line 1. See Figure 2 for location.',600)])]
+        plan=search_plan(pages,'Fig19','Line 1')
+        self.assertEqual(plan['location_references'],['Fig2'])
+        self.assertEqual([(c['page'],c['figure']) for c in plan['candidate_maps']],[(3,'Fig2')])
     def test_location_cross_reference_takes_precedence_over_general_map_mentions(self):
         pages=[dict(page=1,lines=[row('Fig. 1. Structural map. Locations of profiles in Figs. 4-6.',600)]),
                dict(page=2,lines=[row('Fig. 3. Location map.',600)]),
@@ -35,6 +50,21 @@ class MatchingTests(unittest.TestCase):
             self.assertFalse(label_matches(text,'Fig9',True),text)
         self.assertTrue(label_matches('86w206','86w206'))
         self.assertFalse(label_matches('F2','F2'))
+
+    def test_chapter_figure_references_keep_full_number_and_quoted_panel(self):
+        pages = [
+            dict(page=2, lines=[row('图 3-2 区域位置及测线',600), row('图 3-3 测线布置',612)]),
+            dict(page=3, lines=[row('图 3-6 区域位置及测线',600)]),
+            dict(page=7, lines=[row('图 3-12 G680测线恢复，位置见图 ３－６b。',600)]),
+        ]
+        self.assertEqual(figure_id('图 ３－６b'), 'Fig3-6b')
+        self.assertEqual(caption(pages,'Fig3-12',7),pages[2]['lines'][0]['text'])
+        plan = search_plan(pages,'Fig3-12','G680',profile_page=7)
+        self.assertEqual(plan['location_references'],['Fig3-6b'])
+        self.assertEqual([(c['page'],c['figure']) for c in plan['candidate_maps']],[(3,'Fig3-6b')])
+        self.assertTrue(label_matches('图 ３－６b','Fig3-6b'))
+        for target in ['Fig3','Fig3-2','Fig3-9','Fig3-6a']:
+            self.assertFalse(label_matches('图 3-6b',target),target)
 
     def test_source_identification_keeps_bends_and_rejects_faults_and_competing_paths(self):
         points=[[100,200],[220,230],[350,300]]
@@ -73,7 +103,54 @@ class ReferenceTests(unittest.TestCase):
         self.assertFalse(any('109' in value for value in result['evidence']['limitations']))
 
 
+class RasterTests(unittest.TestCase):
+    def test_caption_disambiguation_requires_two_observed_numeric_groups_and_unique_id(self):
+        caption='Three lines called 86w206, 96w181 and 85d202.'
+        self.assertIsNotNone(caption_identifier('86评206','86w206',caption))
+        self.assertIsNone(caption_identifier('86评208','86w206',caption))
+        self.assertIsNone(caption_identifier('86评206','86w206',caption+' Also 86e206.'))
+        self.assertIsNone(caption_identifier('86评206','86w206','No original line identifiers.'))
+
+    def test_scanned_magenta_survey_is_a_candidate_without_pdf_vector_paths(self):
+        im=Image.new('RGB',(500,400),'white');draw=ImageDraw.Draw(im)
+        for x in range(20,480,18):draw.line((x,20,x,380),fill=(180,160,55),width=1)
+        draw.rectangle((4,4,495,395),outline='black',width=2)
+        draw.line((50,60,420,300),fill=(150,0,130),width=2)
+        draw.line([(20,30),(30,90),(12,130),(45,190),(25,240)],fill=(0,0,130),width=2)
+        paths=straight_strokes(np.asarray(im),minimum_length=110)
+        expected=[np.array([50,60]),np.array([420,300])]
+        matches=[p for p in paths if min(max(np.linalg.norm(np.asarray(p['points_px'][i])-expected[i]) for i in (0,1)),
+            max(np.linalg.norm(np.asarray(p['points_px'][i])-expected[1-i]) for i in (0,1)))<4]
+        self.assertEqual(len(matches),1)
+        route=matches[0];candidate=page([dict(points=route['points_px'],color=[.6,0,.5],fill=False,raster_evidence=route['raster_evidence'])])
+        found,reason=match_map(candidate,'X4',[label('X4',425,297)])
+        self.assertIsNone(reason);self.assertEqual(found['method'],'caption_label_raster_path')
+        self.assertNotIn('longitude_deg_e',found)
+        self.assertEqual(match_map(candidate,'F2',[label('F2',425,297)])[1],'label_missing')
+
+    def test_rotation_back_transform_keeps_map_geometry(self):
+        original=(400,200);rotated=(374,448)
+        box=unrotate_box([rotated[0]/2-10,rotated[1]/2-5,rotated[0]/2+10,rotated[1]/2+5],original,rotated,60)
+        self.assertAlmostEqual((box[0]+box[2])/2,(original[0]-1)/2+np.cos(np.pi/3)*.5-np.sin(np.pi/3)*.5,places=6)
+        self.assertGreater(box[3]-box[1],15)
+
+    def test_competing_raster_paths_are_not_assigned_by_label_alone(self):
+        observed=dict(method='continuous_raster_stroke',coverage=.99)
+        candidates=page([dict(points=[[100,200],[350,300]],color=[.6,0,.5],fill=False,raster_evidence=observed),
+            dict(points=[[102,201],[351,301]],color=[.6,0,.5],fill=False,raster_evidence=observed)])
+        self.assertEqual(match_map(candidates,'X4',[label('X4',353,297)])[1],'path_ambiguous')
+
+
 class ServiceTests(unittest.TestCase):
+    def test_full_raster_search_does_not_repeat_expensive_endpoint_ocr(self):
+        base=ROOT/'runtime/tests/survey_location';base.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=base) as temporary:
+            service=SurveyLocationService(Path(temporary));p=page([path([[100,200],[350,300]])])
+            p.update(lines=[row('Fig. 1. Location map.',600)],raster_maps=[[20,30,400,500]],raster_prepared=True)
+            with patch.object(service,'map_page',return_value=p),patch.object(service,'raster_page',return_value=p),patch.object(service,'raster_labels',return_value=dict(labels=[],warnings=[])),patch.object(service,'ocr_labels',side_effect=AssertionError('full map already searched')):
+                result,_=service.locate(Path(temporary)/'unopened.pdf','0'*64,[p],'Fig9','X4')
+            self.assertEqual(result['status'],'unresolved');self.assertEqual(result['candidates'][0]['status'],'label_missing')
+
     def test_native_source_line_creates_auditable_overlay_cached_without_ocr(self):
         base=ROOT/'runtime/tests/survey_location';base.mkdir(parents=True,exist_ok=True)
         with tempfile.TemporaryDirectory(dir=base) as temporary:

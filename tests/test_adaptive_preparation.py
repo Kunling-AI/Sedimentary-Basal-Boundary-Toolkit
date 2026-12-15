@@ -25,6 +25,17 @@ class AdaptiveTests(unittest.TestCase):
             pts=[(6,6),(253,6),(253,20),(250,60),(6,60)];d.polygon(pts,fill=color);d.line([(253,20),(250,60),(6,60)],fill=(35,35,35),width=1)
         elif kind=='reverse':
             pts=[(6,6),(253,6),(253,18),(130,18),(130,32),(6,32)];d.polygon(pts,fill=color);d.line([(6,32),(130,32),(130,18),(253,18)],fill=(35,35,35),width=1)
+        elif kind=='cukur_faults':
+            bottom=[(6,74),(98,74),(98,116),(130,116),(132,74),(253,74)]
+            d.polygon([(6,6),(253,6),*reversed(bottom)],fill=(209,209,209));d.line(bottom,fill=(25,25,25),width=2)
+            d.rectangle((6,6,253,32),fill=(94,94,94));d.line((6,33,253,33),fill=(20,20,20),width=2)
+            for x in (40,64,175,205):d.line((x-12,6,x+12,153),fill=(0,0,0),width=3)
+            for y in range(130,178,16):
+                for x in range(18,250,18):d.line((x-3,y,x+3,y),fill=(25,25,25));d.line((x,y-3,x,y+3),fill=(25,25,25))
+            d.rectangle((183,47,219,63),fill='white',outline=(0,0,0),width=1);d.text((187,49),'MB2',fill='black')
+            # The anti-aliased flank of a fault shares gray fill values. It
+            # still has no broad material interior in the basement.
+            d.line((54,90,59,146),fill=(209,209,209),width=1)
         elif kind in ('cukur_pattern','cukur_legend'):
             bottom=[(6,88),(80,78),(150,102),(220,84),(253,96)]
             d.polygon([(6,6),(253,6),*reversed(bottom)],fill=(209,209,209));d.line(bottom,fill=(25,25,25),width=2)
@@ -37,7 +48,7 @@ class AdaptiveTests(unittest.TestCase):
                 d.rectangle((132,120,160,140),fill=(140,140,140),outline=(40,40,40),width=1);d.text((165,121),'Legend',fill=(20,20,20))
         image=self.folder/'source.png';im.save(image);out=self.folder/'results';out.mkdir();job=dict(mode='auto-raster',image=str(image),out=str(out),roi_px=frame,frame_px=frame,coordinate_units='pixel',step_px=1,
             export_metadata=dict(paper_id='Synthetic',figure_id='Fig1',profile_id='L1',source_stage='test',source_type='restored_section',horizon_type='uncertain_boundary'))
-        if kind in ('cukur_pattern','cukur_legend'):
+        if kind in ('cukur_pattern','cukur_legend','cukur_faults'):
             job['image_provenance']={'source_pdf_sha256':CUKUR_PDF_SHA256,'source_figure_id':'Fig19'}
             if kind=='cukur_legend':job['export_metadata']['source_stage']='present'
         path=self.folder/'job.json';path.write_text(json.dumps(job));return job,path,out
@@ -112,5 +123,21 @@ class AdaptiveTests(unittest.TestCase):
         self.assertGreater(len([n for n in nodes if n['pixel_x']<120]),60)
         self.assertFalse(any(n['pixel_x']>=124 and n['pixel_y']>=108 for n in nodes))
         self.assertFalse(any(n['pixel_y']>120 for n in nodes),'Legend border and basement pattern must not become bottom points')
+
+    def test_connected_black_fault_tails_and_gray_antialias_are_not_sediment(self):
+        graph,out=self.run_engine('cukur_faults');nodes=graph['nodes'];report=graph['automatic_preparation']
+        normal=[n for n in nodes if 15<n['pixel_x']<90 or 145<n['pixel_x']<242]
+        self.assertGreater(len(normal),100)
+        self.assertTrue(all(abs(n['pixel_y']-74)<2.5 for n in normal),[(n['pixel_x'],n['pixel_y']) for n in normal if abs(n['pixel_y']-74)>=2.5][:10])
+        self.assertFalse(any(n['pixel_y']>120 for n in nodes),'A black tail or hatch was exported below the material contact')
+        audit=report['known_semantic_adapter']['material_contact_reconstruction']
+        self.assertGreater(audit['rejected_attached_ink_pixel_count'],50)
+        self.assertFalse(report['vertical_fault_filter']['applied'])
+
+    def test_material_supported_vertical_throw_remains_a_bottom_boundary(self):
+        graph,out=self.run_engine('cukur_faults')
+        wall=[n for n in graph['nodes'] if abs(n['pixel_x']-98)<2.5 and 80<n['pixel_y']<110]
+        self.assertGreater(len(wall),8,'A real gray/white vertical contact was deleted by its angle')
+        self.assertGreater(max(n['pixel_y'] for n in wall)-min(n['pixel_y'] for n in wall),20)
 
 if __name__=='__main__':unittest.main()

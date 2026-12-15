@@ -7,16 +7,50 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 from PIL import Image
 from toolkit_config import ENGINE
 from .results import package_result, read_json
 
+EXTRACTION_TIMEOUT_SECONDS=600
+HEARTBEAT_INTERVAL_SECONDS=2
 
-def execute(job_file, config, out, package_outputs=True):
+
+def run_command(command,progress):
+    with tempfile.TemporaryFile() as stdout,tempfile.TemporaryFile() as stderr:
+        process=subprocess.Popen(command,stdout=stdout,stderr=stderr)
+        started=time.monotonic()
+        try:
+            while True:
+                remaining=EXTRACTION_TIMEOUT_SECONDS-(time.monotonic()-started)
+                if remaining<=0:raise subprocess.TimeoutExpired(command,EXTRACTION_TIMEOUT_SECONDS)
+                try:
+                    process.wait(timeout=min(HEARTBEAT_INTERVAL_SECONDS,remaining))
+                    break
+                except subprocess.TimeoutExpired:
+                    elapsed=time.monotonic()-started
+                    if elapsed>=EXTRACTION_TIMEOUT_SECONDS:raise
+                    if progress:
+                        progress(dict(kind='heartbeat',heartbeat=True,detail='正在处理当前面板',
+                                      operation_elapsed_seconds=elapsed))
+        except BaseException as error:
+            if process.poll() is None:process.kill()
+            process.wait()
+            if isinstance(error,subprocess.TimeoutExpired):
+                stdout.seek(0);stderr.seek(0)
+                raise subprocess.TimeoutExpired(command,EXTRACTION_TIMEOUT_SECONDS,
+                                                output=stdout.read(),stderr=stderr.read()) from None
+            raise
+        stderr.seek(0)
+        return process.returncode,stderr.read().decode('utf-8',errors='replace')
+
+
+def execute(job_file, config, out, package_outputs=True, progress=None):
     command=[sys.executable,'-X','utf8','-B',str(Path(__file__).with_name('adaptive_runner.py')),'--job',str(job_file)]
-    completed=subprocess.run(command,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=600)
-    if completed.returncode:
-        lines=completed.stderr.strip().splitlines()
+    returncode,stderr=run_command(command,progress)
+    if returncode:
+        lines=stderr.strip().splitlines()
         raise ValueError(lines[-1] if lines else '提取失败，请检查输入和标定。')
     Image.open(config['image']).convert('RGB').save(out/'source_preview.png')
     if Path(job_file).resolve()!=(out/'job.json').resolve():shutil.copyfile(job_file,out/'job.json')

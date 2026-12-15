@@ -34,7 +34,10 @@ def locate(base,value):
 
 
 def calibration(config):
-    if config.get('coordinate_units')=='pixel':
+    evidence=config.get('automatic_calibration') or {}
+    frame=point_table.panel_frame(config,{})
+    unresolved_panel=point_table.automatic_panel(config) and (point_table.distance_scale(evidence.get('accepted_scale')) is None or point_table.unsupported_depth_origin(evidence))
+    if config.get('coordinate_units')=='pixel' or unresolved_panel or not frame:
         roi=config['roi_px']
         return {'form_to_screenshot':{'sx':1,'sy':1,'tx':0,'ty':0},
                 'form_left_x':float(roi[0]),'form_zero_depth_y':float(roi[1]),
@@ -45,19 +48,19 @@ def calibration(config):
                 'image_pixel_origin':'cropped image top-left, zero-based'}
     c=config['calibration']; bar=np.asarray(c['scale_bar_px'],dtype=float)
     ticks=np.asarray(c['depth_ticks'],dtype=float)
-    if len(bar)!=2 or abs(bar[1]-bar[0])<1e-8 or c['scale_bar_km']<=0:
+    if bar.shape!=(2,) or not np.isfinite(bar).all() or abs(bar[1]-bar[0])<1e-8 or not point_table.number(c['scale_bar_km']) or c['scale_bar_km']<=0:
         raise ValueError('Invalid horizontal scale bar.')
-    if ticks.ndim!=2 or ticks.shape[1]!=2 or len(ticks)<2 or np.ptp(ticks[:,0])<=0:
+    if ticks.ndim!=2 or ticks.shape[1]!=2 or len(ticks)<2 or not np.isfinite(ticks).all() or np.ptp(ticks[:,0])<=0:
         raise ValueError('At least two different depth tick positions are required.')
     slope,intercept=np.polyfit(ticks[:,0],ticks[:,1],1)
     if slope<=0:
         raise ValueError('Depth must increase downward; supply depth in km.')
     return {'form_to_screenshot':{'sx':1,'sy':1,'tx':0,'ty':0},
             'physical_calibrated':True,'image_provenance':config.get('image_provenance',{}),
-            'form_left_x':float(c['x_origin_px']),'form_zero_depth_y':float(-intercept/slope),
+            'form_left_x':float(frame[0]),'form_zero_depth_y':float(frame[1]),
             'distance_km_per_form_unit':float(c['scale_bar_km']/abs(bar[1]-bar[0])),
             'depth_km_per_form_unit':float(slope),
-            'depth_reference':c.get('depth_reference','figure zero; geodetic datum unspecified'),
+            'depth_reference':'panel top boundary; positive downward',
             'depth_positive':'down','image_pixel_origin':'top-left, zero-based',
             'tick_residuals_km':(ticks[:,1]-(ticks[:,0]*slope+intercept)).tolist()}
 

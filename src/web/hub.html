@@ -1,9 +1,95 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>沉积底界工具合集</title><link rel="stylesheet" href="/assets/toolkit.css"></head><body><main class="shell">
-<nav><a class="brand" href="/">⌁ 沉积底界工具合集</a><a href="/" aria-current="page">工具总览</a><a href="/extract">批量导入</a><a href="/model-api">模型 API</a><a href="/view/README.md">使用说明</a></nav>
-<section class="hero"><div><span class="eyebrow">SEDIMENT PROFILE TOOLKIT · 本地版</span><h1>从论文图件，<br>到可核对的底界坐标。</h1><p class="muted">将读取、拆图、取点、检查和导出集中管理。按功能找到工具，查看对应源码，再开始处理。</p><div class="actions"><a class="button primary" href="/extract">仅导入论文 PDF / ZIP →</a><a class="button" href="/model-api">配置模型 API</a></div></div><aside><h3>当前运行方式</h3><p>底界提取由本地程序执行，保留多交点、断层检查和人工核对。</p><p><span class="badge" id="modelStatus">读取模型状态…</span></p><p class="hint">模型 API 可单独连接与图文试用。配置后不会自动替换取点算法，也不会自动上传论文。</p><a href="/view/docs/07_API接入使用说明.md">查看 API 使用方式 →</a></aside></section>
-<div class="stats"><div><strong id="toolCount">—</strong><span>功能工具</span></div><div><strong id="groupCount">—</strong><span>功能分类</span></div><div><strong>6</strong><span>剖面核对示例</span></div><div><strong>16</strong><span>标准表格字段</span></div></div>
-<div class="section-title"><h2>按功能查找</h2><label class="search"><span class="hint">搜索功能或文件名</span><input id="toolSearch" type="search" placeholder="例如：断层、CSV、API、OCR"></label></div>
-<div id="toolGroups" class="grid"></div><p id="noTools" class="muted" hidden>没有找到对应工具，请换一个关键词。</p>
-<section class="section-title"><h2>检查结果与阅读入口</h2></section><div class="actions"><a class="button" href="/results/auto-example/batch_review.html">查看六剖面结果</a><a class="button" href="/view/docs/11_程序结构与维护规范.md">程序结构说明</a><a class="button" href="/view/docs/01_代码阅读路线.md">代码阅读路线</a><a class="button" href="/view/skills/sediment-bottom-agent/SKILL.md">查看 Skill 规则</a><a class="button" href="/view/docs/08_工具功能与文件位置.md">完整工具目录</a></div>
-<footer class="foot"><p>合集保存位置：<span class="path" id="projectPath">读取中…</span></p><p>旧版与已有结果保留。本地服务仅监听 127.0.0.1。</p><p id="hubError" role="alert" class="error-text"></p></footer>
-</main><noscript>请启用 JavaScript；也可直接打开合集中的 README.md 和 index.html。</noscript><script src="/assets/hub.js" defer></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e8eff3">
+<title>工具总览 · 沉积底界工具合集</title>
+<link rel="stylesheet" href="/assets/toolkit.css">
+<style>
+.hub-page{background:linear-gradient(125deg,#e2ebf1 0%,#e8eff3 58%,#edf2f5 100%);background-attachment:fixed;color:var(--ink)}.hub-page .shell{max-width:1240px;padding:0 36px 28px}.hub-page nav{margin:0;padding:22px 0;gap:28px;border-color:var(--line)}.hub-page .brand{display:flex;gap:11px;align-items:center;font-size:16px;letter-spacing:.2px}.brand-mark{width:32px;height:32px;display:grid;place-items:center;background:var(--teal);color:#fff;border-radius:9px;font-size:25px;line-height:1}.hub-page nav a{font-size:13px}.hub-page nav a[aria-current]{color:var(--teal)}.hub-page .nav-settings{color:var(--muted);margin-left:8px}.hub-page a:focus-visible,.hub-page button:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.hub-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;padding:64px 0 54px}.hero-kicker{display:flex;align-items:center;gap:8px;color:var(--teal);font-size:12px;font-weight:650;letter-spacing:1.2px;margin-bottom:20px}.hero-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}.hub-page h1{font-size:clamp(32px,3.5vw,46px);line-height:1.4;letter-spacing:-1px;font-weight:700;margin:0 0 20px}.hero-description{max-width:420px;color:var(--muted);font-size:15px;line-height:1.9;margin-bottom:28px}.hub-hero .button{padding:13px 23px;border-radius:9px;gap:20px;font-size:14px;box-shadow:0 4px 12px #59473e18}.hero-secondary{display:inline-block;margin-top:18px;font-size:12px;color:var(--muted)}.hero-secondary a{margin-left:7px;color:var(--teal)}
+.section-preview{margin:0;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px #4e413408}.preview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 23px 10px;font-size:12px;color:var(--muted)}.preview-heading strong{font-weight:600;color:var(--teal)}.preview-legend{display:flex;align-items:center;gap:6px;font-size:11px}.preview-legend::before{content:"";height:2px;width:15px;background:#846957}.section-preview svg{display:block;width:100%;height:auto}.preview-flow{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dce6ec;padding:14px 23px;color:var(--muted);font-size:11px}.preview-flow span:nth-child(even){color:#8196a2}
+.features{border-top:1px solid var(--line);padding-top:32px}.features-heading{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-bottom:22px}.hub-page h2{font-size:20px;font-weight:650;letter-spacing:-.3px;margin:0}.features-heading p{font-size:12px;color:var(--muted);margin:7px 0 0}.feature-search{position:relative;width:258px;flex-shrink:0;margin:0}.feature-search svg{position:absolute;left:12px;top:14px;color:var(--accent);pointer-events:none}.feature-search input{font-size:12px;padding:11px 12px 11px 36px;background:var(--paper);border-color:var(--line);border-radius:9px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.feature-card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:23px 24px 21px}.feature-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--soft);color:var(--accent);margin-bottom:18px}.feature-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.hub-page .feature-card h3{font-size:16px;font-weight:650;margin:0 0 9px}.feature-card p{font-size:13px;line-height:1.85;color:var(--muted);margin:0;min-height:49px}.feature-entry{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:12px;font-weight:600;color:var(--teal)}.feature-context{display:block;margin-top:16px;font-size:11px;color:var(--muted)}.search-summary{color:var(--muted);font-size:12px;margin:0 0 14px}.empty-search{padding:36px 24px;text-align:center;border:1px dashed #9eb3bf;border-radius:12px;color:var(--muted)}.empty-search p{margin:0 0 16px}
+.optional-tool{display:flex;align-items:center;gap:18px;padding:21px 24px;margin-top:24px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.optional-tool .optional-label{font-size:13px;font-weight:600;white-space:nowrap}.optional-tool p{margin:0;font-size:12px;color:var(--muted)}.optional-tool a{margin-left:auto;font-size:12px;white-space:nowrap}.hub-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;margin-top:34px;padding-top:21px;border-top:1px solid var(--line)}.hub-footer a{font-size:11px;color:var(--muted)}
+@media(min-width:900px){.feature-card{transition:border-color .18s ease,box-shadow .18s ease}.feature-card:hover{border-color:#9eb3bf;box-shadow:0 5px 20px #526f7e0c}}
+@media(max-width:1000px){.hub-hero{gap:32px;padding:46px 0 40px}.hub-page h1{font-size:35px}.hub-page nav{gap:20px}.feature-card{padding:21px 20px}}
+@media(max-width:850px){.hub-page .shell{padding:0 24px 24px}.hub-page nav{gap:18px;padding:18px 0}.hub-page nav .brand{width:auto;flex:1 0 100%;margin-bottom:2px}.hub-page .nav-settings{margin-left:auto}.hub-hero{grid-template-columns:1fr;gap:30px;padding:36px 0}.hero-description{max-width:500px}.hero-secondary{margin-left:18px;margin-top:0}.section-preview{max-width:560px;width:100%}.section-preview svg{max-height:245px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.optional-tool{flex-wrap:wrap;gap:7px 16px}.optional-tool p{flex-basis:calc(100% - 145px)}.optional-tool a{margin-left:0}}
+@media(max-width:540px){.hub-page .shell{padding:0 18px 24px}.hub-page nav{gap:17px}.hub-page nav a{font-size:12px}.hub-page nav .brand{font-size:15px}.hub-page h1{font-size:31px}.hero-description{font-size:14px}.hub-hero .button{padding:12px 20px}.hero-secondary{display:block;margin:15px 0 0}.features-heading{align-items:flex-start;flex-direction:column;gap:18px}.feature-search{width:100%}.feature-grid{grid-template-columns:1fr;gap:12px}.feature-card{padding:21px}.feature-icon{float:left;margin:0 15px 0 0}.hub-page .feature-card h3,.feature-card p,.feature-entry,.feature-context{margin-left:51px}.feature-card p{min-height:0}.optional-tool{padding:19px 21px;display:block}.optional-tool p{margin:7px 0 12px}.hub-footer{align-items:flex-start;gap:16px;flex-wrap:wrap}.preview-heading{padding:16px 18px 5px}.preview-flow{padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){.feature-card{transition:none}}
+</style>
+</head>
+<body class="hub-page">
+<main class="shell">
+<nav aria-label="主导航">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">⌁</span>沉积底界工具合集</a>
+  <a href="/" aria-current="page">工具总览</a><a href="/extract">批量提取</a><a href="/single">单图核对</a><a class="nav-settings" href="/model-api">模型设置</a>
+</nav>
+<section class="hub-hero" aria-labelledby="overviewTitle">
+  <div>
+    <div class="hero-kicker">论文剖面提取与核对</div>
+    <h1 id="overviewTitle">从论文剖面，<br>到可核对的数据。</h1>
+    <p class="hero-description">导入论文，自动查找剖面、提取底界。<br>对照原图核对后，整理为点表与对比图。</p>
+    <a class="button primary" href="/extract">开始批量提取 <span aria-hidden="true">↗</span></a>
+    <div class="hero-secondary">第一次使用？<a href="/view/docs/14_只导入论文PDF的使用说明.md">查看操作说明 →</a></div>
+  </div>
+  <figure class="section-preview" aria-label="底界取点示意">
+    <figcaption class="preview-heading"><strong>底界取点示意</strong><span class="preview-legend">底界候选</span></figcaption>
+    <svg viewBox="0 0 520 278" role="img" aria-label="在分层剖面图上沿底界标记采样点">
+      <defs><clipPath id="sectionClip"><rect x="25" y="20" width="470" height="232" rx="6"/></clipPath></defs>
+      <g clip-path="url(#sectionClip)">
+        <rect x="25" y="20" width="470" height="232" fill="#f3f6f8"/>
+        <path d="M25 61C89 48 127 71 183 71S276 41 336 49S430 81 495 52V252H25Z" fill="#e1eaf0"/>
+        <path d="M25 98C88 76 133 110 189 102S285 73 339 85S430 118 495 91V252H25Z" fill="#cbdce5"/>
+        <path d="M25 141C82 112 135 149 193 139S275 106 336 124S428 162 495 125V252H25Z" fill="#acc5d2"/>
+        <path d="M25 184C80 153 124 193 186 178S274 153 332 171S429 205 495 165V252H25Z" fill="#eee7e1"/>
+        <g fill="none" stroke="#7c98a8" stroke-width="1.1" opacity=".55"><path d="M25 61C89 48 127 71 183 71S276 41 336 49S430 81 495 52"/><path d="M25 98C88 76 133 110 189 102S285 73 339 85S430 118 495 91"/><path d="M25 141C82 112 135 149 193 139S275 106 336 124S428 162 495 125"/></g>
+        <path d="M25 184C80 153 124 193 186 178S274 153 332 171S429 205 495 165" fill="none" stroke="#fff" stroke-width="5"/>
+        <path d="M25 184C80 153 124 193 186 178S274 153 332 171S429 205 495 165" fill="none" stroke="#846957" stroke-width="2.2"/>
+        <g fill="#fff" stroke="#846957" stroke-width="2"><circle cx="51" cy="174.4" r="3.2"/><circle cx="92" cy="174.9" r="3.2"/><circle cx="136" cy="181.5" r="3.2"/><circle cx="181" cy="179.1" r="3.2"/><circle cx="226" cy="168.5" r="3.2"/><circle cx="273" cy="162.9" r="3.2"/><circle cx="318" cy="167.2" r="3.2"/><circle cx="361" cy="179.4" r="3.2"/><circle cx="405" cy="187.8" r="3.2"/><circle cx="447" cy="185.7" r="3.2"/><circle cx="477" cy="174.7" r="3.2"/></g>
+      </g>
+      <path d="M25 252H495" stroke="#cbd8df"/>
+    </svg>
+    <div class="preview-flow" aria-hidden="true"><span>查找剖面</span><span>→</span><span>核对点线</span><span>→</span><span>导出点表</span></div>
+  </figure>
+</section>
+<section class="features" aria-labelledby="featuresTitle">
+  <div class="features-heading">
+    <div><h2 id="featuresTitle">你可以用它做什么</h2><p>从论文导入，到结果核对与导出。</p></div>
+    <label class="feature-search" id="toolSearchBox" hidden><span class="sr-only">查找功能</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="toolSearch" type="search" placeholder="查找功能，如取点、经纬度" aria-controls="toolGroups" autocomplete="off"></label>
+  </div>
+  <p id="searchSummary" class="search-summary" role="status" hidden></p>
+  <div class="feature-grid" id="toolGroups">
+    <article class="feature-card" data-keywords="PDF ZIP 文件夹 上传 排队 进度 自动找图 拆分">
+      <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7Z"/><path d="M15 3v5h4M4 7v13a2 2 0 0 0 2 2M10 12h6M10 16h6"/></svg></div>
+      <h3>论文批量提取</h3><p>导入 PDF、文件夹或 ZIP，自动查找并拆分剖面，逐篇查看处理进度。</p><a class="feature-entry" href="/extract">导入论文 <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature-card" data-keywords="图片 截图 裁剪 图框 底界 取点 比例尺">
+      <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 15 5-5 5 5 3-3 5 5"/><circle cx="16.5" cy="8.5" r="1"/></svg></div>
+      <h3>单图提取</h3><p>导入整张剖面图或裁剪图片，设置范围与刻度，生成底界候选点。</p><a class="feature-entry" href="/single">打开单图工具 <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature-card" data-keywords="修正 编辑 断层 连接 手工 人工 确认 尖角">
+      <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 17 6-8 5 5 5-8"/><circle cx="4" cy="17" r="2"/><circle cx="10" cy="9" r="2"/><circle cx="15" cy="14" r="2"/><circle cx="20" cy="6" r="2"/></svg></div>
+      <h3>底界点线核对</h3><p>对照原图调整点位和连线，检查断层、尖角与待确认的连接位置。</p><span class="feature-context">在剖面结果中使用</span>
+    </article>
+    <article class="feature-card" data-keywords="海图 位置图 配准 起点 终点 拐点 经纬度 坐标 S E">
+      <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16"/><path d="m5 14 3-3 5 2 5-5"/></svg></div>
+      <h3>测线位置核对</h3><p>对照论文位置图，核对测线起点、终点与沿线拐点，记录经纬度。</p><span class="feature-context">在剖面结果中使用</span>
+    </article>
+    <article class="feature-card" data-keywords="TWT 双程走时 毫秒 秒 时深 换算 速度 标定">
+      <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18M3 5h4M3 10h4M3 15h4M3 20h4M11 7h9m-3-3 3 3-3 3M20 17h-9m3-3-3 3 3 3"/></svg></div>
+      <h3>时间与深度处理</h3><p>优先读取原文深度；仅有走时时先保留时间值，经确认后再换算深度。</p><span class="feature-context">在剖面结果中使用</span>
+    </article>
+    <article class="feature-card" data-keywords="CSV 17 列 数据 表格 下载 打包 作者 测线 时期 阶段">
+      <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11M3 14h18"/></svg></div>
+      <h3>点表与图件导出</h3><p>按论文、剖面和时期整理 CSV 点表、原图对比及核对记录，统一下载。</p><span class="feature-context">在批次结果中下载</span>
+    </article>
+  </div>
+  <div class="empty-search" id="noTools" hidden><p>没有找到对应功能，试试“剖面”“坐标”或“导出”。</p><button type="button" id="clearSearch">显示全部功能</button></div>
+</section>
+<section class="optional-tool" aria-label="可选模型设置"><span class="optional-label">模型 API <span class="hint">· 可选</span></span><p>配置服务商与密钥，测试连接。</p><a href="/model-api">模型设置 →</a></section>
+<footer class="hub-footer"><span>沉积底界工具合集 · 论文与剖面工作台</span><a href="/view/docs/14_只导入论文PDF的使用说明.md">操作说明 ↗</a></footer>
+</main>
+<script src="/assets/hub.js" defer></script>
+</body>
+</html>

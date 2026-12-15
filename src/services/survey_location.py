@@ -13,6 +13,7 @@ from PIL import Image,ImageDraw,ImageOps
 from navigation.survey_location import VERSION,search_plan,match_map,survey_paths,label_matches
 from navigation.reference_selection import select_references,yu_candidates
 from navigation.regional_estimate import PDF_SHA
+from navigation.raster_survey import straight_strokes,unrotate_box
 from paper_import.discovery import ocr_lines
 
 
@@ -39,6 +40,22 @@ def native_labels(words):
     return labels
 
 
+def caption_identifier(text,target,caption_text):
+    """Use a unique caption identifier to resolve an unreadable middle letter.
+
+    Both numeric groups must be observed in order. Similar identifiers with
+    the same numeric groups remain ambiguous, even when the target is known.
+    """
+    identifiers=set(re.findall(r'(?<![a-z0-9])\d{2}[a-z]\d{3}(?![a-z0-9])',caption_text,re.I))
+    groups=re.findall(r'\d+',target)
+    if len(groups)!=2 or target.casefold() not in {s.casefold() for s in identifiers}:return None
+    candidates=[s for s in identifiers if re.findall(r'\d+',s)==groups]
+    if len(candidates)!=1:return None
+    pattern=r'(?<!\d)'+re.escape(groups[0])+r'\D{1,6}'+re.escape(groups[1])+r'(?!\d)'
+    if not re.fullmatch(pattern,text.strip(),re.I):return None
+    return dict(observed_text=text,caption_identifier=target,rule='unique caption ID with both numeric groups independently observed; unreadable middle letter')
+
+
 class SurveyLocationService:
     def __init__(self,root):
         self.root=Path(root)/'survey_locations';self.root.mkdir(exist_ok=True)
@@ -47,7 +64,7 @@ class SurveyLocationService:
         folder=self.root/sha/VERSION;folder.mkdir(parents=True,exist_ok=True)
         cache=folder/f"page_{page['page']}.json"
         if cache.is_file():return json.loads(cache.read_text(encoding='utf-8'))
-        enriched=dict(page,survey_paths=[])
+        enriched=dict(page,survey_paths=[],raster_maps=[])
         with pdfplumber.open(path) as document:
             source=document.pages[page['page']-1]
             for kind,objects in [('line',source.lines),('curve',source.curves)]:
@@ -57,7 +74,51 @@ class SurveyLocationService:
                     if math.dist(pts[0],pts[-1])<10:continue
                     enriched['survey_paths'].append(dict(points=pts,color=obj.get('stroking_color'),fill=obj.get('fill'),
                         dashed=bool(obj.get('dash') and obj['dash'][0]),kind=kind))
+            captions=[r['bbox'][1] for r in page.get('lines',[]) if re.match(r'^\s*(?:Fig(?:ure)?\.?\s*\d|图\s*)',r['text'],re.I)
+                and re.search(r'位置|测线|构造单元|location|structural\s*units',r['text'],re.I)]
+            bottom=min(captions) if captions else page['height']
+            for obj in source.images:
+                if obj['x1']-obj['x0']>=80 and obj['bottom']-obj['top']>=60 and obj['bottom']<=bottom+3:
+                    enriched['raster_maps'].append([obj['x0'],obj['top'],obj['x1'],obj['bottom']])
         write_json(cache,enriched);return enriched
+
+    def raster_page(self,path,sha,page):
+        if page.get('raster_prepared'):return page
+        enriched=dict(page,survey_paths=list(page['survey_paths']));image=render(path,page['page'])
+        sx,sy=image.width/page['width'],image.height/page['height']
+        for box in page.get('raster_maps',[])[:2]:
+            pixel_box=tuple(round(v*(sx if i%2==0 else sy)) for i,v in enumerate(box));crop=image.crop(pixel_box)
+            for item in straight_strokes(np.asarray(crop),minimum_length=35*min(sx,sy)):
+                points=[[(p[0]+pixel_box[0])/sx,(p[1]+pixel_box[1])/sy] for p in item['points_px']]
+                enriched['survey_paths'].append(dict(points=points,color=item['color'],fill=False,dashed=False,
+                    raster_evidence=item['raster_evidence']))
+        enriched['raster_prepared']=True
+        write_json(self.root/sha/VERSION/f"page_{page['page']}.json",enriched);return enriched
+
+    def raster_labels(self,path,sha,page,target,caption_text=''):
+        folder=self.root/sha/VERSION;key=hashlib.sha256(target.encode()).hexdigest()[:16]
+        cache=folder/f"raster_labels_{page['page']}_{key}.json"
+        if cache.is_file():return json.loads(cache.read_text('utf-8'))
+        image=render(path,page['page']);sx,sy=image.width/page['width'],image.height/page['height'];labels=[];warnings=[];attempts=0
+        script=Path(__file__).resolve().parents[1]/'engine/ocr_words.ps1'
+        for index,box in enumerate(page.get('raster_maps',[])[:2]):
+            pixel_box=tuple(round(v*(sx if i%2==0 else sy)) for i,v in enumerate(box));original=image.crop(pixel_box)
+            for angle in (0,60,-60):
+                rotated=original.rotate(angle,expand=True,fillcolor='white') if angle else original
+                scratch=folder/f"raster_ocr_{page['page']}_{index}_{angle}_{key}";scratch.mkdir(exist_ok=True)
+                lines,warning=ocr_lines(rotated,scratch,script,rotated.width,rotated.height);attempts+=1
+                if warning:warnings.append(warning);break
+                for word in lines:
+                    identifier=caption_identifier(word['text'],target,caption_text)
+                    if not label_matches(word['text'],target,True) and not identifier:continue
+                    bounds=unrotate_box([word['x0'],word['top'],word['x1'],word['bottom']],original.size,rotated.size,angle)
+                    labels.append(dict(text=target if identifier else word['text'],source='local_ocr_caption_identifier' if identifier else 'local_ocr',identifier_evidence=identifier,
+                        x0=(bounds[0]+pixel_box[0])/sx,x1=(bounds[2]+pixel_box[0])/sx,
+                        top=(bounds[1]+pixel_box[1])/sy,bottom=(bounds[3]+pixel_box[1])/sy))
+                if labels:break
+        result=dict(labels=labels,warnings=list(dict.fromkeys(warnings)),attempt_count=attempts)
+        if not warnings:write_json(cache,result)
+        return result
 
     def ocr_labels(self,path,sha,page,target):
         folder=self.root/sha/VERSION;key=hashlib.sha256(target.encode()).hexdigest()[:16]
@@ -130,14 +191,20 @@ class SurveyLocationService:
                     match_direction=direction or dict(left='NW',right='SE',source='verified_exact_pdf_catalog')
             found,reason=match_map(page,target,labels,match_direction)
             warnings=[]
-            if reason=='label_missing' and survey_paths(page):
-                ocr=self.ocr_labels(path,sha,page,target);warnings=ocr['warnings'];labels+=ocr['labels']
+            if not found and page.get('raster_maps'):
+                page=self.raster_page(path,sha,page)
+                ocr=self.raster_labels(path,sha,page,target,candidate['caption']);warnings+=ocr['warnings'];labels+=ocr['labels']
+                found,reason=match_map(page,target,labels,match_direction)
+                if warnings and found:found=None;reason='incomplete_ocr_search'
+            if reason=='label_missing' and survey_paths(page) and not page.get('raster_prepared'):
+                ocr=self.ocr_labels(path,sha,page,target);warnings+=ocr['warnings'];labels+=ocr['labels']
                 found,reason=match_map(page,target,labels,match_direction)
                 if warnings and found:found=None;reason='incomplete_ocr_search'
             if found:
                 found['direction_evidence']=match_direction
                 if found['label_source']=='verified_exact_pdf_catalog':found['method']='verified_exact_pdf_label_vector_path'
-            result['candidates'].append(dict(candidate,status='matched' if found else reason,warnings=warnings))
+            result['candidates'].append(dict(candidate,status='matched' if found else reason,warnings=warnings,
+                raster_map_count=len(page.get('raster_maps',[])),observed_path_count=len(survey_paths(page))))
             if found:matches.append(dict(found,location_figure=candidate['figure'],map_caption=candidate['caption']))
         if len(matches)==1:
             result.update(status='matched',match=matches[0])

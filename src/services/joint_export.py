@@ -11,6 +11,7 @@ from toolkit_config import PDF,AUTO_EXAMPLE_OUTPUT,EXAMPLE_OUTPUT
 from .results import read_json,point_table_file,table_tools
 from batch_import.export_layout import ExportLayout,LAYOUT_VERSION
 from .restoration_stage import resolve_all as resolve_stages,apply_rows as apply_stages,VERSION as STAGE_VERSION
+from .panel_policy import preferred_specs
 
 ROUTE_FIELDS=['paper_id','profile_id','point_order','point_role','longitude_deg_e','latitude_deg_n','reference_page','record_id','section_ids','estimated_registration_error_m']
 
@@ -96,6 +97,14 @@ class JointExportService:
         if hasattr(self.state,'automatic_navigation'):self.state.automatic_navigation.ensure(job)
         out=job['out'];specs=sorted(out.glob('section_*/point_table_export.json')) if (out/'batch.json').is_file() else [out/'point_table_export.json']
         specs=[p for p in specs if p.is_file() and point_table_file(p.parent)]
+        changed=set()
+        if hasattr(self.state,'postprocessing'):
+            for spec in specs:
+                settings=self.state.postprocessing.settings(job,spec.parent)
+                sampling=settings.get('sampling',{})
+                if any(settings.get(key) for key in ('review','axis','panel_origin_px','shared_boundaries','sampling_undo')) or sampling and not sampling.get('automatic_initialization'):
+                    changed.add(spec.parent.name)
+        specs=preferred_specs(out,specs,changed)
         if not specs:raise ValueError('这个任务尚无可导出的有效点表。')
         records=[r for r in self.state.navigation.store.listing(limit=None) if r.get('job_id')==ident]
         return job,specs,records
@@ -104,7 +113,8 @@ class JointExportService:
         job,specs,records=self.inputs(ident);return self._signature(job,specs,records)
 
     def _signature(self,job,specs,records):
-        digest=hashlib.sha256(('joint-export-v11:stage-evidence:'+STAGE_VERSION+LAYOUT_VERSION).encode())
+        digest=hashlib.sha256(('joint-export-v12:preferred-measurements:'+STAGE_VERSION+LAYOUT_VERSION).encode())
+        if (job['out']/'batch.json').is_file():digest.update((job['out']/'batch.json').read_bytes())
         digest.update(json.dumps(resolve_stages(job['out'],source_hash(job)),sort_keys=True,ensure_ascii=False).encode())
         for spec in specs:
             table=spec.parent/point_table_file(spec.parent)
@@ -152,8 +162,15 @@ class JointExportService:
                 if not analysis_allows(record,analysis):record=None
                 with table.open(encoding='utf-8-sig',newline='') as stream:
                     reader=csv.DictReader(stream);columns=list(reader.fieldnames or []);rows=list(reader)
+                if spec.get('schema')=='point-coordinate-table-v1' and (specfile.parent/'graph.json').is_file() and hasattr(self.state,'postprocessing'):
+                    x_field=spec.get('x_type')
+                    legacy=table_tools().FIELDS[:8]+[x_field,'x_type','depth_km','longitude_deg_e','latitude_deg_n','depth_method','navigation_method','notes']
+                    if x_field in ('x_normalized','chainage_km') and columns==legacy:
+                        columns=list(table_tools().FIELDS)
+                        rows=[{k:row.get(k,'') for k in columns} for row in rows]
+                        if relative.stem.endswith('_x_normalized'):relative=relative.with_name(relative.stem.removesuffix('_x_normalized')+'_points.csv')
                 if len(columns)!=17 or columns[8:13]!=['chainage_km','x_type','depth_method','twt_ms','depth_km']:
-                    raise ValueError('原标准表不是当前17列格式，不能静默改变其格式。请按新规则重算任务。')
+                    raise ValueError('原标准表不是当前17列格式，不能静默改变其格式。请在批量提取页点击该任务的「重新计算」。')
                 for row in rows:
                     row['profile_id']=resolved or row.get('profile_id','')
                     note='profile_start_status=not_located; automatic_navigation_status='+analysis.get('status','not_run')
@@ -172,6 +189,9 @@ class JointExportService:
                 if hasattr(self.state,'postprocessing'):
                     rows,fields,extra=self.state.postprocessing.transform(job,specfile.parent,record,rows,columns,destination.parent)
                 else:fields=columns
+                if relative.name.endswith('_unscaled_pending_review.csv') and rows and all(r.get('x_type')=='chainage_km' for r in rows):
+                    relative=relative.with_name(relative.name.removesuffix('_unscaled_pending_review.csv')+'_chainage_km.csv')
+                    destination=folder/relative
                 apply_stages(rows,stage_decision)
                 temp=destination.with_suffix('.pending')
                 with temp.open('w',encoding='utf-8-sig',newline='') as target:
@@ -181,7 +201,7 @@ class JointExportService:
                 extra_paths=[(relative.parent/name).as_posix() for name in [*extra.get('files',[]),'source_stage_evidence.json']]+survey_files
                 items.append(dict(archive_path=relative.as_posix(),section_id=section,rows=len(rows),columns=17,
                     profile_start_status='approximate' if record and record.get('coordinate_quality')==REGIONAL_QUALITY else record['review_status'] if record else 'not_located',navigation_record_id=record['record_id'] if record else None,automatic_navigation=analysis,effective_identity=effective,source_stage_evidence=stage_decision,
-                    axis_info=extra.get('axis_info'),sampling_summary=extra.get('sampling_summary'),review_confidence_summary=extra.get('review_confidence_summary'),geometry_review_saved=extra.get('geometry_review_saved',False),point_navigation_summary=extra.get('point_navigation_summary'),route_markers=extra.get('route_markers',[]),time_depth_summary=extra.get('time_depth_summary'),data_completeness=extra.get('data_completeness'),postprocessing_files=extra_paths))
+                    axis_info=extra.get('axis_info'),sampling_summary=extra.get('sampling_summary'),review_confidence_summary=extra.get('review_confidence_summary'),geometry_review_saved=extra.get('geometry_review_saved',False),point_navigation_summary=extra.get('point_navigation_summary'),route_markers=extra.get('route_markers',[]),time_depth_summary=extra.get('time_depth_summary'),time_depth_status=extra.get('time_depth_status'),data_completeness=extra.get('data_completeness'),postprocessing_files=extra_paths))
             with (folder/'profile_navigation.csv').open('w',encoding='utf-8-sig',newline='') as stream:
                 writer=csv.DictWriter(stream,fieldnames=ROUTE_FIELDS);writer.writeheader()
                 for record in used.values():

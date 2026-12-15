@@ -27,9 +27,9 @@
           "description": "仅用于已核实的原始 Fig9e 输入，不泛化套用"
         },
         {
-          "name": "论文恢复剖面图注筛选",
+          "name": "论文剖面图注筛选",
           "path": "src/paper_import/captions.py",
-          "description": "恢复语义、图号、图形区域和原PDF边框，保留未选理由"
+          "description": "识别地震、地质、层位拉平及恢复剖面，记录图号、图形区域、边框和选图依据"
         },
         {
           "name": "仅PDF自动找图与裁图",
@@ -256,7 +256,7 @@
     {
       "id": "07",
       "title": "模型 API 接入（新增）",
-      "description": "后台连接模型；网页配置、测试与可选图文试用。",
+      "description": "配置模型 API 并测试连接。",
       "tools": [
         {
           "name": "服务商预设",
@@ -271,7 +271,7 @@
         {
           "name": "实际模型调用",
           "path": "src/model_api/client.py",
-          "description": "Chat Completions / Responses；图片校验、超时、错误说明"
+          "description": "发送固定短文本测试 Chat Completions 或 Responses，记录状态及错误"
         },
         {
           "name": "API 设置页面",
@@ -281,7 +281,7 @@
         {
           "name": "配置页面交互",
           "path": "src/web/model_api.js",
-          "description": "保存、连接测试、图文试用、清除密钥；不自动调用模型"
+          "description": "保存配置、查看连接测试结果、清除密钥"
         }
       ]
     },
@@ -414,7 +414,7 @@
     "docs/04_运行和测试.md",
     "docs/05_当前限制与后续智能体.md",
     "docs/06_来源与整理规则.md",
-    "docs/07_API接入使用说明.md",
+    "docs/模型API接入说明.md",
     "docs/08_工具功能与文件位置.md",
     "docs/09_本次验证.md",
     "docs/10_批量导入使用说明.md",

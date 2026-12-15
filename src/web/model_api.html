@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模型 API 设置 · 沉积底界工具合集</title><link rel="stylesheet" href="/assets/toolkit.css"></head><body><main class="shell">
-<nav><a class="brand" href="/">⌁ 沉积底界工具合集</a><a href="/">工具总览</a><a href="/extract">底界提取</a><a href="/model-api" aria-current="page">模型 API</a><a href="/view/docs/07_API接入使用说明.md">接入说明</a></nav>
+<nav><a class="brand" href="/">⌁ 沉积底界工具合集</a><a href="/">工具总览</a><a href="/extract">底界提取</a><a href="/model-api" aria-current="page">模型 API</a><a href="/view/docs/模型API接入说明.md">接入说明</a></nav>
 <span class="eyebrow">可选模型连接</span><h1>连接你的模型。</h1><p class="muted">选择服务商，填写模型与密钥，再测试连接。原有本地取点功能可独立使用。</p>
 <div class="status-box" id="connectionBox" role="status" aria-live="polite"><strong id="connectionLabel">正在读取配置…</strong><div id="connectionDetail" class="hint"></div></div>
-<div class="settings-layout"><section class="card"><h2>1 · 模型配置</h2><form id="settingsForm" autocomplete="off">
+<section class="card" style="max-width:760px"><h2>模型配置</h2><form id="settingsForm" autocomplete="off">
 <div class="field"><label for="provider">服务商</label><select id="provider"></select><p class="hint" id="providerNote"></p><a class="hint" id="providerDocs" target="_blank" rel="noopener noreferrer">查看官方接入文档 ↗</a></div>
 <div class="field"><label for="baseUrl">API 地址（Base URL）</label><input id="baseUrl" type="url" required spellcheck="false" placeholder="https://…/v1"><span class="hint">可以改为服务商控制台提供的 HTTPS 地址，不包含 /chat/completions 或 /responses。</span></div>
 <div class="two"><div class="field"><label for="model">模型名称 / 接入点 ID</label><input id="model" required spellcheck="false" placeholder="填写账户可用的模型 ID"></div><div class="field"><label for="protocol">接口协议</label><select id="protocol"><option value="chat_completions">Chat Completions（兼容）</option><option value="responses">Responses</option></select></div></div>
@@ -11,11 +11,5 @@
 <details><summary>请求参数</summary><div class="two"><div class="field"><label for="timeout">超时（秒）</label><input id="timeout" type="number" min="10" max="120" value="60"></div><div class="field"><label for="maxTokens">输出上限（Token）</label><input id="maxTokens" type="number" min="128" max="4096" value="1024"></div></div></details>
 <div class="actions"><button type="submit" class="primary" id="saveSettings">保存配置</button><button type="button" id="testConnection">测试连接</button><button type="button" id="clearSettings" class="danger">断开并清除密钥</button></div>
 <p class="hint" style="margin-top:14px">保存不调用模型。点击“测试连接”会发送一条短文本，可能产生少量 API 费用；测试不会发送论文或剖面图。</p></form></section>
-<section class="card"><h2>2 · 图文试用</h2><p class="hint">确认连接后，可以问一个问题或附一张图片。仅在点击“发送试用”后，将此处文字和图片发给所选服务商。</p>
-<div class="field"><label for="trialPrompt">试用问题</label><textarea id="trialPrompt" rows="5" maxlength="12000">请说明这张剖面图中可以确定哪些信息，哪些信息还需要论文或刻度依据。</textarea></div>
-<div class="field"><label for="trialImage">图片（可选）</label><input id="trialImage" type="file" accept="image/png,image/jpeg,image/webp"><span class="hint">PNG / JPEG / WebP，不超过 10MB；图像面积不超过 1677 万像素。图片能力取决于所选模型。</span></div>
-<button class="primary" type="button" id="sendTrial">发送试用</button>
-<p class="hint" style="margin-top:14px">这里是模型问答入口。提取工具仍由“底界提取”页面启动；模型回答不会直接修改已提取的点或表格。</p>
-<pre id="trialOutput" class="output" aria-live="polite">测试结果与模型回答会显示在这里。</pre><p class="hint" id="usage"></p>
-</section></div><footer class="foot"><a href="/extract">返回底界提取 →</a>　<a href="/">查看全部工具</a><p>API 配置及加密密钥位于 runtime/private/，不会进入坐标表、结果 ZIP 或合集分享包。</p></footer>
+<footer class="foot"><a href="/extract">返回底界提取 →</a>　<a href="/">查看全部工具</a><p>API 配置及加密密钥位于 runtime/private/，不会进入坐标表、结果 ZIP 或合集分享包。</p></footer>
 </main><noscript>此页面需要启用 JavaScript。</noscript><script src="/assets/model-api.js" defer></script></body></html>

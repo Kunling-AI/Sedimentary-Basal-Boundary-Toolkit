@@ -15,6 +15,12 @@ function elementsFor(file) {
 }
 (async()=>{
   const elements=elementsFor(root+'/src/web/model_api.html');
+  for(const id of ['sendTrial','trialPrompt','trialImage','trialOutput'])assert(!elements[id]);
+  const guide='docs/模型API接入说明.md';
+  assert(fs.readFileSync(root+'/src/web/model_api.html','utf8').includes('href="/view/'+guide+'"'));
+  assert(fs.readFileSync(root+'/index.html','utf8').includes('href="'+guide+'"'));
+  assert(JSON.parse(fs.readFileSync(root+'/config/tool_catalog.json','utf8')).readable_files.includes(guide));
+  assert(fs.readFileSync(root+'/'+guide,'utf8').includes('配置并测试连接'));
   let stored={provider:'qwen',base_url:'https://example.com/v1',model:'',protocol:'chat_completions',timeout_seconds:60,max_output_tokens:1024,has_key:false,remember_key:false,can_remember_key:true,connection:{state:'unconfigured',message:'未配置'}};
   const providers=[{id:'qwen',name:'千问',base_url:'https://example.com/v1',model:'test-model',protocol:'chat_completions',docs:'https://example.com/docs',note:'示例'},{id:'custom',name:'自定义',base_url:'',model:'',protocol:'chat_completions',docs:'',note:''}];
   const calls=[];let failTest=false;
@@ -28,7 +34,7 @@ function elementsFor(file) {
       assert.equal(options.headers['X-App-Token'],'local-test-token');
       stored={...stored,...body,has_key:!!body.api_key||stored.has_key,connection:{state:'untested',message:'已保存'}};
       delete stored.api_key;value=stored;
-    }else if(url==='/api/model/test'||url==='/api/model/message'){
+    }else if(url==='/api/model/test'){
       if(failTest)return {ok:false,json:async()=>({error:'API 返回 HTTP 401：密钥无效。'})};
       stored={...stored,connection:{state:'ok',message:'调用成功'}};
       value={answer:'测试回答',model:'test-model',elapsed_ms:42,usage:{total_tokens:10},settings:stored};
@@ -36,8 +42,7 @@ function elementsFor(file) {
     else throw Error(url);
     return {ok:true,json:async()=>JSON.parse(JSON.stringify(value))};
   };
-  class FileReader{readAsDataURL(file){this.result='data:image/png;base64,'+file.data;queueMicrotask(()=>this.onload())}}
-  const context={document:{getElementById:id=>elements[id],createElement:tag=>new Element(tag)},fetch,FileReader,JSON,Number,String,Error,Promise,console};
+  const context={document:{getElementById:id=>elements[id],createElement:tag=>new Element(tag)},fetch,JSON,Number,String,Error,Promise,console};
   vm.createContext(context);vm.runInContext(fs.readFileSync(root+'/src/web/model_api.js','utf8'),context);await tick();await tick();
   assert.equal(elements.provider.children.length,2);assert(!calls.some(c=>c.body));
   assert(elements.connectionLabel.textContent.includes('未配置'));
@@ -47,22 +52,52 @@ function elementsFor(file) {
   assert(!calls.some(c=>c.url==='/api/model/test'));assert(!stored.api_key);
   await elements.testConnection.handlers.click();await tick();
   assert(calls.some(c=>c.url==='/api/model/test'&&Object.keys(c.body).length===0));
-  assert.equal(elements.trialOutput.textContent,'测试回答');
-  elements.trialPrompt.value='解释这张图';elements.trialImage.files=[{name:'tiny.png',size:4,data:'dGVzdA=='}];
-  await elements.sendTrial.handlers.click();await tick();
-  const message=calls.find(c=>c.url==='/api/model/message');assert.equal(message.body.prompt,'解释这张图');assert.equal(message.body.image.data,'dGVzdA==');
-  assert(!('api_key' in message.body));assert.equal(elements.apiKey.value,'');
+  assert.equal(elements.connectionLabel.textContent,'连接测试成功');
+  assert(elements.connectionDetail.textContent.includes('test-model'));assert.equal(elements.apiKey.value,'');
   failTest=true;await elements.testConnection.handlers.click();await tick();
   assert(elements.connectionDetail.textContent.includes('401'));assert(!elements.testConnection.disabled);
   await elements.clearSettings.handlers.click();await tick();assert(elements.keyStatus.textContent.includes('尚未保存'));
   elements.provider.value='custom';elements.provider.handlers.change();assert.equal(elements.baseUrl.value,'');assert.equal(elements.apiKey.value,'');
-  // Read the actual functional catalog through the navigation script.
   const hubElements=elementsFor(root+'/src/web/hub.html');
-  const catalog=JSON.parse(fs.readFileSync(root+'/config/tool_catalog.json','utf8'));
-  const hubContext={document:{getElementById:id=>hubElements[id],createElement:tag=>new Element(tag)},fetch:async url=>({ok:true,json:async()=>url==='/api/toolkit'?catalog:{project_root:'test-root',model_api:{has_key:false,connection:{state:'unconfigured'}}}}),Promise,Error,console};
-  vm.createContext(hubContext);vm.runInContext(fs.readFileSync(root+'/src/web/hub.js','utf8'),hubContext);await tick();await tick();
-  assert.equal(hubElements.toolGroups.children.length,10);assert.equal(hubElements.toolCount.textContent,catalog.groups.reduce((n,g)=>n+g.tools.length,0));
-  hubElements.toolSearch.value='断层';hubElements.toolSearch.handlers.input();assert(hubElements.toolGroups.children.length>0&&hubElements.toolGroups.children.length<10);
-  hubElements.toolSearch.value='no-such-tool';hubElements.toolSearch.handlers.input();assert.equal(hubElements.noTools.hidden,false);
-  console.log('PASS model UI: no automatic model calls, save/test/image/clear/error controls, no key in trial payload, catalog search.');
+  const hubHtml=fs.readFileSync(root+'/src/web/hub.html','utf8');
+  assert(!hubHtml.includes('图文试用'));
+  const textOf=html=>html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  for(const article of hubHtml.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)){
+    const card=new Element('feature-'+hubElements.toolGroups.children.length);
+    card.dataset={keywords:article[1].match(/data-keywords="([^"]*)"/)?.[1]||''};
+    card.textContent=textOf(article[2]);
+    for(const anchor of article[2].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)){
+      const link=new Element('a');link.href=anchor[1];link.textContent=textOf(anchor[2]);card.appendChild(link);
+    }
+    hubElements.toolGroups.appendChild(card);
+  }
+  const cards=hubElements.toolGroups.children;
+  assert.equal(cards.length,6);
+  const entries=cards.flatMap(card=>card.children.map(link=>({card,link,href:link.href})));
+  assert(entries.some(entry=>entry.href==='/extract'));
+  assert(entries.some(entry=>entry.href==='/single'));
+  hubElements.toolSearchBox.hidden=true;hubElements.noTools.hidden=true;hubElements.searchSummary.hidden=true;
+  let focused=null,hubFetches=0;
+  hubElements.toolSearch.focus=()=>{focused=hubElements.toolSearch};
+  const hubContext={document:{getElementById:id=>hubElements[id],createElement:()=>{throw Error('Search must preserve existing feature cards')}},
+    fetch:()=>{hubFetches++;throw Error('The overview must work without bootstrap or catalog APIs')},Array,Promise,Error,console};
+  vm.createContext(hubContext);vm.runInContext(fs.readFileSync(root+'/src/web/hub.js','utf8'),hubContext);
+  assert.equal(hubFetches,0);assert.equal(hubElements.toolSearchBox.hidden,false);
+  assert(cards.every(card=>!card.hidden));assert.equal(hubElements.searchSummary.hidden,true);
+  assert.equal(hubElements.noTools.hidden,true);
+  for(const [term,title] of [['断层','底界点线核对'],['CSV','点表与图件导出'],['  cSv  ','点表与图件导出'],['csv','点表与图件导出'],['经纬度','测线位置核对']]){
+    hubElements.toolSearch.value=term;hubElements.toolSearch.handlers.input();
+    const visible=cards.filter(card=>!card.hidden);
+    assert.equal(visible.length,1,term);assert(visible[0].textContent.includes(title),term);
+    assert.equal(hubElements.noTools.hidden,true);assert.equal(hubElements.searchSummary.hidden,false);
+  }
+  hubElements.toolSearch.value='no-such-feature';hubElements.toolSearch.handlers.input();
+  assert(cards.every(card=>card.hidden));assert.equal(hubElements.noTools.hidden,false);
+  hubElements.clearSearch.handlers.click();
+  assert.equal(hubElements.toolSearch.value,'');assert(cards.every(card=>!card.hidden));
+  assert.equal(hubElements.noTools.hidden,true);assert.equal(hubElements.searchSummary.hidden,true);
+  assert.strictEqual(focused,hubElements.toolSearch);assert.strictEqual(hubElements.toolGroups.children,cards);
+  for(const entry of entries){assert(entry.card.children.includes(entry.link));assert.equal(entry.link.href,entry.href)}
+  assert.equal(hubFetches,0);
+  console.log('PASS model UI: configuration, fixed connection test, error and key clearing, removed trial controls, static overview search.');
 })().catch(error=>{console.error(error);process.exitCode=1});

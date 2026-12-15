@@ -6,33 +6,42 @@ All image/PDF positions use top-left coordinates in PDF points.
 """
 import math
 import re
+import unicodedata
 
-VERSION = 'caption-linked-survey-v2'
-FIGURE = re.compile(r'(?:Fig(?:ure)?\.?|图)\s*(\d+)\s*([a-z]?)(?![a-z0-9])', re.I)
+VERSION = 'caption-linked-survey-v4'
+CHAPTER_SEPARATOR = r'\s*[-–—−]\s*'
+FIGURE = re.compile(r'(?:Fig(?:ure)?\.?|图)\s*(\d+(?:'+CHAPTER_SEPARATOR+r'\d+)?)\s*([a-z]?)(?![a-z0-9]|'+CHAPTER_SEPARATOR+r'\d)', re.I)
 
 
 def figure_id(value):
-    match = FIGURE.search(str(value))
-    return 'Fig'+match[1]+match[2].lower() if match else ''
+    match = FIGURE.search(unicodedata.normalize('NFKC', str(value)))
+    return 'Fig' + re.sub(CHAPTER_SEPARATOR, '-', match[1]) + match[2].lower() if match else ''
+
+
+def caption_figure(text):
+    text = unicodedata.normalize('NFKC', text).lstrip()
+    match = FIGURE.match(text)
+    if match and (text.startswith('图') or re.match(r'\s*[.:]', text[match.end():])):
+        return figure_id(match[0])
+    return ''
 
 
 def caption(pages, figure, page_number=None):
-    number = re.search(r'\d+', str(figure))
-    if not number:
+    target = figure_id(figure)
+    if not target:
         return ''
-    pattern = re.compile(r'^\s*(?:Fig(?:ure)?\.?|图)\s*'+number[0]+r'\s*[.．:：]\s*', re.I)
     found = []
     for page in pages:
         if page_number and page['page'] != page_number:
             continue
         rows = page.get('lines', [])
         for i, row in enumerate(rows):
-            if not pattern.match(row['text']):
+            if caption_figure(row['text']) != target:
                 continue
             parts = [row['text']]
             bottom = row['bbox'][3]
             for following in rows[i+1:i+7]:
-                if following['bbox'][1]-bottom > 7 or re.match(r'^\s*(?:Fig\.|\d+\.)', following['text']):
+                if following['bbox'][1]-bottom > 7 or caption_figure(following['text']) or re.match(r'^\s*\d+\.', following['text']):
                     break
                 parts.append(following['text']); bottom = following['bbox'][3]
             found.append(' '.join(parts))
@@ -42,21 +51,37 @@ def caption(pages, figure, page_number=None):
 def search_plan(pages, figure, profile, profile_caption='', profile_page=None):
     source_caption = profile_caption or caption(pages, figure, profile_page)
     # A figure mentioned in a caption is not necessarily its location map.
+    normalized = unicodedata.normalize('NFKC', source_caption).lstrip()
+    heading = FIGURE.match(normalized)
+    if heading and figure_id(heading[0]) == figure_id(figure):
+        normalized = normalized[heading.end():]
     references = []
-    for match in re.finditer(r'(?:locat\w*|位置|测线)[^.;\n]{0,90}?(?:Fig(?:ure)?\.?|图)\s*(\d+)\s*([a-z]?)(?![a-z0-9])', source_caption, re.I):
-        value = 'Fig'+match[1]+match[2].lower()
-        if value not in references:
-            references.append(value)
+    for pattern in (r'(?:locat\w*|位置|测线)[^.;\n]{0,90}?(?P<figure>'+FIGURE.pattern+r')',
+                    r'(?P<figure>'+FIGURE.pattern+r')[^.;\n]{0,35}?(?:for\s+(?:the\s+)?location|示出.*位置|位置见)'):
+        for match in re.finditer(pattern, normalized, re.I):
+            value = figure_id(match['figure'])
+            if value not in references:
+                references.append(value)
     candidates = []
+    seen = set()
     for page in pages:
         for row in page.get('lines', []):
-            value = figure_id(row['text'])
-            if not value or not re.match(r'^\s*(?:Fig(?:ure)?\.?|图)\s*\d+\s*[.．:：]', row['text'], re.I):
+            value = caption_figure(row['text'])
+            numbered = bool(value)
+            anonymous=bool(not value and re.match(r'^\s*图\s+\D',row['text']) and re.search(r'位置|测线|构造单元',row['text']))
+            if not numbered and not anonymous:
                 continue
-            exact = [ref for ref in references if re.search(r'\d+', ref)[0] == re.search(r'\d+', value)[0]]
-            if exact or (not references and re.search(r'location|structural map|位置|测线', row['text'], re.I)):
-                candidates.append(dict(page=page['page'], figure=exact[0] if exact else value,
-                                       priority=0 if exact else 1, caption=caption([page], value)))
+            exact = [ref for ref in references if value and value in (ref, re.sub(r'[a-z]$', '', ref))]
+            map_caption=re.search(r'location\s*(?:map|and)|structural\s*(?:map|units)|位置|测线(?:布置|分布)|构造单元|well\s*locations',row['text'],re.I)
+            if exact or (not references and map_caption) or (anonymous and map_caption):
+                map_figure = exact[0] if exact else value
+                key = (page['page'], map_figure or row['text'])
+                if key in seen:
+                    continue
+                seen.add(key)
+                candidates.append(dict(page=page['page'], figure=map_figure,
+                                       priority=0 if exact else 2 if anonymous else 1,
+                                       caption=caption([page], value) or row['text']))
     candidates.sort(key=lambda c:(c['priority'], c['page']))
     return dict(profile_figure=figure, profile_id=profile, profile_caption=source_caption,
                 location_references=references, candidate_maps=candidates[:6],
@@ -64,7 +89,7 @@ def search_plan(pages, figure, profile, profile_caption='', profile_page=None):
 
 
 def label_matches(text, target, ocr=False):
-    text = str(text).strip()
+    text = unicodedata.normalize('NFKC', str(text)).strip()
     if figure_id(target):
         # Outline letters often OCR as "F i 2 · 9". Only normalize the Fig
         # prefix and separators; the figure number must remain exact.
@@ -87,9 +112,10 @@ def survey_paths(page):
         if length < 35 or item.get('fill') or item.get('dashed'):
             continue
         color = item.get('color')
-        if color is None or (isinstance(color, (list,tuple)) and max(color)-min(color) > .08):
+        raster=item.get('raster_evidence',{})
+        if color is None or (isinstance(color, (list,tuple)) and max(color)-min(color) > .08 and not raster):
             continue
-        if isinstance(color,(list,tuple)) and max(color) > .4:
+        if isinstance(color,(list,tuple)) and max(color) > .4 and not raster:
             continue
         if isinstance(color,(int,float)) and color > .4:
             continue
@@ -97,7 +123,7 @@ def survey_paths(page):
         dx,dy = abs(points[-1][0]-points[0][0]),abs(points[-1][1]-points[0][1])
         if (dx < 1 and dy > page['height']*.65) or (dy < 1 and dx > page['width']*.65):
             continue
-        result.append(dict(points=points,length=length))
+        result.append(dict(points=points,length=length,raster_evidence=raster))
     return result
 
 
@@ -137,8 +163,11 @@ def match_map(page, target, labels, direction=None):
     for path in paths:
         distance=distance_to_path(word,path['points'])
         if distance<=14:
-            candidates.append((distance,path['points']))
+            candidates.append((distance,path['points'],path.get('raster_evidence')))
     # Do not silently choose the nearest of two plausible paths.
+    if len(candidates)>1:
+        candidates.sort(key=lambda p:p[0])
+        if candidates[0][2] and candidates[0][0]<=3 and candidates[1][0]-candidates[0][0]>=2:candidates=candidates[:1]
     if len(candidates)!=1:
         return None,'path_missing' if not candidates else 'path_ambiguous'
     points=[list(p) for p in candidates[0][1]]
@@ -155,5 +184,6 @@ def match_map(page, target, labels, direction=None):
                 oriented=True
     return dict(page=page['page'],label=target,label_text=word['text'],label_source=word.get('source','pdf_text'),
                 label_bbox=[word['x0'],word['top'],word['x1'],word['bottom']],
-                path_pdf_points=points,direction_confirmed=oriented,method='caption_label_vector_path',
+                label_observation=word.get('identifier_evidence'),
+                path_pdf_points=points,direction_confirmed=oriented,method='caption_label_raster_path' if candidates[0][2] else 'caption_label_vector_path',
                 geographic_coordinates_inferred=False),None

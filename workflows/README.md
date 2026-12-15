@@ -1,13 +1,8 @@
-# 工作流入口与流程说明
+# Extraction workflows
 
-完整开发与验收规范见 [自动识别与失败恢复流程详解](../docs/18_自动识别与失败恢复流程详解.md)。其中已实现、部分实现和待开发项有明确区分；文字说明不会自动成为程序的新执行步骤。
+The web application coordinates batch imports, section tracing, route checks and combined exports. After starting the server, open the extraction view at `/extract`.
 
-- 网页主入口：运行合集启动器后进入 `/extract`；PDF/ZIP批量导入、逐剖面取点、自动起点查证和最终点表由当前网页服务协调执行。
-- `run.py`：将命令行参数传入`src/services/adaptive_runner.py`，由隔离适配器调用保留的原几何引擎，支持现有job/批次配置；不自动接上网页的导航查证服务。
-- `run_pdf.py`：只给PDF时自动找图、裁图、拆分与取点；同样未完整接上网页的自动起点和最终联合导出。
+- `run.py` passes a job or batch configuration to the adaptive runner and geometry engine.
+- `run_pdf.py` starts from a PDF, locates figures, crops and splits sections, and extracts boundary candidates.
 
-示例job见examples/jobs。运行时给job/批次参数文件，不把上述流程Markdown当作配置文件。
-
-当前普通重试是按论文/图片任务重新运行。按失败原因换策略、语义分区以及仅补跑失败剖面，按详解中的待开发规范实施后才能作为自动能力使用。
-
-自动图片路径已接入薄层保护与边框核查，详见[薄层与边框说明](../docs/19_薄层保护与左右边框核查.md)。
+Use the web application for the complete navigation and joint export workflow. The command-line entry points cover extraction. See the [example configurations](../examples/jobs/) for input formats. A regular retry runs the paper or image task again.

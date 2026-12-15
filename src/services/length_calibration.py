@@ -1,4 +1,4 @@
-"""Independent reviewed depth calibration; missing horizontal scale is not a veto."""
+"""Reviewed in-panel numeric anchors for the distance and depth axes."""
 from PIL import Image,ImageDraw
 from .time_depth import parse_ticks
 from .results import read_json
@@ -16,6 +16,19 @@ def reviewed_depth(payload,source):
     divisor=1000 if unit=='m' else 1
     return dict(source='user_reviewed_depth_ticks',unit=unit,ticks_px=ticks,linear_fit_km=[v/divisor for v in fit],fit_max_error=error,
                 evidence=str(payload.get('depth_evidence','')).strip()[:2000],coordinate_space='section_original_pixels',output_unit='km')
+
+
+def reviewed_distance(payload,source):
+    unit=payload.get('distance_unit')
+    if unit not in ('m','km'):raise ValueError('请选择原图横轴的米或千米单位。')
+    ticks,fit,error=parse_ticks(payload.get('distance_ticks_px'))
+    image=next((source/name for name in ('input.png','source_preview.png') if (source/name).is_file()),None)
+    if image:
+        with Image.open(image) as panel:
+            if any(not 0<=x<panel.width for x,_ in ticks):raise ValueError('距离刻度像素 x 超出本剖面图宽度，请使用本面板的局部像素坐标。')
+    divisor=1000 if unit=='m' else 1
+    return dict(source='user_reviewed_distance_ticks',unit=unit,ticks_px=ticks,linear_fit_km=[value/divisor for value in fit],
+                zero_px=-fit[1]/fit[0],fit_max_error=error,coordinate_space='section_original_pixels',output_unit='km')
 
 
 def review_image(source,target,calibration=None):

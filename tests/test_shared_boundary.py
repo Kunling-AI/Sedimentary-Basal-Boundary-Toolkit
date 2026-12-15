@@ -44,7 +44,8 @@ class SharedExtractionTests(unittest.TestCase):
         with table.open(encoding='utf-8-sig') as f:reader=csv.DictReader(f);rows=list(reader)
         self.assertEqual(len(reader.fieldnames),17);self.assertEqual(len(rows),len(graph['nodes']))
         exported=[r for r in rows if 'boundary_relation=top_bottom_coincident' in r['notes'] and 11.5<float(r['chainage_km'])<18.5]
-        self.assertGreater(len(exported),60);self.assertTrue(all(abs(float(r['depth_km'])-.5)<.02 for r in exported))
+        # The shared contact is at y=60; the plot begins at y=5 and spans 100 px/km.
+        self.assertGreater(len(exported),60);self.assertTrue(all(abs(float(r['depth_km'])-.55)<.02 for r in exported))
         self.assertTrue(all('重合不代表深度为0' in r['notes'] for r in exported));self.assertTrue((out/'bottom_overlay.png').is_file())
         with (out/'trace_summary.csv').open(encoding='utf-8-sig') as f:traces=list(csv.DictReader(f))
         self.assertTrue(all(int(r['valid_intersection_count'])>0 for r in traces if 120<float(r['pixel_x'])<190))
@@ -92,9 +93,17 @@ class SharedRepairTests(unittest.TestCase):
         self.save([]);graph=self.state.postprocessing.effective_graph(self.job,self.source)
         self.assertEqual(len(graph['nodes']),3);self.assertFalse(graph['edges']);self.assertEqual(len(self.f.rows()[3]),3)
     def test_shared_rows_use_twt_and_wait_for_velocity_instead_of_fake_zero_depth(self):
+        path=self.source/'point_table_export.json';data=read_json(path)
+        for key in ('depth_km_per_px','depth_zero_px','depth_method'):data['spec'].pop(key,None)
+        path.write_text(json.dumps(data))
         self.save([self.route]);self.f.axis('y')
         _,_,_,rows=self.f.rows();added=[r for r in rows if 'boundary_relation=top_bottom_coincident' in r['notes']]
         self.assertGreater(len(added),80);self.assertTrue(all(r['twt_ms'] and r['depth_km']=='' and r['depth_method']=='' for r in added))
+    def test_shared_rows_keep_direct_source_depth_when_time_axis_is_also_present(self):
+        self.save([self.route]);self.f.axis('y')
+        _,_,_,rows=self.f.rows();added=[row for row in rows if 'boundary_relation=top_bottom_coincident' in row['notes']]
+        self.assertGreater(len(added),80)
+        self.assertTrue(all(row['twt_ms'] and row['depth_method']=='direct_depth' and .499<=float(row['depth_km'])<=.551 for row in added))
     def test_invalid_unreviewed_outside_or_unexplained_traces_do_not_save(self):
         for route in [dict(self.route,evidence=''),dict(self.route,points_px=[[0,0],[320,20]]),dict(self.route,points_px=[[1,1],[1,1]]),dict(self.route,points_px=[[1,1],[True,2]]),dict(self.route,points_px=[[1,1],[float('nan'),2]])]:
             with self.assertRaises(ValueError):self.save([route])

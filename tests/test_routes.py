@@ -25,6 +25,7 @@ assert get('/results/auto-example/section_02/'+name+'?download=1')['download']
 assert get('/results/auto-example/section_02/random.csv')['status']==404
 assert get('/results/auto-example/point_tables.zip?download=1')['download']
 assert get('/api/bootstrap')['value']['engine_version']==app.ENGINE_VERSION
+assert get('/api/bootstrap')['value']['data_root']==str(state.data)
 assert get('/results/auto-example/batch_review.html')['exists']
 assert get('/results/auto-example/result.zip?download=1')['download']
 print('PASS v3 result routing: registered auto example, nested section files, batch review, downloads and traversal rejection.')

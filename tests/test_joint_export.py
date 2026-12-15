@@ -14,6 +14,25 @@ def controls():
 
 
 class JointTests(unittest.TestCase):
+    def test_preferred_depth_panel_filters_defaults_without_removing_source_files(self):
+        original={path:path.read_bytes() for path in self.original}
+        sections=[dict(id='section_01',name='Time counterpart',status='done',measurement_selection=dict(preferred=False,preferred_section_id='section_02')),
+                  dict(id='section_02',name='Published depth',status='done',measurement_selection=dict(preferred=True))]
+        (self.out/'batch.json').write_text(json.dumps(dict(section_count=4,success_count=4,sections=sections)))
+        folder,manifest=self.state.joint_exports.prepare(self.jid)
+        self.assertNotIn('section_01',{item['section_id'] for item in manifest['tables']})
+        self.assertIn('section_02',{item['section_id'] for item in manifest['tables']})
+        _,profiles=self.state.profile_results.prepare(self.jid)
+        self.assertIn('section_01',{item['section_id'] for item in profiles['sections']})
+        self.assertIn('section_02',{item['section_id'] for item in profiles['sections']})
+        self.assertTrue(all(path.read_bytes()==content for path,content in original.items()))
+        settings_folder=self.state.postprocessing.root/self.jid/'section_02';settings_folder.mkdir(parents=True,exist_ok=True)
+        settings=dict(basis=self.state.postprocessing.basis(self.state.jobs[self.jid],self.out/'section_02'),
+                      axis=dict(type='distance',source='user_reviewed_axis'))
+        (settings_folder/'current.json').write_text(json.dumps(settings),encoding='utf-8')
+        _,updated=self.state.joint_exports.prepare(self.jid)
+        self.assertIn('section_01',{item['section_id'] for item in updated['tables']})
+
     def test_stage_resolution_updates_table_page_directory_and_evidence_together(self):
         before,manifest=self.state.joint_exports.prepare(self.jid);item=manifest['tables'][0]
         with (before/item['archive_path']).open(encoding='utf-8-sig') as f:baseline=list(csv.DictReader(f))

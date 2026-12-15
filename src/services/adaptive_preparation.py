@@ -12,10 +12,13 @@ from .results import preparation_tools,read_json
 from .shared_boundary import detect as detect_shared,append_routes,REASON,LABEL
 from .review_confidence import classify as classify_review
 from .boundary_connections import reconnect
+from . import annotation_ink
+from engine.annotation_geometry import crosses_exclusion, load_exclusion
+from .stroke_thickness import local_thickness
+from engine.cukur_source import REFERENCE_SHA as CUKUR_PDF_SHA256, RESTORATION_COPIES
 
-REVISION='20261113-source-smooth-junctions-v8'
+REVISION='20261204-annotation-exclusion-v10'
 T=preparation_tools();morph=T.region.morph;labels=T.region.labels
-CUKUR_PDF_SHA256='c760621338f15a97fd126063eb697c6be2c5c41028f8ecd921b43db0740d61fc'
 REVIEW_LABELS={'thin_layer_overlap':'薄层或上下描线过近，局部位置仍需核对',
  'edge_contact_occluded':'底界靠近已识别图框，部分像素可能被遮挡',
  'edge_interface_ambiguous':'边缘两侧区域依据不足，保留候选待核对',
@@ -80,11 +83,11 @@ def component_pixels(lab,sizes,minimum):
 
 def known_basal_pattern(config):
     provenance=config.get('image_provenance',{})
-    return (provenance.get('source_pdf_sha256')==CUKUR_PDF_SHA256 and
+    return (provenance.get('source_pdf_sha256') in RESTORATION_COPIES and
             provenance.get('source_figure_id') in {'Fig19','Fig20','Fig21'})
 
 
-def filter_known_gray_sediment(rgb,region,visible,allowed,frame_mask,seed_audit,background,contrast,roi):
+def filter_known_gray_sediment(rgb,region,visible,allowed,frame_mask,seed_audit,background,contrast,roi,field_out=None):
     """For the verified Cukur figures, keep broad achromatic sediment fills.
 
     The paper uses gray sediment packages over a repeated plus-pattern
@@ -109,10 +112,40 @@ def filter_known_gray_sediment(rgb,region,visible,allowed,frame_mask,seed_audit,
                            'median_brightness':round(median,3),'accepted':accepted})
         if accepted:keep.append(ident)
     filtered=np.isin(lab,keep)&allowed&~frame_mask
-    return filtered,visible&filtered,{'applied':True,'paper_rule':'gray sediment union above plus-pattern basement',
+    # Connectivity to a gray body does not turn an attached black fault tail
+    # into sediment. Rebuild from coherent visible fill, excluding thin gray
+    # antialias fringes on faults, letters and the repeated basement hatch.
+    gray=np.zeros_like(region)
+    for color in shades:gray|=np.max(np.abs(data-color),axis=2)<=tolerance
+    gray&=filtered
+    interior=morph(gray,1,'erode')
+    cores,core_sizes=labels(interior)
+    core_ids=[ident for ident,area,(yy,xx) in component_pixels(cores,core_sizes,6) if np.ptp(xx)>=2]
+    interior=np.isin(cores,core_ids)
+    coherent=gray&morph(interior,2,'dilate')
+    reach=4;reconstructed=filtered&morph(coherent,reach,'dilate')
+    background_label=(np.max(np.abs(data-background),axis=2)<=max(8.,contrast*.5))&allowed&~frame_mask
+    yy,xx=np.nonzero(reconstructed&~coherent)
+    df=np.full(len(yy),np.inf);db=df.copy()
+    for squared,dy,dx in sorted((dx*dx+dy*dy,dy,dx) for dy in range(-reach,reach+1) for dx in range(-reach,reach+1) if dx*dx+dy*dy<=reach*reach):
+        sy=np.clip(yy+dy,0,len(region)-1);sx=np.clip(xx+dx,0,region.shape[1]-1)
+        df[~np.isfinite(df)&coherent[sy,sx]]=squared
+        db[~np.isfinite(db)&background_label[sy,sx]]=squared
+    both=np.isfinite(df)&np.isfinite(db)
+    reconstructed[yy[both],xx[both]]=df[both]<=db[both]
+    reconstructed&=~background_label
+    if field_out is not None:
+        signed=np.where(reconstructed,1.,-1.).astype('float32')
+        signed[yy[both],xx[both]]=np.where(reconstructed[yy[both],xx[both]],1.,-1.)*np.maximum(np.abs(np.sqrt(db[both])-np.sqrt(df[both])),1e-4)
+        field_out.update(signed=signed,visible_fill=coherent&reconstructed)
+    contact_audit=dict(rejected_attached_ink_pixel_count=int((filtered&~reconstructed).sum()),
+        coherent_fill_pixel_count=int(coherent.sum()),maximum_local_stroke_band_px=reach,
+        rule='local coherent material fill and background labels; component connectivity alone never authorizes fault tails')
+    return reconstructed,coherent&reconstructed,{'applied':True,'paper_rule':'gray sediment union above plus-pattern basement',
         'accepted_gray_shades_rgb':[color.tolist() for color in shades],'component_count':len(components),
         'accepted_component_count':len(keep),'removed_region_pixel_count':int((region&~filtered).sum()),
-        'components':components,'text_hatch_rule':'dark letters, label boxes, faults and plus strokes are never sediment seeds'}
+        'components':components,'material_contact_reconstruction':contact_audit,
+        'text_hatch_rule':'dark letters, label boxes, faults and plus strokes are never sediment seeds'}
 
 
 def basal_contact_target(region,floor,inner,top):
@@ -234,29 +267,6 @@ def learning_seeds(rgb,foreground,wide,frame_mask):
             if broad or coherent:
                 seed[yy,xx]=True;audit.append(dict(rgb=center.tolist(),seed_pixels=int(area),span_x_px=int(width),span_y_px=int(height),kind='wide_interior' if broad else 'thin_coherent_interior'))
     return seed,audit
-
-
-def local_thickness(point,tangent,fill,rgb,region):
-    vector=np.asarray(tangent,float);length=np.linalg.norm(vector)
-    if length<1e-8:return .5,False
-    normal=np.array([-vector[1],vector[0]])/length;h,w=fill.shape
-    for distance in [.5,1.,1.5,2.,2.5,3.]:
-        for sign in [1,-1]:
-            q=np.asarray(point)+normal*distance*sign;x,y=np.rint(q).astype(int)
-            if not(0<=x<w and 0<=y<h and fill[y,x] and region[y,x]):continue
-            color=rgb[y,x].astype(float);span=0.
-            for direction in [-1,1]:
-                count=0
-                for d in np.arange(.5,16.01,.5):
-                    a,b=np.rint(q+normal*d*direction).astype(int)
-                    if not(0<=a<w and 0<=b<h and region[b,a]):break
-                    other=rgb[b,a].astype(float);u=color-color.min();v=other-other.min();same=np.max(np.abs(other-color))<=20
-                    if u.max()>=35 and v.max()>=35:same |= np.dot(u,v)/max(np.linalg.norm(u)*np.linalg.norm(v),1e-9)>.99
-                    if not same:break
-                    count+=1
-                span+=count*.5
-            return max(.5,span+.5),True
-    return .5,False
 
 
 def anchor_visible_stroke(paths,region,fill,rgb,frame_mask,foreground,supported):
@@ -457,6 +467,16 @@ def prepare(config,base,out):
     if not 1<=radius<=8:raise ValueError('清理半径应在1–8像素之间。')
     frame=config.get('frame_px') or T.region.detect_frame(rgb,roi)
     if frame is not None:roi=np.asarray(frame,float)
+    annotation_mask,symbol_report=annotation_ink.detect(rgb,roi,config.get('annotation_boxes_px',()))
+    annotation_path=out/'auto_annotation_exclusion_mask.png'
+    from .exposed_basement import applicable as exposed_applicable,routes as exposed_routes
+    if frame is not None and exposed_applicable(config):
+        full=exposed_routes(rgb,frame,[],allow_full=True,excluded=annotation_mask)
+        if full:
+            annotation_ink.save_mask(annotation_path,annotation_mask)
+            return dict(config,roi_px=roi.tolist(),frame_px=list(frame),auto_annotation_exclusion_mask=str(annotation_path.resolve()),auto_report=dict(revision=REVISION,exposed_only=True,annotation_filter=symbol_report,
+                exposed_routes=full,method='observed frame-coincident exposed basement; zero sediment fill',
+                rule='verified paper and basement hatch; only continuous source ink is sampled; labels remain gaps'))
     left,top,right,bottom=map(round,roi);allowed=np.zeros((h,w),bool);allowed[top:bottom+1,left:right+1]=True
     patch=rgb[top:bottom+1,left:right+1];border=np.concatenate([patch[:max(1,len(patch)//20)].reshape(-1,3),patch[-max(1,len(patch)//8):].reshape(-1,3),patch[:,:max(1,patch.shape[1]//25)].reshape(-1,3),patch[:,-max(1,patch.shape[1]//25):].reshape(-1,3)])
     codes=(border.astype('int32')//16)@np.array([256,16,1]);common=np.bincount(codes,minlength=4096).argmax();background=np.median(border[codes==common],axis=0)
@@ -509,7 +529,7 @@ def prepare(config,base,out):
         region|=foreground&a&b&~frame_mask
     region&=allowed&~frame_mask;semantic_report=None
     if known_basal_pattern(config):
-        region,visible,semantic_report=filter_known_gray_sediment(rgb,region,visible,allowed,frame_mask,seed_audit,background,contrast,roi)
+        region,visible,semantic_report=filter_known_gray_sediment(rgb,region,visible,allowed,frame_mask,seed_audit,background,contrast,roi,field)
     coverage=float(region.sum()/max(1,allowed.sum()))
     thin_seed_count=sum(a['kind']=='thin_coherent_interior' for a in seed_audit)+family_components
     low_coverage=coverage<.03
@@ -527,7 +547,8 @@ def prepare(config,base,out):
         if len(values)>max(5,(right-left)*.15):bottom_ids=np.unique(values);break
     if not len(bottom_ids):raise ValueError('底部背景不连通；请核对裁剪，薄层核查记录已保留。')
     floor=np.isin(air,bottom_ids);adjacent=np.zeros_like(floor);adjacent[1:]|=floor[:-1];adjacent[:-1]|=floor[1:];adjacent[:,1:]|=floor[:,:-1];adjacent[:,:-1]|=floor[:,1:]
-    annotation_mask=np.zeros_like(region);contour_floor=floor
+    report['annotation_filter']=symbol_report
+    contour_floor=floor
     if semantic_report and semantic_report.get('applied'):
         # Plus-pattern ink can fragment the bottom-connected white basement
         # label.  For this verified convention, use every observed non-sediment
@@ -536,11 +557,15 @@ def prepare(config,base,out):
         present_stage=str(config.get('export_metadata',{}).get('source_stage','')).strip().lower()=='present'
         if present_stage:contour_floor=inner&~region
         target,contact_report=basal_contact_target(region,contour_floor,inner,top)
-        annotation_mask,annotation_report=annotation_box_mask(rgb,roi)
+        boxes,annotation_report=annotation_box_mask(rgb,roi)
+        annotation_mask|=boxes
         if present_stage:legend_mask,legend_report=bottom_legend_mask(rgb,roi)
         else:legend_mask=np.zeros_like(region);legend_report={'box_count':0,'boxes':[],'rule':'not applied: source_stage is not present'}
         annotation_mask|=legend_mask;target&=~annotation_mask
-        target,vertical_target_report=remove_vertical_target_runs(target)
+        # A material-supported steep contact is still a bottom boundary.
+        # Angle/column filters also erased real fault throws and exposed
+        # contacts, without stopping slanted black fault tails.
+        vertical_target_report={'applied':False,'rule':'material contact reconstruction replaces blanket vertical-run deletion'}
         report['basal_contact_filter']=contact_report
         report['annotation_box_filter']=annotation_report
         report['bottom_legend_filter']=legend_report
@@ -548,6 +573,7 @@ def prepare(config,base,out):
         report['vertical_target_filter']=vertical_target_report
     else:
         target=region&adjacent&inner;target[:top+1]=False
+    target&=~annotation_mask
     if target.sum()<8:raise ValueError('可见目标分界不足，未用图框代替底界。')
     fill=(field.get('visible_fill',visible)|visible)&region
     Image.fromarray(fill.astype('uint8')*255).save(out/'adaptive_visible_fill.png')
@@ -555,14 +581,16 @@ def prepare(config,base,out):
     signed=np.where(region,1.,-1.)*np.maximum(np.abs(field['signed']),1e-4)
     excluded=frame_mask|annotation_mask|~allowed;paths=T.geometry.contours(signed,target,contour_floor,excluded)
     if semantic_report and semantic_report.get('applied'):
-        paths,vertical_report=split_near_vertical_faults(paths);report['vertical_fault_filter']=vertical_report
+        report['vertical_fault_filter']={'applied':False,'rule':'retain steep contacts supported by sediment fill and basement'}
     limits=dict(T.validated.DEFAULTS,probe_px=.75,boundary_tolerance_px=1.25,maximum_connection_px=float(np.hypot(h,w)))
     boundary=morph(target,2,'dilate')
+    excluded_ink=annotation_mask if annotation_mask.any() else None
     def supported(a,b):
+        if crosses_exclusion(excluded_ink,a,b):return False
         if np.linalg.norm(b-a)<1e-6:return True
         check=T.validated.validate_link(a,b,region,boundary,limits)
         return check['accepted'] and check['support']>=.999999
-    paths,anchor_audit=anchor_visible_stroke(paths,region,fill,rgb,frame_mask,foreground,supported)
+    paths,anchor_audit=anchor_visible_stroke(paths,region,fill,rgb,frame_mask|annotation_mask,foreground,supported)
     write_json(out/'auto_centerline_before_smoothing.json',dict(boundaries=[dict(id='raw_'+str(i),points_px=p.tolist()) for i,p in enumerate(paths)]))
     paths,smoothing_audit=smooth_visible_stroke(paths,region,fill,rgb,excluded,supported)
     write_json(out/'raster_smoothing_audit.json',dict(method='bounded_local_quadratic',window_radius_px=4.,maximum_shift_px=.5,thin_layer_fraction=.25,changes=smoothing_audit))
@@ -587,6 +615,7 @@ def prepare(config,base,out):
     prepared=dict(config,mode='vector-candidates',roi_px=roi.tolist(),sediment_mask=str((out/'auto_sediment_region.png').resolve()),boundary_mask=str((out/'auto_boundary.png').resolve()),candidates=str((out/'auto_centerline_candidates.json').resolve()),auto_report=report,
         auto_uncertain_mask=str((out/'auto_uncertain_mask.png').resolve()),auto_frame_contact_mask=str((out/'auto_frame_contact_mask.png').resolve()),auto_frame_exclusion_mask=str((out/'auto_frame_exclusion_mask.png').resolve()),
         validation=dict(config.get('validation',{}),probe_px=.75,boundary_tolerance_px=1.25))
+    prepared['auto_annotation_exclusion_mask']=str(annotation_path.resolve())
     if frame is not None:prepared['frame_px']=frame
     return prepared
 
@@ -668,8 +697,9 @@ def audit_nodes(config,base,out,meta):
         with (out/'all_intersections.csv').open(encoding='utf-8-sig',newline='') as stream:intersections=list(csv.DictReader(stream))
         intersections.extend(dict(n,status='valid_shared_boundary',trace_id='shared',intersection_id=i) for i,n in enumerate(added,1))
         T.validated.table(out/'all_intersections.csv',intersections,['trace_id','intersection_id','status','node_id','pixel_x','pixel_y'])
-    reconnect(graph,(rgb,region,fill),read_json(out/'auto_centerline_candidates.json')['boundaries'])
-    T.validated.add_display_metadata(graph);classify_review(graph,(rgb,region,fill))
+    excluded=load_exclusion(config.get('auto_annotation_exclusion_mask'))
+    reconnect(graph,(rgb,region,fill),read_json(out/'auto_centerline_candidates.json')['boundaries'],excluded=excluded)
+    T.validated.add_display_metadata(graph,excluded);classify_review(graph,(rgb,region,fill))
     meta.update(validated_connection_count=len(graph['edges']),pending_connection_count=len(graph['pending']),connection_repair=graph['connection_repair'])
     write_json(out/'connection_repair_audit.json',graph['connection_repair'])
     T.validated.table(out/'connections.csv',graph['edges'],['from_node','to_node','status','support','length_px'])

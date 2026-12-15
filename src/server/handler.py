@@ -72,6 +72,7 @@ class Handler(BaseHTTPRequestHandler):
         if action=='plan':return self.reply(manager.plan(ident,payload))
         if action=='assign':return self.reply(manager.assign(ident,payload))
         if action=='start':return self.reply(manager.start(ident),202)
+        if action=='rerun-batch':return self.reply(manager.rerun_batch(ident,payload),202)
         if action in ('pause','resume','retry','reprocess'):return self.reply(manager.control(ident,action,payload))
         if action=='package':return self.reply(manager.package(ident,payload.get('kind','points')))
         return self.reply({'error':'批次操作不存在。'},404)
@@ -102,7 +103,8 @@ class Handler(BaseHTTPRequestHandler):
                 if path=='/api/batches':return self.reply({'batches':self.state.batches.listing()})
                 ident=path[len('/api/batches/'):]
                 if '/' in ident:return self.reply({'error':'批次不存在。'},404)
-                return self.reply(self.state.batches.public(ident))
+                navigation=parse_qs(parts.query).get('navigation',['1'])[0]!='0'
+                return self.reply(self.state.batches.public(ident,include_navigation=navigation))
             except ValueError as error:return self.reply({'error':str(error)},404)
         if path.startswith('/batch-results/'):
             segments=path.split('/')
@@ -114,6 +116,8 @@ class Handler(BaseHTTPRequestHandler):
             segments=path.split('/')
             try:
                 if len(segments)!=5:raise ValueError('后处理地址无效。')
+                if parse_qs(parts.query).get('editor')==['1']:
+                    return self.reply(self.state.postprocessing.public(segments[3],segments[4],include_editor=True))
                 return self.reply(self.state.postprocessing.public(segments[3],segments[4]))
             except ValueError as error:return self.reply({'error':str(error)},400)
         if path.startswith('/api/profiles/'):
@@ -183,11 +187,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply({'app':APP_ID,'token':self.state.token,
                               'engine_version':ENGINE_VERSION,
                               'app_build':APP_BUILD,
-                              'toolkit':True,'project_root':str(PROJECT_ROOT),
+                              'toolkit':True,'project_root':str(PROJECT_ROOT),'data_root':str(self.state.data),
                               'postprocessing':True,'automatic_axis_groups':True,'adaptive_thin_edges':True,'automatic_navigation':True,'standalone_navigation':True,'per_section_results':True,'standalone_single_review':False,'geolocation':True,'joint_point_export':True,'survey_route_points':True,'route_vertex_bindings':True,
                               'pdf_only_import':True,'bulk_modes':['auto-pdf','auto-paper','auto-raster'],
-                              'bulk_import':True,'upload_chunk_bytes':CHUNK,
-                              'model_api':self.state.model_api.public(),
+                              'bulk_import':True,'batch_lightweight_snapshots':True,'original_axis_origins':True,'panel_boundary_zero':True,'editable_panel_origin':True,'upload_chunk_bytes':CHUNK,
+                              'batch_rerun':True,'survey_route_scale_estimate':True,'model_api':self.state.model_api.public(),
                               'supported_modes':['yu-fig9e','auto-paper','auto-raster'],
                               'example_available':PDF.is_file() and IMAGE.is_file(),
                               'existing_auto_example':'auto-example' if 'auto-example' in self.state.jobs else None,
@@ -239,17 +243,22 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith('/api/postprocess/'):
             try:
                 length=int(self.headers.get('Content-Length','0'))
-                if not 0<length<=2*1024*1024:raise ValueError('后处理请求为空或超过2MB。')
+                kind=self.path.rsplit('/',1)[-1]
+                limit_mb=8 if kind=='review' else 2
+                if not 0<length<=limit_mb*1024*1024:raise ValueError(f'后处理请求为空或超过 {limit_mb} MiB。')
                 payload=json.loads(self.rfile.read(length))
                 if not isinstance(payload,dict):raise ValueError('后处理请求须为对象。')
-                return self.reply(self.state.postprocessing.save(self.path.rsplit('/',1)[-1],payload))
+                if kind=='review' and payload.get('return_view') is False:
+                    self.state.postprocessing.save(kind,payload,return_view=False)
+                    return self.reply({'saved':True})
+                return self.reply(self.state.postprocessing.save(kind,payload))
             except Exception as error:return self.reply({'error':str(error)},400)
         navigation_routes=('/api/navigation/load','/api/navigation/page','/api/navigation/estimate','/api/navigation/save','/api/navigation/reuse','/api/navigation/measure')
-        model_routes=('/api/model/settings','/api/model/test','/api/model/message','/api/model/clear')
+        model_routes=('/api/model/settings','/api/model/test','/api/model/clear')
         if self.path not in ('/api/jobs','/api/pdf-preview')+model_routes+navigation_routes:return self.reply({'error':'地址不存在'},404)
         try:
             length=int(self.headers.get('Content-Length','0'))
-            limit=(90*1024*1024 if self.path=='/api/navigation/load' else 1024*1024) if self.path in navigation_routes else (16*1024*1024 if self.path in model_routes else 110*1024*1024)
+            limit=90*1024*1024 if self.path=='/api/navigation/load' else 1024*1024 if self.path in navigation_routes+model_routes else 110*1024*1024
             if not 0<length<limit:raise ValueError('输入总量过大或为空。')
             payload=json.loads(self.rfile.read(length))
             if not isinstance(payload,dict):raise ValueError('请求内容必须是 JSON 对象。')
@@ -258,8 +267,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(getattr(self.state.navigation,action)(payload))
             if self.path=='/api/model/settings':return self.reply(self.state.model_api.save(payload))
             if self.path=='/api/model/clear':return self.reply(self.state.model_api.clear())
-            if self.path in ('/api/model/test','/api/model/message'):
-                return self.reply(self.state.model_request(payload,test=self.path.endswith('/test')))
+            if self.path=='/api/model/test':return self.reply(self.state.models.test_connection())
             if self.path=='/api/pdf-preview':self.reply(self.state.preview_pdf(payload))
             else:self.reply(self.state.submit(payload),202)
         except Exception as error: self.reply({'error':str(error)},400)

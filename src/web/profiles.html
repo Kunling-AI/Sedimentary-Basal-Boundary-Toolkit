@@ -1,1 +1,25 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>按剖面查看结果 · 沉积底界</title><link rel="stylesheet" href="/assets/toolkit.css"><link rel="stylesheet" href="/assets/profiles.css"><link rel="stylesheet" href="/assets/geolocation.css"></head><body><main class="shell profile-shell"><nav><a href="/">工具总览</a><a href="/extract">批量提取</a><a href="/geolocation">海图定位</a><a href="/model-api">模型 API</a></nav><header class="profile-heading"><h1>剖面结果</h1><p id="profileSummary" class="hint"></p></header><p id="profileStatus" class="status-box" role="status">正在读取剖面结果…</p><div class="profile-toolbar"><select id="profileFilter" aria-label="筛选剖面"><option value="all">全部剖面</option><option value="done">已生成候选</option><option value="failed">未成功的剖面</option><option value="pending">有待确认连接</option></select><button type="button" id="refreshProfiles">刷新</button></div><div id="profileCards"></div></main><script src="/assets/chart-map.js" defer></script><script src="/assets/route-measurement.js" defer></script><script src="/assets/route-binding.js" defer></script><script src="/assets/point-editor.js" defer></script><script src="/assets/postprocess.js" defer></script><script src="/assets/profiles.js" defer></script></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>按剖面查看结果 · 沉积底界</title><link rel="stylesheet" href="/assets/toolkit.css"><link rel="stylesheet" href="/assets/profiles.css"><link rel="stylesheet" href="/assets/geolocation.css"></head><body><main class="shell profile-shell"><nav><a href="/">工具总览</a><a href="/extract">批量提取</a><a href="/geolocation">海图定位</a><a href="/model-api">模型 API</a></nav><header class="profile-heading"><h1>剖面结果</h1><p id="profileSummary" class="hint"></p></header><p id="profileStatus" class="status-box" role="status">正在读取剖面结果…</p>
+<details id="batchDepth" class="postprocess-panel batch-depth" hidden>
+  <summary>批量时深转换（TWT）</summary>
+  <fieldset id="batchDepthFields" aria-label="批量时深转换参数">
+    <div class="profile-tools batch-depth-selection">
+      <button id="batchDepthAll" type="button">全选待转换剖面</button>
+      <button id="batchDepthClear" type="button">清空选择</button>
+      <span id="batchDepthCount" role="status"></span>
+    </div>
+    <div id="batchDepthSections" class="batch-depth-sections" role="group" aria-label="选择要换算深度的剖面"></div>
+    <div class="batch-depth-file">
+      <label>导入层速度 CSV<input id="batchDepthFile" type="file" accept=".csv,text/csv"></label>
+      <label>层速度曲线<textarea id="batchDepthCurve" rows="3" placeholder="粘贴层速度 CSV，例如表头 twt_ms,velocity_m_s"></textarea></label>
+    </div>
+    <div class="batch-depth-datums">
+      <label>TWT 基准（秒，从原图走时中扣除）<input id="batchDepthDatum" type="number" step="any" value="0"></label>
+      <label>参考深度（米，向下为正）<input id="batchDepthReference" type="number" step="any" value="0"></label>
+      <label id="batchDepthTopLabel" hidden>横轴为时间时的上边界 TWT（秒）<input id="batchDepthTop" type="number" step="any"></label>
+    </div>
+    <label class="batch-depth-confirm"><input id="batchDepthConfirm" type="checkbox">已核对所选剖面的点线和时间刻度，层速度曲线和所填基准均适用</label>
+    <button id="batchDepthRun" class="primary" type="button" disabled>计算所选剖面的深度</button>
+  </fieldset>
+  <p id="batchDepthStatus" role="status" hidden></p>
+</details>
+<div class="profile-toolbar"><select id="profileFilter" aria-label="筛选剖面"><option value="all">全部剖面</option><option value="done">已生成候选</option><option value="failed">未成功的剖面</option><option value="pending">有待确认连接</option></select><button type="button" id="refreshProfiles">刷新</button></div><div id="profileCards"></div></main><script src="/assets/chart-map.js" defer></script><script src="/assets/route-measurement.js" defer></script><script src="/assets/route-binding.js" defer></script><script src="/assets/point-editor.js" defer></script><script src="/assets/postprocess.js" defer></script><script src="/assets/profiles.js" defer></script></body></html>

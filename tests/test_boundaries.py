@@ -74,7 +74,8 @@ assert len(graph['nodes'])==156 and meta['multi_intersection_trace_count']==78,m
 assert meta['all_valid_points_preserved'] and meta['polyline_count']==2
 assert {p['source_segment_id'] for p in graph['nodes']}=={'A','B'}
 assert not graph['pending']
-assert all(abs(n['depth_km']-n['pixel_y']*.1)<1e-8 for n in graph['nodes'])
+# The scan region alone does not identify a physical plot origin.
+assert all(n['depth_km'] is None and n['distance_km'] is None for n in graph['nodes'])
 # Raster mode must also retain both disconnected strokes on every ray.
 target=Image.new('L',(80,80),255);draw=ImageDraw.Draw(target)
 draw.line([(1,19),(78,19)],fill=0);draw.line([(1,49),(78,49)],fill=0);draw.line([(1,70),(78,70)],fill=0)

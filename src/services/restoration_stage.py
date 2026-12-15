@@ -2,8 +2,9 @@
 import re
 from batch_import.export_layout import ExportLayout,period_title
 from .results import table_tools
+from engine.geologic_stage import translate_stage
 
-VERSION='restoration-stage-evidence-v1'
+VERSION='restoration-stage-evidence-v2-translated'
 
 
 def unresolved(value):
@@ -25,6 +26,8 @@ def resolve_all(out,pdf_sha):
             parsed=tables.stage(label)
             decision=dict(value=parsed,method='panel_label' if not unresolved(parsed) else 'unresolved',
                           reason='' if not unresolved(parsed) else '本剖面缺少完整可识别的时期标签，且不满足已核实图件映射条件。')
+        translated=translate_stage(decision['value'])
+        if translated:decision.update(value=translated,translated_from=decision['value'])
         decision.update(algorithm=VERSION,section_key=key or 'root',original_source_stage=original,original_label=label,
                         resolved=not unresolved(decision['value']),figure_id=item['figure'])
         decision['period_title']=period_title(decision['value']) if decision['resolved'] else '时期待核实'

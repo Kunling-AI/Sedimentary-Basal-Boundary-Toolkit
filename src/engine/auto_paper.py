@@ -1,14 +1,16 @@
 """Split a complete figure, infer calibration where supported, run each panel."""
 from pathlib import Path
-import json,math,re,subprocess,html
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+if str(Path(__file__).resolve().parents[1]) not in sys.path:
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
 from portable_ocr import recognize
+import json,math,re,subprocess,html
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from pypdf import PdfReader
 import auto_prepare
 import point_table
+from cukur_source import REFERENCE_SHA, RESTORATION_COPIES
 
 
 # These unit hints are limited to source PDFs whose figure axes were visually
@@ -35,7 +37,8 @@ def known_depth_axis_spec(pdf_sha256,figure_id):
     """Return a reviewed axis description only for an exact PDF/figure match."""
     match=re.match(r'(Fig\d+)',str(figure_id or ''),re.I)
     figure='Fig'+match.group(1)[3:] if match else str(figure_id or '')
-    value=KNOWN_DEPTH_AXIS_SPECS.get(str(pdf_sha256 or '').lower(),{}).get(figure)
+    sha=str(pdf_sha256 or '').lower()
+    value=KNOWN_DEPTH_AXIS_SPECS.get(REFERENCE_SHA if sha in RESTORATION_COPIES else sha,{}).get(figure)
     return dict(value) if value else None
 
 
@@ -225,7 +228,7 @@ def normalized(glyph):
 
 
 def fit_depth_ticks(ticks,top,height):
-    """Choose a consistent depth axis while preferring zero near panel top."""
+    """Fit printed numbers, rejecting ambiguous fits regardless of frame position."""
     if len(ticks)<2:return None
     values=np.array(ticks,dtype=float);fits=[];tolerance=max(.08,np.ptp(values[:,1])*.012)
     for i,a in enumerate(values):
@@ -235,13 +238,15 @@ def fit_depth_ticks(ticks,top,height):
             selected=np.abs(values[:,1]-(slope*values[:,0]+intercept))<=tolerance
             chosen=values[selected]
             if slope<=0 or len(chosen)<2 or np.ptp(chosen[:,0])<=height*.25:continue
-            zero_y=-intercept/slope
-            # A cropped DEPTH (km) frame starts at (or very close to) zero.
-            # This disambiguates duplicate OCR readings without inventing a tick.
-            zero_error=abs(zero_y-top)
-            if zero_error>height*.18:continue
-            fits.append((len(chosen),-float(zero_error),float(np.ptp(chosen[:,0])),chosen))
-    return max(fits,key=lambda f:f[:3])[3].tolist() if fits else None
+            if len(set(chosen[:,0]))!=len(chosen) or not np.all(np.diff(chosen[np.argsort(chosen[:,0]),1])>0):continue
+            slope,intercept=np.polyfit(chosen[:,0],chosen[:,1],1)
+            fits.append((len(chosen),float(np.ptp(chosen[:,0])),slope,intercept,chosen))
+    if not fits:return None
+    best=max(fits,key=lambda candidate:candidate[:2]);_,_,slope,intercept,chosen=best
+    for count,_,other_slope,other_intercept,_ in fits:
+        if count==len(chosen) and any(abs((slope-other_slope)*y+intercept-other_intercept)>tolerance for y in (top,top+height)):
+            return None
+    return chosen.tolist()
 
 
 def infer_calibration(image,box,out,index,shared_templates=None,depth_axis_hint=None):
@@ -277,6 +282,9 @@ def infer_calibration(image,box,out,index,shared_templates=None,depth_axis_hint=
     unit.save(out/'depth_unit_evidence.png')
     stage=image.crop((left+3,max(top,round(bottom-height*.17)),min(right,round(left+width*.43)),bottom-3))
     patches.append({'kind':'stage','image':stage})
+    center_label=image.crop((round(left+width*.35),max(top,round(bottom-height*.17)),
+                             round(left+width*.7),bottom-3))
+    patches.append({'kind':'stage_center','image':center_label})
     # Find a bracketed horizontal scale inside the lower part of the panel.
     dark=np.asarray(image.convert('RGB')).max(axis=2)<100;bars=[]
     for y in range(max(top,round(bottom-height*.17)),bottom-3):
@@ -320,7 +328,7 @@ def infer_calibration(image,box,out,index,shared_templates=None,depth_axis_hint=
         if detected_unit and source_unit is None:source_unit=detected_unit;unit_source='axis_label_ocr'
         elif detected_unit==source_unit and unit_source=='verified_pdf_figure_hint':unit_source='verified_pdf_figure_hint_and_axis_label_ocr'
         if item['kind']=='tick':
-            numbers=re.findall(r'(?<!\d)\d+(?:\.\d+)?(?!\d)',text)
+            numbers=re.findall(r'(?<![\d.])[-+]?\d+(?:\.\d+)?(?![\d.])',text.replace('−','-'))
             if len(numbers)==1:
                 value=float(numbers[0]);ticks.append([item['y'],value]);parts=glyphs(item['image'])
                 if len(parts)==len(numbers[0]) and numbers[0].isdigit():
@@ -342,13 +350,6 @@ def infer_calibration(image,box,out,index,shared_templates=None,depth_axis_hint=
     depth=fit_depth_ticks(ticks,top,height) if unit_known else None
     sparse_geometry=bool(hint.get('allow_sparse_tick_fit'))
     geometry_depth=geometric_depth_ticks(tick_rows,top,bottom,hint.get('tick_step_km'),sparse_geometry) if unit_known else None
-    if geometry_depth:
-        if not depth or not sparse_geometry:depth=geometry_depth
-        else:
-            observed=np.array(depth,dtype=float);geometric=np.array(geometry_depth,dtype=float)
-            observed_slope=np.polyfit(observed[:,0],observed[:,1],1)[0]
-            geometric_slope=np.polyfit(geometric[:,0],geometric[:,1],1)[0]
-            if observed_slope>0 and abs(observed_slope/geometric_slope-1)<=.12:depth=geometry_depth
     scale=None;scale_evidence=[]
     if hint.get('scale_bar_px') and hint.get('scale_bar_km') and hint.get('figure_size')==[image.width,image.height]:
         a,b=hint['scale_bar_px']
@@ -380,12 +381,13 @@ def infer_calibration(image,box,out,index,shared_templates=None,depth_axis_hint=
         if number is not None and number>0 and ((decoded_number is not None and number==decoded_number) or verified_label):
             scale={'scale_bar_px':item['bar'][:2],'scale_bar_km':number};break
     # Keep incomplete calibration as evidence; do not fabricate units or ticks.
-    stage_label=next((p['ocr']['text'].strip() for p in patches if p['kind']=='stage'),'')
+    labels=[p['ocr']['text'].strip() for p in patches if p['kind'] in ('stage','stage_center')]
+    stage_label=next((text for text in labels if point_table.stage(text)!='stage_uncertain'),labels[0])
     report={'depth_ticks_read':ticks,'depth_ticks_read_source':source_ticks,'depth_unit_km_confirmed':unit_known,
             'depth_axis_source_unit':source_unit,'depth_axis_unit_source':unit_source,
             'axis_tick_rows_detected':tick_rows,'geometric_depth_ticks':geometry_depth,
             'depth_ticks_rejected_by_known_step':rejected_ticks,
-            'accepted_depth_ticks':depth,'stage_label_ocr':stage_label,
+            'accepted_depth_ticks':depth,'depth_origin_source':'read_numeric_depth_ticks' if depth else None,'stage_label_ocr':stage_label,
             'accepted_scale':scale,'scale_evidence':scale_evidence,'patches':[{'kind':p['kind'],'text':p['ocr']['text'].strip(),'y':p.get('y')} for p in patches],
             'requires_review':True}
     (out/f'calibration_{index}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -421,11 +423,11 @@ def apply_shared_figure_depth_axis(calibrations,boxes):
     if not shared:return calibrations,None
     applied=[]
     for (depth,scale,report),box in zip(calibrations,boxes):
-        evidence=dict(report);evidence['depth_calibration_method']='ocr_depth_ticks' if depth else shared['method']
+        evidence=dict(report)
+        if depth:evidence.setdefault('depth_calibration_method','ocr_depth_ticks')
         evidence['shared_figure_depth_axis']=shared
         if not depth:
-            slope=shared['depth_km_per_px'];depth=[[float(box[1]),0.0],[float(box[1]+1/slope),1.0]]
-            evidence['accepted_depth_ticks']=depth;evidence['requires_review']=True
+            evidence['accepted_depth_ticks']=None;evidence['depth_origin_status']='local_numeric_ticks_missing';evidence['requires_review']=True
         applied.append((depth,scale,evidence))
     return applied,shared
 
@@ -459,6 +461,8 @@ def run(config,base,out):
         folder=out/f'section_{index:02d}';folder.mkdir(exist_ok=True)
         provenance=config.get('image_provenance',{});unit_hint=known_depth_axis_spec(
             provenance.get('source_pdf_sha256'),provenance.get('source_figure_id'))
+        if index==1 and export_context.get('_verified_yu_fig9')=='figure9' and len(boxes)==6:
+            unit_hint=dict(unit_hint or {},unit='km',scale_bar_px=[678,796],scale_bar_km=10,figure_size=[3053,2494])
         calibrations.append(infer_calibration(image,box,folder,index,shared_templates,unit_hint))
     calibrations,shared_depth=apply_shared_figure_depth_axis(calibrations,boxes)
     if shared_depth:
@@ -476,10 +480,10 @@ def run(config,base,out):
              'image_provenance':provenance,'automatic':config.get('automatic',{}),'step_px':config.get('step_px',1)}
         job['export_metadata']=point_table.section_context(export_context,index,evidence)
         job['automatic_calibration']=evidence
-        if evidence['stage_label_ocr'] and re.search(r'End|Present|Fm|Longjing',evidence['stage_label_ocr'],re.I):
+        if evidence['stage_label_ocr'] and point_table.stage(evidence['stage_label_ocr'])!='stage_uncertain':
             job['name']=f"{index:02d} · {evidence['stage_label_ocr'][:100]}";job['restoration_stage']=evidence['stage_label_ocr'][:100]
-        if depth and scale:
-            job['calibration']={'x_origin_px':box[0]-crop[0],
+        if depth and point_table.distance_scale(scale) is not None:
+            job['calibration']={'x_origin_px':job['frame_px'][0],
                 'depth_ticks':[[y-crop[1],v] for y,v in depth],
                 'scale_bar_px':[x-crop[0] for x in scale['scale_bar_px']],
                 'scale_bar_km':scale['scale_bar_km'],'depth_reference':'OCR axis label Depth/km; automatic calibration requires review'}

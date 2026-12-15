@@ -7,6 +7,8 @@ from pathlib import Path
 import csv,hashlib,json,math,re,shutil,zipfile
 from PIL import Image
 from pypdf import PdfReader
+from geologic_stage import translate_stage
+from cukur_source import REFERENCE_SHA, RESTORATION_COPIES
 
 FIELDS=['paper_id','figure_id','profile_id','point_id','source_type','source_stage','horizon_name','horizon_type',
         'chainage_km','x_type','depth_method','twt_ms','depth_km','longitude_deg_e','latitude_deg_n','navigation_method','notes']
@@ -79,7 +81,7 @@ def verified_figure_metadata(pdf_sha256,figure_id,caption=''):
     """
     sha=str(pdf_sha256 or '').lower();figure=str(figure_id or '')
     if sha in KNOWN_PDF_COPIES and figure=='Fig9':return verified_yu_metadata()
-    known=VERIFIED_FIGURES.get(sha);pair=(known or {}).get('figures',{}).get(figure)
+    known=VERIFIED_FIGURES.get(REFERENCE_SHA if sha in RESTORATION_COPIES else sha);pair=(known or {}).get('figures',{}).get(figure)
     if pair:
         profile,horizon=pair
         basis={
@@ -169,7 +171,8 @@ def stage(value):
     raw=re.sub(r'^[a-z][\s.)]+(?=End\b|Before\b|After\b|Present\b|Now\b|Modern\b|'+geological+r'\b|'+chinese+r')','',raw,flags=re.I)
     if re.fullmatch(r'present(?:[-_ ]day)?|now|modern|现今|现代',raw,re.I):return 'present'
     if re.fullmatch(geological+r'(?:\s*(?:and|-)\s*'+geological+r')*',raw,re.I):return token(raw.lower(),'stage_uncertain')
-    if re.fullmatch(chinese+r'(?:[及和至-]'+chinese+r')*(?:末期|之前|之后)?',raw):return raw
+    translated=translate_stage(raw)
+    if translated:return translated
     if re.fullmatch(r'\d+(?:\.\d+)?(?:\s*-\s*\d+(?:\.\d+)?)?\s*(?:Ma|ka|Ga)',raw):return token(raw,'stage_uncertain')
     match=re.match(r'^(Before|After|End)\s+(.+)$',raw,re.I)
     if not match:return 'stage_uncertain'
@@ -215,6 +218,45 @@ def section_context(context,index,evidence):
     return result
 
 
+AUTO_PANEL_SOURCES={'automatic_figure_split','automatic_pdf_figure_and_panel'}
+PRINTED_DISTANCE_SOURCES={'source_pdf_panel_distance_ticks','source_pdf_panel_axis_text','local_ocr_panel_axis_text_requires_review'}
+
+
+def automatic_panel(config):
+    return config.get('image_provenance',{}).get('source_kind') in AUTO_PANEL_SOURCES
+
+
+def panel_frame(config,meta):
+    for box in (config.get('frame_px'),(meta.get('preparation') or {}).get('frame_px')):
+        if isinstance(box,(list,tuple)) and len(box)==4 and all(number(v) for v in box) and box[0]<box[2] and box[1]<box[3]:
+            return list(box)
+    return None
+
+
+def distance_scale(scale):
+    if not isinstance(scale,dict):return None
+    bar=scale.get('scale_bar_px');length=scale.get('scale_bar_km')
+    if not isinstance(bar,(list,tuple)) or len(bar)!=2 or not all(number(v) for v in bar) or bar[1]<=bar[0] or not number(length) or length<=0:return None
+    slope=scale.get('km_per_px',length/(bar[1]-bar[0]))
+    return slope if number(slope) and slope>0 else None
+
+
+def printed_distance_origin(scale):
+    if not scale or scale.get('source') not in PRINTED_DISTANCE_SOURCES:return None
+    origin=scale.get('x_origin_px');bar=scale.get('scale_bar_px');length=scale.get('scale_bar_km');slope=scale.get('km_per_px')
+    if not number(origin) or not isinstance(bar,(list,tuple)) or len(bar)!=2 or not all(number(value) for value in bar):return None
+    if not number(length) or length<=0 or bar[1]<=bar[0] or slope is not None and (not number(slope) or slope<=0):return None
+    return float(origin)
+
+
+def unsupported_depth_origin(evidence):
+    if evidence.get('depth_origin_source') in {'source_pdf_panel_depth_ticks','read_numeric_depth_ticks'}:return False
+    if evidence.get('depth_calibration_method')=='source_pdf_panel_depth_ticks':return False
+    accepted=evidence.get('accepted_depth_ticks')
+    return (evidence.get('depth_calibration_method')=='shared_figure_depth_axis_from_verified_ticks' or
+            bool(accepted and accepted==evidence.get('geometric_depth_ticks')))
+
+
 def build_spec(config,graph,meta):
     supplied=dict(config.get('export_metadata',{}));cal=graph['calibration'];tf=cal['form_to_screenshot']
     original_stage=graph.get('restoration_stage','')
@@ -223,31 +265,30 @@ def build_spec(config,graph,meta):
         supplied.update(verified_yu_metadata('e'))
     label=graph.get('name','')
     source_stage=supplied.get('source_stage') or stage(original_stage or label)
+    source_stage=translate_stage(source_stage) or source_stage
     if re.search(r'uncertain|unknown',str(source_stage),re.I):source_stage=stage(original_stage or label)
     horizon_type=supplied.get('horizon_type','uncertain_boundary')
     if horizon_type not in HORIZON_TYPES:raise ValueError('horizon_type must use a project standard category.')
-    frame=meta.get('preparation',{}).get('frame_px') or config.get('frame_px') or config.get('roi_px')
-    if not frame:frame=[min(n['pixel_x'] for n in graph['nodes']),0,max(n['pixel_x'] for n in graph['nodes']),0]
-    left=float(frame[0]);right=float(frame[2]);km_per_px=None
-    if cal.get('physical_calibrated',True):
-        km_per_px=float(cal['distance_km_per_form_unit']/tf['sx']);left=float(cal['form_left_x']*tf['sx']+tf['tx'])
+    frame=panel_frame(config,meta)
     evidence=config.get('automatic_calibration') or meta.get('automatic_calibration') or {}
     scale=evidence.get('accepted_scale')
-    if km_per_px is None and scale:
-        a,b=scale['scale_bar_px'];length=scale['scale_bar_km']
-        if number(a) and number(b) and number(length) and b>a and length>0:km_per_px=length/(b-a)
+    left=frame[0] if frame else None;right=frame[2] if frame else None
+    km_per_px=distance_scale(scale)
+    if km_per_px is None and not automatic_panel(config) and cal.get('physical_calibrated',True):
+        km_per_px=abs(float(cal['distance_km_per_form_unit']/tf['sx']))
+    km_per_px=abs(km_per_px) if frame and km_per_px is not None else None
+    origin_source='panel_left_boundary' if frame else None
     x_type='chainage_km' if km_per_px is not None else 'unscaled_pending_review'
-    depth_valid=cal.get('physical_calibrated',True)
+    depth_valid=cal.get('physical_calibrated',True) and not unsupported_depth_origin(evidence)
     source_type=supplied.get('source_type','')
     if supplied.get('depth_method') and supplied['depth_method'] not in {'direct_depth','TWT_converted'}:
         raise ValueError('depth_method must use a project standard category.')
     if source_type=='time_section' and supplied.get('depth_method')!='TWT_converted':depth_valid=False
     if supplied.get('depth_method')=='TWT_converted' and not supplied.get('velocity_evidence'):depth_valid=False
     depth_slope=float(cal['depth_km_per_form_unit']/tf['sy']) if depth_valid else None
-    depth_zero=float(cal['form_zero_depth_y']*tf['sy']+tf['ty']) if depth_valid else None
     # Vertical depth is independent of horizontal chainage. A reviewed/accepted
     # km axis remains usable when the paper has no readable horizontal scale.
-    automatic_ticks=evidence.get('accepted_depth_ticks') if evidence.get('depth_unit_km_confirmed') else None
+    automatic_ticks=evidence.get('accepted_depth_ticks') if evidence.get('depth_unit_km_confirmed') and not unsupported_depth_origin(evidence) else None
     if not depth_valid and source_type!='time_section' and isinstance(automatic_ticks,list) and len(automatic_ticks)>=2:
         provenance=config.get('image_provenance',{});panel_crop=provenance.get('panel_crop_in_figure_px')
         offset=float(panel_crop[1]) if isinstance(panel_crop,list) and len(panel_crop)>=2 else float((provenance.get('crop_origin_px') or [0,0])[1]) if provenance.get('source_kind')=='automatic_figure_split' else 0.
@@ -261,7 +302,10 @@ def build_spec(config,graph,meta):
             # Keep an absolute 0.08 km floor; the previous parentheses applied
             # 1.2% to that floor too, accidentally reducing it to 0.00096 km.
             if slope>0 and residual<=max(.08,depth_range*.012):
-                depth_valid=True;depth_slope=slope;depth_zero=-intercept/slope
+                depth_valid=True;depth_slope=slope
+    depth_valid=bool(frame and depth_valid)
+    depth_zero=frame[1] if depth_valid else None
+    if not depth_valid:depth_slope=None
     comments=[supplied.get('paper_id_note',''),supplied.get('profile_note',''),supplied.get('horizon_note','')]
     if not supplied.get('paper_id'):comments.append('文献编号未核实，暂记 paper_uncertain。')
     if not supplied.get('figure_id'):comments.append('取点图号/面板号未核实，暂记 figure_uncertain。')
@@ -270,9 +314,9 @@ def build_spec(config,graph,meta):
         comments.append('原文目标界面名称及其基底属性未核实；不能将最下方外轮廓直接认定为地质基底。')
     if not source_type:comments.append('来源图件类型未核实，source_type 留空。')
     if source_stage=='stage_uncertain':comments.append('阶段尚未核实；原始标签：'+str(original_stage or label))
-    if x_type=='chainage_km':comments.append(f'横坐标以本面板左框为零点，x_left_px={left:.6f}，km_per_px={km_per_px:.10f}；恢复距离不是现代测线里程。')
-    else:comments.append('无可靠横向比例尺或测线全长证据；chainage_km 留空，x_type=unscaled_pending_review，禁止用 x_normalized 冒充公里里程。')
-    if depth_valid:comments.append('直接读取本面板深度轴，单位 km，向下为正；零点沿用原图，不改变深度基准；纵向深度标定不依赖横向比例尺。')
+    if x_type=='chainage_km':comments.append(f'里程从绘图区左上角向右增大，原点 x={left:.6f} px，每像素 {abs(km_per_px):.10f} km。')
+    else:comments.append('绘图区边界或横向比例待核对，里程留空。')
+    if depth_valid:comments.append(f'深度从绘图区上边界向下量，原点 y={depth_zero:.6f} px，每像素 {depth_slope:.10f} km。')
     else:comments.append('深度标定未通过或无可靠时深转换依据；depth_km 和 depth_method 留空，不以相对像素冒充公里深度。')
     navigation_ready=bool(supplied.get('navigation_evidence') and supplied.get('navigation_method') in NAV_TYPES)
     comments.append('经纬度只保留同时具备两项坐标及可靠导航依据的点；人工移动后的点需重新配准。' if navigation_ready else '无可靠导航或测线配准依据，经纬度留空。')
@@ -288,8 +332,16 @@ def build_spec(config,graph,meta):
                 'horizon_name':supplied.get('horizon_name',''),'horizon_type':horizon_type}
     filename='_'.join(token(identities[k],k+'_uncertain') for k in ['paper_id','figure_id','profile_id','source_stage','horizon_type'])+'_'+x_type+'.csv'
     fields=schema_fields(x_type)
+    source_ticks=evidence.get('printed_y_ticks') or []
+    seconds_per_px=None
+    if evidence.get('printed_y_unit')=='s' and len(source_ticks)>=2:
+        a,b=source_ticks[0],source_ticks[-1]
+        if b[0]!=a[0]:seconds_per_px=(b[1]-a[1])/(b[0]-a[0])
     return {'schema':'point-coordinate-table-v2','fields':fields,'filename':filename,'identity':identities,'x_type':x_type,
-            'x_left_px':left,'x_right_px':right,'x_km_per_px':km_per_px,'depth_km_per_px':depth_slope,'depth_zero_px':depth_zero,
+            'screenshot_axes':{'origin_px':frame[:2] if frame else None,'right_km_per_px':km_per_px,
+                               'down_depth_km_per_px':depth_slope,'down_source_s_per_px':seconds_per_px},
+            'coordinate_reference':'panel_boundaries','frame_px':frame,
+            'x_left_px':left,'x_right_px':right,'x_km_per_px':km_per_px,'x_origin_source':origin_source,'depth_km_per_px':depth_slope,'depth_zero_px':depth_zero,
             'depth_method':supplied.get('depth_method','direct_depth') if depth_valid else '',
             'base_notes':' '.join(str(c) for c in comments if c),'navigation_method':'not_georeferenced',
             'navigation_evidence':supplied.get('navigation_evidence'), 'requested_navigation_method':supplied.get('navigation_method'),
@@ -299,7 +351,7 @@ def build_spec(config,graph,meta):
 
 def rows_for(graph,spec):
     result=[]
-    for index,node in enumerate(graph['nodes'],1):
+    for index,node in enumerate(sorted(graph['nodes'],key=lambda n:(n['pixel_x'],n['pixel_y'],n['node_id'])),1):
         x=(node['pixel_x']-spec['x_left_px'])*spec['x_km_per_px'] if spec['x_km_per_px'] is not None else None
         depth=(node['pixel_y']-spec['depth_zero_px'])*spec['depth_km_per_px'] if spec['depth_km_per_px'] is not None else None
         lon=node.get('longitude_deg_e');lat=node.get('latitude_deg_n');nav='not_georeferenced'
@@ -320,6 +372,9 @@ def rows_for(graph,spec):
 
 
 def write_export(config,graph,meta,out):
+    graph['nodes'].sort(key=lambda n:(n['pixel_x'],n['pixel_y'],n['node_id']))
+    for index,node in enumerate(graph['nodes'],1):node['point_id']=index
+    graph['point_order']='left_to_right; equal-x vertical samples retain all depths'
     spec=build_spec(config,graph,meta);rows=rows_for(graph,spec);filename=spec['filename']
     if spec['fields']!=schema_fields(spec['x_type']):raise ValueError('Point table must match the supplied 17-column schema.')
     previous=meta.get('point_table',{}).get('filename')

@@ -28,7 +28,7 @@ def make_tasks(assets,mode):
     pdfs=[a for a in assets if a['kind']=='pdf' and a['state']=='ready'];rows=[]
     if mode=='auto-pdf':
         return [{'id':'t_'+p['id'][2:],'image_id':None,'pdf_id':p['id'],'mode':mode,
-                 'selected':True,'pair_reason':'仅论文PDF：自动查找恢复剖面图，无需额外图片',
+                 'selected':True,'pair_reason':'仅论文PDF：自动查找剖面图，无需额外图片',
                  'status':'ready','message':'','attempt':0,'job_id':None} for p in pdfs]
     for image in assets:
         if image['kind']!='image' or image['state']!='ready':continue

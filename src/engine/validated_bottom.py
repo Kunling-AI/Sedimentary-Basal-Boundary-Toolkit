@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from pypdf import PdfReader
 import extract_bottom_up as legacy
+from annotation_geometry import crosses_exclusion, load_exclusion
 
 VERSION='all-intersections-validated-nearest-v3'
 REVIEW_REASONS={'connection_unconfirmed':'连线未通过分界检查或尚未配对',
@@ -229,6 +230,8 @@ def prepare_pdf(config,base,image,options):
     panel=legacy.utils.PANEL
     roi=[cal['form_left_x']*tf['sx']+tf['tx'],panel[1]*tf['sy']+tf['ty'],
          panel[2]*tf['sx']+tf['tx'],panel[3]*tf['sy']+tf['ty']]
+    cal.update(form_zero_depth_y=panel[1],depth_reference='panel top boundary; positive downward',
+               distance_km_per_form_unit=abs(cal['distance_km_per_form_unit']))
     def project(points):return (np.asarray(points)*[tf['sx'],tf['sy']]+[tf['tx'],tf['ty']]).tolist()
     references=[]
     for source in basal:
@@ -349,15 +352,17 @@ def prepare_generic(config,base,image,options,cal):
         'frame_exclusion_mode':'detected_frame_ink' if config.get('auto_frame_exclusion_mask') else 'guard_band'},ink
 
 
-def nearest_connections(nodes,region,boundary,options):
+def nearest_connections(nodes,region,boundary,options,excluded=None):
     groups=defaultdict(list)
     for node in nodes:groups[round(node['pixel_x'],7)].append(node)
     xs=sorted(groups);edges=[];attempts=[];pending=[];incoming=set();outgoing=set()
+    def blocked(a,b):
+        return crosses_exclusion(excluded,(a['pixel_x'],a['pixel_y']),(b['pixel_x'],b['pixel_y']))
     def pair(left,right,kind):
         candidates=sorted((math.hypot(a['pixel_x']-b['pixel_x'],a['pixel_y']-b['pixel_y']),a['node_id'],b['node_id'],a,b)
                           for a in left for b in right if a['node_id']!=b['node_id'])
         for _,aid,bid,a,b in candidates:
-            if aid in outgoing or bid in incoming:continue
+            if aid in outgoing or bid in incoming or blocked(a,b):continue
             result=validate_link([a['pixel_x'],a['pixel_y']],[b['pixel_x'],b['pixel_y']],region,boundary,options)
             record=dict(from_node=aid,to_node=bid,connection_kind=kind,**result);attempts.append(record)
             if result['accepted']:
@@ -365,16 +370,19 @@ def nearest_connections(nodes,region,boundary,options):
         for a in left:
             if a['node_id'] in outgoing or not right:continue
             b=min(right,key=lambda b:math.hypot(a['pixel_x']-b['pixel_x'],a['pixel_y']-b['pixel_y']))
+            if blocked(a,b):continue
             pending.append({'from_node':a['node_id'],'to_node':b['node_id'],'status':'pending_review','reason':'no_valid_nearest_connection'})
         for b in right:
             if b['node_id'] in incoming or not left:continue
             a=min(left,key=lambda a:math.hypot(a['pixel_x']-b['pixel_x'],a['pixel_y']-b['pixel_y']))
+            if blocked(a,b):continue
             pending.append({'from_node':a['node_id'],'to_node':b['node_id'],'status':'pending_review','reason':'unmatched_candidate'})
     # Coincident vertical edges may legitimately contribute several points on
     # one ray. Only adjacent points whose joining edge passes validation link.
     for x in xs:
         group=sorted(groups[x],key=lambda n:n['pixel_y'])
         for a,b in zip(group[:-1],group[1:]):
+            if blocked(a,b):continue
             result=validate_link([x,a['pixel_y']],[x,b['pixel_y']],region,boundary,options)
             if result['accepted']:
                 edges.append(dict(from_node=a['node_id'],to_node=b['node_id'],connection_kind='same_trace_vertical',status='validated',**result))
@@ -407,7 +415,7 @@ def assign_chains(nodes,edges,pending):
     return ordered,chains
 
 
-def add_display_metadata(graph):
+def add_display_metadata(graph,excluded=None):
     """Summarise review runs and bridge only short display gaps.
 
     Core validated/pending edges are not changed.  The extra bridges make a
@@ -435,7 +443,8 @@ def add_display_metadata(graph):
             union(a,b);degree[a]+=1;degree[b]+=1
     span=max(n['pixel_x'] for n in nodes.values())-min(n['pixel_x'] for n in nodes.values())
     limit=max(12.,min(120.,span*.08));bridges=[]
-    while True:
+    allow_display_bridges=not (graph.get('automatic_preparation') or {}).get('visible_stroke_only')
+    while allow_display_bridges:
         components=defaultdict(list)
         for key in nodes:components[root(key)].append(key)
         if len(components)<=1:break
@@ -458,6 +467,7 @@ def add_display_metadata(graph):
                 for aid,bid in pairs:
                         an,bn=nodes[aid],nodes[bid];distance=math.hypot(an['pixel_x']-bn['pixel_x'],an['pixel_y']-bn['pixel_y'])
                         if distance>limit and not aligned:continue
+                        if crosses_exclusion(excluded,(an['pixel_x'],an['pixel_y']),(bn['pixel_x'],bn['pixel_y'])):continue
                         value=(0 if aligned else 1,horizontal_gap if aligned else distance,distance,aid,bid)
                         if best is None or value<best:best=value
         if best is None:break
@@ -525,6 +535,10 @@ def run(config,base,out,calibration):
         sources,region,boundary,cal,roi,info=prepare_pdf(config,base,image,options);ink=None
     else:
         sources,region,boundary,cal,roi,info,ink=prepare_generic(config,base,image,options,calibration(config))
+    path=config.get('auto_annotation_exclusion_mask')
+    excluded=load_exclusion(locate(base,path)) if path else None
+    if excluded is not None and excluded.shape!=region.shape:
+        raise ValueError('注释排除区域与剖面图的尺寸不一致。')
     step=float(config.get('step_px',1))
     if not math.isfinite(step) or step<=0:raise ValueError('step_px must be positive.')
     if not sources and not step.is_integer():raise ValueError('Raster step_px must be an integer.')
@@ -573,10 +587,11 @@ def run(config,base,out,calibration):
         accepted=0
         for intersection,hit in enumerate(sorted(unique.values(),key=lambda h:h['pixel_y']),1):
             p=[hit['pixel_x'],hit['pixel_y']]
-            valid=point_is_interface(region,p,options,hit.get('normal')) and bool(sample_region(boundary,[p])[0])
+            occluded=excluded is not None and bool(sample_region(excluded,[p])[0])
+            valid=not occluded and point_is_interface(region,p,options,hit.get('normal')) and bool(sample_region(boundary,[p])[0])
             row={k:v for k,v in hit.items() if k not in ('normal','preferred','kind')}
             row.update(trace_id=trace,intersection_id=intersection,point_kind=hit['kind'],
-                       status='valid_interface' if valid else 'rejected_no_region_transition',**physical(p,cal))
+                       status='excluded_annotation' if occluded else 'valid_interface' if valid else 'rejected_no_region_transition',**physical(p,cal))
             if valid:
                 key=(round(p[0],7),round(p[1],7))
                 if key not in node_lookup:
@@ -595,7 +610,7 @@ def run(config,base,out,calibration):
                         'frame_guard':in_frame_guard,'adjusted_visible_tip':adjusted_tip})
     if len(nodes)<2:raise ValueError('Fewer than two valid interface points; check target boundaries and sediment mask.')
     options['maximum_trace_gap_px']=max(options['maximum_trace_gap_px'],step*1.1)
-    edges,attempts,pending=nearest_connections(nodes,region,boundary,options)
+    edges,attempts,pending=nearest_connections(nodes,region,boundary,options,excluded)
     nodes,chains=assign_chains(nodes,edges,pending)
     pending_ids={p[key] for p in pending for key in ('from_node','to_node')}
     for node in nodes:node['review_reasons']=['connection_unconfirmed'] if node['node_id'] in pending_ids else []
@@ -621,7 +636,7 @@ def run(config,base,out,calibration):
            'review_reason_labels':REVIEW_REASONS,
            'validation':options,'name':config.get('name','沉积底界'),'restoration_stage':config.get('restoration_stage',''),
            'automatic_preparation':config.get('auto_report'),'image_provenance':config.get('image_provenance',{})}
-    add_display_metadata(graph)
+    add_display_metadata(graph,excluded)
     table(out/'all_intersections.csv',all_rows,['trace_id','intersection_id','status','node_id','pixel_x','pixel_y'])
     table(out/'trace_summary.csv',summary,['trace_id','pixel_x','candidate_intersection_count','valid_intersection_count'])
     table(out/'bottom_points.csv',nodes,['node_id','polyline_id','point_id','pixel_x','pixel_y','distance_km','depth_km','point_kind','needs_review'])

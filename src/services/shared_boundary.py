@@ -61,6 +61,7 @@ def detect(rgb,fill,excluded,roi,paths):
         for u,v in zip(points[:-1],points[1:]):
             samples=np.asarray(u)+np.linspace(0,1,max(2,math.ceil(math.dist(u,v)*2)+1))[:,None]*(np.asarray(v)-u)
             xy=np.rint(samples).astype(int)
+            if excluded[xy[:,1],xy[:,0]].any():valid=False;break
             if any(not ink[max(0,y-1):min(h,y+2),max(0,c-1):min(w,c+2)].any() for c,y in xy):valid=False;break
         if valid:routes.append(dict(id=f'auto_shared_{len(routes)+1:03d}',points_px=points,
             evidence='two visible tapering sediment tips and continuous neutral source stroke; geological relation requires review',method='observed_pinchout_trace'))

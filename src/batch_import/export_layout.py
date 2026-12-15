@@ -1,9 +1,10 @@
 """Short, evidence-based download paths; extraction storage stays untouched."""
 from pathlib import Path, PurePosixPath
 import copy,csv,io,json,math,re,unicodedata
+from engine.geologic_stage import translate_stage
+from engine.cukur_source import REFERENCE_SHA as CUKUR_SHA, RESTORATION_COPIES
 
 LAYOUT_VERSION='author-profile-period-v3-english'
-CUKUR_SHA='c760621338f15a97fd126063eb697c6be2c5c41028f8ecd921b43db0740d61fc'
 # Publication date and first author checked on this PDF's first page (2015-12).
 VERIFIED_PAPERS={'129c7b95e70fa6d8b711630bea13f768df4a8d7cb3a422c428307df2f62e0ef4':'Li2015'}
 CUKUR_PERIODS={
@@ -23,7 +24,7 @@ PERIOD_PREFIXES={'end':'End','before':'Before','after':'After'}
 def verified_stages(pdf_sha,figure,boxes):
     """One checked six-panel column, identified by exact PDF and figure."""
     titles=CUKUR_PERIODS.get(figure)
-    if pdf_sha!=CUKUR_SHA or not titles or len(boxes)!=6:return {}
+    if pdf_sha not in RESTORATION_COPIES or not titles or len(boxes)!=6:return {}
     if any(not isinstance(b,(list,tuple)) or len(b)!=4 or any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in b) or b[2]<=b[0] or b[3]<=b[1] for b in boxes):return {}
     overlap=min(b[2] for b in boxes)-max(b[0] for b in boxes)
     if overlap<min(b[2]-b[0] for b in boxes)*.6:return {}
@@ -64,6 +65,8 @@ def paper_name(identity,fallback=''):
 
 def period_title(value):
     raw=str(value or '').strip()
+    translated=translate_stage(raw)
+    if translated:return translated
     if not raw or re.search('uncertain|unknown|待核对',raw,re.I):return ''
     raw=re.sub(r'^[a-f][\s.)]+(?=[A-Za-z])','',raw,flags=re.I)
     if re.fullmatch(r'present(?:[-_ ]day)?|now|modern|现今|现代',raw,re.I):return 'Present'
@@ -126,9 +129,11 @@ class ExportLayout:
         # Original figures were visually checked. Use panel order only when all
         # six fingerprint-matched panels and distinct crop positions are present.
         for figure in CUKUR_PERIODS:
-            group=[s for s in self.sections.values() if s['figure']==figure and s['provenance'].get('source_pdf_sha256')==CUKUR_SHA]
+            group=[s for s in self.sections.values() if s['figure']==figure and s['provenance'].get('source_pdf_sha256') in RESTORATION_COPIES]
+            hashes={s['provenance']['source_pdf_sha256'] for s in group}
+            if len(hashes)!=1:continue
             positions=[s['provenance'].get('panel_crop_in_figure_px',[]) for s in group]
-            for index,decision in verified_stages(CUKUR_SHA,figure,positions).items():
+            for index,decision in verified_stages(hashes.pop(),figure,positions).items():
                 item=group[index];manual=item['config'].get('export_metadata',{}).get('source_stage_evidence') or {}
                 if manual.get('method')=='user_reviewed' and manual.get('confirmed') is True:continue
                 item.update(period=decision['period_title'],period_basis=decision['method'],source_stage_evidence=decision)

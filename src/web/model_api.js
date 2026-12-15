@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   let token = '', providers = [], working = false, canRemember = false;
-  const buttons = ['saveSettings', 'testConnection', 'clearSettings', 'sendTrial'];
+  const buttons = ['saveSettings', 'testConnection', 'clearSettings'];
   function notice(label, detail = '', error = false) {
     $('connectionLabel').textContent = label; $('connectionDetail').textContent = detail;
     $('connectionBox').className = 'status-box' + (error ? ' error' : '');
@@ -33,7 +33,7 @@
         '密钥保留在本次服务内存中。留空可沿用；重启服务后需重新输入。' : '尚未保存密钥。';
   }
   function showConnection(s) {
-    const labels = {unconfigured: '模型 API 未配置', untested: '配置已保存 · 尚未测试', ok: '最近调用成功', error: '最近调用未成功'};
+    const labels = {unconfigured: '模型 API 未配置', untested: '配置已保存 · 尚未测试', ok: '连接测试成功', error: '连接测试失败'};
     notice(labels[s.connection.state] || '状态待确认', s.load_warning || s.connection.message, s.connection.state === 'error');
     showKeyStatus(s);
   }
@@ -59,21 +59,6 @@
     try { await fn(); } catch (error) { notice('操作未完成', error.message, true); }
     finally { busy(false); }
   }
-  function showResult(result) {
-    $('trialOutput').textContent = result.answer;
-    $('usage').textContent = '返回模型：' + result.model + ' · 用时 ' + (result.elapsed_ms / 1000).toFixed(2) + ' 秒' +
-      (Object.keys(result.usage).length ? ' · Token 记录 ' + JSON.stringify(result.usage) : '');
-    showConnection(result.settings);
-  }
-  function encode(file) {
-    if (!file) return Promise.resolve(null);
-    if (file.size > 10_000_000) return Promise.reject(Error('试用图片不能超过 10MB。'));
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader(); reader.onerror = () => reject(Error('图片读取失败。'));
-      reader.onload = () => resolve({name: file.name, data: String(reader.result).split(',')[1]});
-      reader.readAsDataURL(file);
-    });
-  }
   $('settingsForm').addEventListener('submit', event => {
     event.preventDefault(); action('正在保存配置…', save);
   });
@@ -85,18 +70,12 @@
   });
   $('testConnection').addEventListener('click', () => action('正在测试连接…', async () => {
     await save(); notice('正在发送短文本测试…');
-    showResult(await api('/api/model/test', {}));
-  }));
-  $('sendTrial').addEventListener('click', () => action('正在准备图文试用…', async () => {
-    const prompt = $('trialPrompt').value.trim();
-    if (!prompt) throw Error('请先填写试用问题。');
-    const image = await encode($('trialImage').files[0]);
-    await save(); notice('模型正在处理试用问题…', '本次只发送此处填写的文字和选择的图片。');
-    showResult(await api('/api/model/message', {prompt, image}));
+    const result = await api('/api/model/test', {});
+    showConnection(result.settings);
+    $('connectionDetail').textContent = '返回模型 ' + result.model + ' · 用时 ' + (result.elapsed_ms / 1000).toFixed(2) + ' 秒';
   }));
   $('clearSettings').addEventListener('click', () => action('正在清除密钥…', async () => {
     const s = await api('/api/model/clear', {}); apply(s);
-    $('trialOutput').textContent = '已断开连接。'; $('usage').textContent = '';
   }));
   async function init() {
     busy(true);

@@ -1,6 +1,8 @@
 """Offline bulk ingestion / queue / recovery tests. No model API calls."""
 from pathlib import Path
 import base64,importlib.util,io,json,sys,tempfile,threading,time,types,unittest,zipfile
+from unittest.mock import patch
+from uuid import uuid4
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
 from PIL import Image
 from batch_import.manager import BatchManager,CHUNK,MAX_FILE
@@ -28,6 +30,7 @@ class FakeState:
             job={'id':ident,'out':out,'status':'done','message':'已生成候选'};self.jobs[ident]=job;return job
         finally:self.active-=1
     def public(self,job):return {'section_count':1,'success_count':1}
+    def run_pdf(self,pdf,directory,name,ident):return self.run_paths(None,pdf,directory,name,'auto-pdf',ident)
 def add(manager,files,mode='auto-paper'):
     b=manager.create({'files':[{'relative_path':name,'size':len(raw)} for name,raw in files],'mode':mode})
     for a,(_,raw) in zip(b['files'],files):
@@ -115,6 +118,55 @@ class BulkTests(unittest.TestCase):
                 self.assertEqual(again['status'],'done');self.assertEqual(again['attempt'],2);self.assertNotEqual(again['job_id'],original_job)
                 self.assertEqual((original/'same.csv').read_bytes(),before);self.assertNotEqual(state.jobs[again['job_id']]['out'],original)
             finally:m.close()
+    def test_bulk_rerun_is_independent_reuses_assets_and_deduplicates_after_restart(self):
+        with temporary() as tmp:
+            manager=BatchManager(FakeState(tmp))
+            try:
+                initial=add(manager,[('p.pdf',PDF),('first.png',png()),('second.png',png()),('third.png',png())]);parent=initial['id']
+                manager.start(parent);done=wait_done(manager,parent);ids=[row['id'] for row in done['tasks'][:2]]
+                with manager.cv:
+                    source=manager.batches[parent];source['status']='paused';source['tasks'][2]['status']='queued';manager._save(source)
+                manifest=manager._folder(parent)/'manifest.json';before=manifest.read_bytes();request=dict(task_ids=ids,request_id=str(uuid4()),confirmed=True)
+                result=manager.rerun_batch(parent,request);fresh=wait_done(manager,result['id']);self.assertEqual(fresh['counts']['done'],2)
+                self.assertEqual(fresh['rerun_of'],parent);self.assertEqual(len(fresh['files']),3)
+                self.assertEqual([t['id'] for t in fresh['tasks']],ids);self.assertNotEqual(fresh['tasks'][0]['job_id'],done['tasks'][0]['job_id'])
+                self.assertEqual(manifest.read_bytes(),before);child=manager.batches[result['id']]
+                for asset in child['assets']:self.assertTrue(manager._path(child,asset).samefile(manager._path(source,manager._asset(source,asset['id']))))
+                self.assertTrue((manager.state.jobs[done['tasks'][0]['job_id']]['out']/'same.csv').is_file())
+                restored=BatchManager(FakeState(tmp),worker=False);self.assertEqual(restored.rerun_batch(parent,request),result);self.assertEqual(len(restored.batches),2)
+            finally:manager.close()
+
+    def test_bulk_rerun_invalid_requests_and_failed_link_do_not_publish_a_partial_batch(self):
+        with temporary() as tmp:
+            manager=BatchManager(FakeState(tmp),worker=False);initial=add(manager,[('a.pdf',PDF),('b.pdf',PDF)],'auto-pdf');parent=initial['id']
+            manager.start(parent);source=manager.batches[parent];tasks=source['tasks'];tasks[0]['status']='partial';tasks[1]['status']='running'
+            request=dict(task_ids=[tasks[0]['id']],request_id=str(uuid4()),confirmed=True)
+            with self.assertRaises(ValueError):manager.rerun_batch(parent,request)
+            source['status']='paused';tasks[1]['status']='queued'
+            for update in [dict(task_ids=[]),dict(task_ids=['missing']),dict(task_ids=[t['id'] for t in tasks]),dict(confirmed=False),dict(request_id='-'*36),dict(task_ids=request['task_ids']*2)]:
+                with self.assertRaises(ValueError):manager.rerun_batch(parent,dict(request,**update))
+            with patch('batch_import.manager.shutil.disk_usage',return_value=types.SimpleNamespace(free=1)),self.assertRaisesRegex(ValueError,'空间'):manager.rerun_batch(parent,request)
+            with patch('batch_import.manager.os.link',side_effect=OSError('no links')),self.assertRaisesRegex(ValueError,'硬链接'):manager.rerun_batch(parent,request)
+            self.assertEqual(list(manager.root.iterdir()),[manager._folder(parent)]);self.assertEqual(len(manager.batches),1)
+            child=manager.rerun_batch(parent,request);self.assertEqual(manager.batches[child['id']]['tasks'][0]['mode'],'auto-pdf')
+    def test_bulk_rerun_pauses_before_next_paper_when_disk_low(self):
+        with temporary() as tmp:
+            state=FakeState(tmp);manager=BatchManager(state,worker=False)
+            parent=add(manager,[('first.pdf',PDF),('second.pdf',PDF)],'auto-pdf')['id'];manager.start(parent)
+            source=manager.batches[parent];source['status']='done'
+            for task in source['tasks']:task['status']='done'
+            ids=[task['id'] for task in source['tasks']]
+            child=manager.rerun_batch(parent,dict(task_ids=ids,request_id=str(uuid4()),confirmed=True))['id']
+            worker=threading.Thread(target=manager._worker,daemon=True)
+            try:
+                with patch('batch_import.manager.shutil.disk_usage',side_effect=lambda _:types.SimpleNamespace(free=1 if state.calls else 2**30)):
+                    worker.start();deadline=time.monotonic()+5
+                    while manager.public(child)['status']!='paused' and time.monotonic()<deadline:time.sleep(.02)
+                    paused=manager.public(child);self.assertEqual(paused['status'],'paused');self.assertIn('512 MiB',paused['pause_reason'])
+                    self.assertEqual([row['attempt'] for row in paused['tasks']],[1,0]);self.assertEqual(len(state.calls),1)
+                    with self.assertRaisesRegex(ValueError,'空间'):manager.control(child,'resume',{})
+                manager.control(child,'resume',{});self.assertEqual(wait_done(manager,child)['counts']['done'],2)
+            finally:manager.close();worker.join(2)
     def test_pause_resume_and_restart_do_not_autorun(self):
         with temporary() as tmp:
             m=BatchManager(FakeState(tmp),worker=False);b=add(m,[('p.pdf',PDF),('fig.png',png())])

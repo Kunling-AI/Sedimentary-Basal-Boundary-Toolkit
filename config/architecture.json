@@ -45,6 +45,7 @@
         "batch",
         "model_api",
         "engine",
+        "source_evidence",
         "navigation",
         "paper_import"
       ],
@@ -55,7 +56,9 @@
       "paths": [
         "src/batch_import/"
       ],
-      "depends_on": [],
+      "depends_on": [
+        "source_evidence"
+      ],
       "responsibility": "上传、配对、持久化队列、暂停重试、汇总下载；通过传入 state 调用取点"
     },
     {
@@ -72,9 +75,19 @@
         "src/engine/"
       ],
       "depends_on": [
+        "source_evidence",
         "platform_support"
       ],
       "responsibility": "已验证的拆图、标定、交点、断层、连接及标准点表"
+    },
+    {
+      "id": "source_evidence",
+      "paths": [
+        "src/engine/cukur_source.py",
+        "src/engine/geologic_stage.py"
+      ],
+      "depends_on": [],
+      "responsibility": "供选图、时期解析和导出共用的论文证据与术语规则"
     },
     {
       "id": "navigation",
@@ -90,9 +103,10 @@
         "src/paper_import/"
       ],
       "depends_on": [
+        "source_evidence",
         "platform_support"
       ],
-      "responsibility": "仅PDF输入的图注检索、恢复剖面选图、页面渲染与裁图证据"
+      "responsibility": "仅PDF输入的图注检索、恢复剖面筛选、页面渲染与裁图证据"
     },
     {
       "id": "web",

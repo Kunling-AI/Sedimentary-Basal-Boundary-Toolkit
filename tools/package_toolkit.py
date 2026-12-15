@@ -6,9 +6,9 @@ PRIVATE_DIRS=frozenset(('runtime','.git','.codex','.venv','venv','tmp','__pycach
 PRIVATE_SUFFIXES=frozenset(('.pyc','.key','.pem','.dpapi','.db','.sqlite','.sqlite3'))
 def include(path):
     relative=path.relative_to(ROOT)
-    return (path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(ROOT.resolve()) and
-            not any(part.casefold() in PRIVATE_DIRS for part in relative.parts) and
-            path.suffix.casefold() not in PRIVATE_SUFFIXES and not path.name.casefold().startswith('.env'))
+    return (not any(part.casefold() in PRIVATE_DIRS for part in relative.parts) and
+            path.suffix.casefold() not in PRIVATE_SUFFIXES and not path.name.casefold().startswith('.env') and
+            path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(ROOT.resolve()))
 def package(output):
     output=Path(output).resolve()
     if output.is_relative_to(ROOT):raise ValueError('分享 ZIP 请保存在合集目录之外，避免把自身打包。')

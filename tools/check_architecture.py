@@ -13,9 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def owner(relative, policy):
-    matches = [layer["id"] for layer in policy["layers"]
-               if any(relative == p or (p.endswith("/") and relative.startswith(p))
-                      for p in layer["paths"])]
+    exact = [layer["id"] for layer in policy["layers"] if relative in layer["paths"]]
+    matches = exact or [layer["id"] for layer in policy["layers"]
+                        if any(path.endswith("/") and relative.startswith(path) for path in layer["paths"])]
     if len(matches) != 1:
         raise ValueError(f"Source needs exactly one layer: {relative} ({matches})")
     return matches[0]
@@ -55,7 +55,7 @@ def check(root=ROOT):
             module = module[:-9]
         modules[module] = layer
         layers[path] = (module, layer)
-        if layer == "engine" and path.name != "__init__.py":
+        if relative.startswith("src/engine/") and path.name != "__init__.py":
             modules[path.stem] = layer  # unchanged legacy sibling imports
     edges = []
     for path, (module, layer) in layers.items():

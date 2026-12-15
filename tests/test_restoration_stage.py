@@ -9,7 +9,7 @@ from services.restoration_stage import resolve_all,apply_rows
 
 class StageTests(unittest.TestCase):
     def test_direct_period_labels_panel_letters_and_legacy_formation_events(self):
-        for raw,expected in [('EARLY MIOCENE','early_miocene'),('B EARLY MIOCENE','early_miocene'),('D) Early Miocene and Late Miocene','early_miocene_and_late_miocene'),('Late Eocene – Early Oligocene','late_eocene_-_early_oligocene'),('现今','present'),('F PRESENT','present'),('Late Cretaceous','late_cretaceous'),('晚始新世-早渐新世','晚始新世-早渐新世'),('120 Ma','120_Ma'),('End Liulang Fm.','end_Liulang_Fm'),('Before Early Miocene','before_early_Miocene')]:
+        for raw,expected in [('EARLY MIOCENE','early_miocene'),('B EARLY MIOCENE','early_miocene'),('D) Early Miocene and Late Miocene','early_miocene_and_late_miocene'),('Late Eocene – Early Oligocene','late_eocene_-_early_oligocene'),('现今','present'),('F PRESENT','present'),('Late Cretaceous','late_cretaceous'),('晚始新世-早渐新世','Late Eocene - Early Oligocene'),('中 始 新 世 晚 期','Late part of the Middle Eocene'),('上 新 世 一 第 四 纪','Pliocene - Quaternary'),('梅山组沉积后','After deposition of the Meishan Formation'),('120 Ma','120_Ma'),('End Liulang Fm.','end_Liulang_Fm'),('Before Early Miocene','before_early_Miocene')]:
             self.assertEqual(point_table.stage(raw),expected,raw)
         for raw in ('D ARLY MIOCENE','EARLY MIOCENI','LATE EOCENE AND EAF','MB1','MB1 L. Cre.','12 km','300 ms','PRESEN','Rifting','10','stage_unknown'):
             self.assertEqual(point_table.stage(raw),'stage_uncertain',raw)

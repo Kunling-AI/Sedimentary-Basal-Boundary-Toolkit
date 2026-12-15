@@ -1,19 +1,59 @@
 {
-  "algorithm": "published-survey-origin-v2",
+  "algorithm": "published-survey-origin-v3",
   "section_id": "section_05",
   "source_pdf_sha256": "b2f35300798581765a1c633477a1b7641e7744c7b9b2b2e4389c99be7d2314f9",
   "status": "unresolved",
   "reason_codes": [
+    "source_map_registration_missing",
     "no_explicit_start_coordinate",
     "no_supported_location_map"
   ],
   "reasons": [
+    "已找到论文位置图，尚未建立测线图与经纬网或参考井位之间的配准；图上像素位置不能直接当作经纬度。",
     "未读取到可唯一匹配、且坐标基准明确的原文起点经纬度。",
     "未找到能自动配准并对应当前测线的位置图。"
   ],
   "profile_id": "Fig9",
   "profile_evidence": null,
   "record_id": null,
+  "paper_survey_location": {
+    "version": "caption-linked-survey-v3",
+    "source_pdf_sha256": "b2f35300798581765a1c633477a1b7641e7744c7b9b2b2e4389c99be7d2314f9",
+    "search_plan": {
+      "profile_figure": "Fig9",
+      "profile_id": "Fig9",
+      "profile_caption": "Fig. 9. Balanced cross-section revealing the tectonic inversion process in the Xihu Depression (location shown in Fig. 1b).",
+      "location_references": [
+        "Fig1b"
+      ],
+      "candidate_maps": [
+        {
+          "page": 2,
+          "figure": "Fig1b",
+          "priority": 0,
+          "caption": "Fig. 1. Location and structural subdivision of the ECSSB and the Xihu Depression. (a) Regional structural framework showing the tectonic units of the ECSSB and the location of the Xihu Depression. (b) Structural map illustrating the subdivision of tectonic units within the Xihu Depression and the distribution of inversion structures. The CSB is further divided into the JX, NB, and TT structural belts from north to south. The distribution of rigid basement blocks in the Xihu Depression is after Jiang et al. (2020). Locations of seismic profiles shown in Figs. 4–6are indicated. Abbreviations: WDB, Western Depression Belt; CUB, Central Uplift Belt; EDB, Eastern Depression Belt; DYIUB, Diaoyu Island Uplift Folded Belt."
+        }
+      ],
+      "endpoint_scope": "regional_map_endpoints",
+      "extent_match_required": false
+    },
+    "status": "unresolved",
+    "candidates": [
+      {
+        "page": 2,
+        "figure": "Fig1b",
+        "priority": 0,
+        "caption": "Fig. 1. Location and structural subdivision of the ECSSB and the Xihu Depression. (a) Regional structural framework showing the tectonic units of the ECSSB and the location of the Xihu Depression. (b) Structural map illustrating the subdivision of tectonic units within the Xihu Depression and the distribution of inversion structures. The CSB is further divided into the JX, NB, and TT structural belts from north to south. The distribution of rigid basement blocks in the Xihu Depression is after Jiang et al. (2020). Locations of seismic profiles shown in Figs. 4–6are indicated. Abbreviations: WDB, Western Depression Belt; CUB, Central Uplift Belt; EDB, Eastern Depression Belt; DYIUB, Diaoyu Island Uplift Folded Belt.",
+        "status": "label_missing",
+        "warnings": [],
+        "raster_map_count": 0,
+        "observed_path_count": 20
+      }
+    ],
+    "geographic_coordinates_inferred": false,
+    "extent_match_required": false,
+    "reason": "no_unique_label_and_path"
+  },
   "source_figure_id": "Fig9",
   "note": "自动查证已执行；找到有依据的坐标才填表，未确定时留空并记录原因。"
 }

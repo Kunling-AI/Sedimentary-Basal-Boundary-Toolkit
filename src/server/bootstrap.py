@@ -1,6 +1,7 @@
 """CLI argument parsing and local server lifecycle."""
 import argparse
 import errno
+import os
 import threading
 import webbrowser
 from pathlib import Path
@@ -26,6 +27,10 @@ def main():
         except OSError as error:
             if error.errno not in {errno.EADDRINUSE, errno.EACCES} or offset==9 or not args.auto_port:raise
     server.state=State(args.data_dir)
+    # An in-place local service reload can keep already-open review forms valid.
+    resumed_token=os.environ.pop('SEDIMENT_RELOAD_SESSION_TOKEN',None)
+    if resumed_token and len(resumed_token)==32 and all(c.isascii() and (c.isalnum() or c in '_-') for c in resumed_token):
+        server.state.token=resumed_token
     if args.open_browser:
         threading.Thread(target=webbrowser.open,args=(f'http://127.0.0.1:{server.server_port}',),daemon=True).start()
     print(f'http://127.0.0.1:{server.server_port}',flush=True)

@@ -12,7 +12,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
-from check_architecture import check, dependency_errors
+from check_architecture import check, dependency_errors, owner
 from services.state import State
 from toolkit_config import APP_BUILD, ENGINE_VERSION
 
@@ -25,6 +25,13 @@ class StructureTests(unittest.TestCase):
         result = check()
         self.assertTrue(result["passed"], result["issues"])
         self.assertGreater(result["import_edges"], 0)
+
+    def test_explicit_evidence_modules_do_not_expose_engine_dependencies(self):
+        policy = json.loads((ROOT / "config/architecture.json").read_text(encoding="utf-8"))
+        self.assertEqual(owner("src/engine/cukur_source.py", policy), "source_evidence")
+        self.assertEqual(owner("src/engine/run_agent.py", policy), "engine")
+        self.assertFalse(dependency_errors([("paper_import", "source_evidence", "fixture:1")], policy))
+        self.assertTrue(dependency_errors([("paper_import", "engine", "fixture:2")], policy))
 
     def test_policy_rejects_reverse_dependency_and_cycle(self):
         policy = {"layers": [{"id": "web", "depends_on": ["service"]},

@@ -16,26 +16,41 @@ assert s['metadata_evidence']['profile_id']['excluded_label']['value']=='F2'
 assert s['metadata_evidence']['profile_id']['independent_line_code'] is None
 assert len(rows)==len(g['nodes'])==1389
 assert [r['point_id'] for r in rows]==[f'p{i:04d}' for i in range(1,len(rows)+1)]
-for r,n in zip(rows,g['nodes']):
+ordered=sorted(g['nodes'],key=lambda n:(n['pixel_x'],n['pixel_y'],n['node_id']))
+assert all(a['pixel_x']<=b['pixel_x'] for a,b in zip(ordered,ordered[1:]))
+for r,n in zip(rows,ordered):
     assert n['node_id'] in r['notes'] and r['horizon_name']=='T80'
     assert r['longitude_deg_e'] is None and r['latitude_deg_n'] is None
     assert r['navigation_method']=='not_georeferenced'
     assert r['depth_method']=='direct_depth'
-# The horizontal ruler can be reliable even when OCR failed for depth.
+# A ruler supplies scale and the plot frame supplies the origin.
 pixel=copy.deepcopy(g);pixel['calibration']['physical_calibrated']=False
 mc=copy.deepcopy(m);mc['automatic_calibration']={'accepted_scale':{'scale_bar_px':[10,110],'scale_bar_km':10}}
 mc['preparation']['frame_px']=[100,0,1400,800]
 cs={'mode':'auto-raster','frame_px':[100,0,1400,800]}
 sp=pt.build_spec(cs,pixel,mc);rr=pt.rows_for(pixel,sp)
-assert sp['x_type']=='chainage_km' and all(r['depth_km'] is None and not r['depth_method'] for r in rr)
-assert rr[0]['chainage_km']==round((pixel['nodes'][0]['pixel_x']-100)*.1,8)
+assert sp['x_type']=='chainage_km' and sp['x_left_px']==100
+assert all(r['chainage_km'] is not None and r['depth_km'] is None for r in rr)
+offset_meta=copy.deepcopy(mc)
+offset_meta['automatic_calibration']['accepted_scale']['x_origin_px']=-200
+offset_meta['automatic_calibration']['accepted_scale']['source']='source_pdf_panel_distance_ticks'
+offset_config=dict(cs,image_provenance={'panel_crop_in_figure_px':[97,47,1400,800]})
+offset_spec=pt.build_spec(offset_config,pixel,offset_meta)
+assert offset_spec['x_left_px']==100
+assert pt.rows_for(pixel,offset_spec)[0]['chainage_km']==round((min(n['pixel_x'] for n in pixel['nodes'])-offset_spec['x_left_px'])*.1,8)
 # A reliable km depth axis is valid without a horizontal scale; chainage stays blank.
 depth_meta=copy.deepcopy(m);depth_meta['automatic_calibration']={'depth_unit_km_confirmed':True,'accepted_depth_ticks':[[30,0],[130,5]]}
 depth_cfg={'mode':'auto-raster','frame_px':[100,0,1400,800],'image_provenance':{'panel_crop_in_figure_px':[0,10,1500,810]}}
 sd=pt.build_spec(depth_cfg,pixel,depth_meta);dr=pt.rows_for(pixel,sd)
-assert sd['x_type']=='unscaled_pending_review' and abs(sd['depth_km_per_px']-.05)<1e-12 and abs(sd['depth_zero_px']-20)<1e-12
+assert sd['x_type']=='unscaled_pending_review' and abs(sd['depth_km_per_px']-.05)<1e-12 and abs(sd['depth_zero_px'])<1e-12
 assert all(r['chainage_km'] is None for r in dr)
 assert all(r['depth_km'] is not None and r['depth_method']=='direct_depth' for r in dr)
+legacy=copy.deepcopy(m)
+legacy['automatic_calibration']={'accepted_scale':{'scale_bar_px':[10,110],'scale_bar_km':10},
+    'accepted_depth_ticks':[[100,0],[200,2]],'depth_unit_km_confirmed':True,
+    'depth_calibration_method':'shared_figure_depth_axis_from_verified_ticks'}
+legacy_spec=pt.build_spec({'image_provenance':{'source_kind':'automatic_figure_split'}},g,legacy)
+assert all(r['depth_km'] is None and r['chainage_km'] is not None for r in pt.rows_for(g,legacy_spec))
 # Shared figure ticks can have slight row jitter after PDF rasterization.  This
 # real-world spacing pattern (35.5 px then 32.5 px for 2.5 km steps) must still
 # populate depth when the horizontal scale is absent.

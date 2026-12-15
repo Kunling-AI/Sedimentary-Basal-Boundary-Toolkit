@@ -22,7 +22,7 @@ for row in snapshot['copied_files']:
         else:
             assert source_map[row['path']]['status']=='adapted';adapted.append(row['path'])
 assert preserved+len(adapted)==10
-assert set(adapted)=={'src/engine/auto_paper.py','src/engine/centerline_geometry.py','src/engine/ocr_words.ps1','src/engine/point_table.py','src/engine/validated_bottom.py','src/engine/validated_review.html'}
+assert set(adapted)=={'src/engine/auto_paper.py','src/engine/centerline_geometry.py','src/engine/ocr_words.ps1','src/engine/point_table.py','src/engine/run_agent.py','src/engine/validated_bottom.py','src/engine/validated_review.html'}
 spec=importlib.util.spec_from_file_location('toolkit_pack',ROOT/'tools/package_toolkit.py')
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 assert not module.include(ROOT/'runtime/private/model_api.json')

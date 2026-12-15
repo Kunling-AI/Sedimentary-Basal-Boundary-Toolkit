@@ -312,16 +312,23 @@ class NavigationService:
         return file
 
     def starts_for_job(self,ident):
-        by_profile={}
+        return self.starts_for_jobs([ident]).get(ident,[])
+
+    def starts_for_jobs(self,idents):
+        requested={ident for ident in idents if ident}
+        if not requested:return {}
+        grouped={ident:{} for ident in requested}
         for record in self.store.listing(limit=None):
-            if record.get('job_id')!=ident:continue
+            ident=record.get('job_id')
+            if ident not in grouped:continue
+            by_profile=grouped[ident]
             key=(record['paper_id'],record['profile_id'],tuple(record.get('target_section_ids') or []))
             if key not in by_profile:
                 by_profile[key]={k:record[k] for k in ('paper_id','profile_id','longitude_deg_e','latitude_deg_n',
                     'coordinate_role','record_id','review_status','estimated_registration_error_m')}
-                by_profile[key]['target_section_ids']=record.get('target_section_ids',[])
+                by_profile[key]['target_section_ids']=list(record.get('target_section_ids') or [])
                 by_profile[key]['turn_count']=record.get('turn_count',0)
-        return list(by_profile.values())
+        return {ident:list(by_profile.values()) for ident,by_profile in grouped.items()}
 
     def for_job(self,ident):
         starts=self.starts_for_job(ident)

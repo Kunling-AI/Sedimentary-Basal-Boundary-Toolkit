@@ -1,10 +1,11 @@
 """Disk-backed uploads, conservative pairing and one extraction worker."""
 from __future__ import annotations
 from pathlib import Path,PurePosixPath
-import csv,hashlib,io,json,re,secrets,shutil,threading,time,zipfile
+import copy,csv,hashlib,io,json,os,re,secrets,shutil,threading,time,zipfile
 from PIL import Image
 from .pairing import make_tasks
 from .export_layout import ExportLayout,ExportRegistry,LAYOUT_VERSION
+from .job_progress import read_progress,status_snapshot
 CHUNK=4*1024*1024
 MAX_FILE=1024**3
 MAX_TOTAL=64*1024**3
@@ -12,6 +13,8 @@ MAX_INPUTS=2000
 MAX_ASSETS=5000
 KINDS={'.pdf':'pdf','.png':'image','.jpg':'image','.jpeg':'image','.tif':'image','.tiff':'image','.bmp':'image','.zip':'archive'}
 TERMINAL={'done','partial','failed','skipped'}
+RERUN_STATES={'done','partial','failed'}
+RERUN_RESERVE=512*1024**2
 def clean_relative(value):
     if not isinstance(value,str) or not value or len(value)>1000 or any(ord(c)<32 for c in value):
         raise ValueError('文件相对路径无效。')
@@ -54,21 +57,25 @@ class BatchManager:
             try:
                 b=json.loads(p.read_text(encoding='utf-8'));folder=self._folder(b['id'])
                 if p.parent.resolve()!=folder or b.get('schema')!='sediment-batch-v1':continue
-                changed=False
+                changed=False;had_interruption=False
                 for a in b['assets']:
                     path=(folder/a['path']).resolve()
                     if not path.is_relative_to(folder):raise ValueError()
                     if a['state']=='validating':a.update(state='failed',error='上次校验中断，请重新导入该文件。');changed=True
                 for t in b.get('tasks',[]):
-                    if t['status']=='running':t.update(status='failed',message='上次服务运行中断，可重试此项。');changed=True
+                    interrupted=t['status']=='running'
+                    if interrupted:t.update(status='failed',message='上次服务运行中断，可重试此项。');changed=True;had_interruption=True
                     if t.get('job_id'):
                         out=(folder/t['job_relative']/'results').resolve()
                         if not out.is_relative_to(folder):raise ValueError()
-                        job={'id':t['job_id'],'out':out,'status':'done' if (out/'batch.json').is_file() or (out/'run_metadata.json').is_file() else 'failed',
-                             'phase':'恢复的批次任务','message':t.get('message','')}
+                        recovered=read_progress(out.parent/'progress.json',t['status'],t.get('message',''))
+                        job={'id':t['job_id'],'out':out,'status':'done' if not interrupted and ((out/'batch.json').is_file() or (out/'run_metadata.json').is_file()) else 'failed',
+                             'phase':'恢复的批次任务','message':t.get('message',''),'progress':recovered}
+                        t['progress']=recovered
                         self.state.jobs[job['id']]=job
                 if any(t['status']=='queued' for t in b.get('tasks',[])):
                     b['status']='paused';changed=True
+                elif had_interruption:self._finish_status(b)
                 self.batches[b['id']]=b
                 if changed:self._save(b)
             except (ValueError,KeyError,TypeError,OSError):
@@ -81,9 +88,10 @@ class BatchManager:
         a=next((a for a in b['assets'] if a['id']==aid),None)
         if a is None:raise ValueError('上传文件不存在。')
         return a
-    def _path(self,b,a):
-        p=(self._folder(b['id'])/a['path']).resolve()
-        if not p.is_relative_to(self._folder(b['id'])):raise ValueError('文件地址无效。')
+    def _path(self,b,a,folder=None):
+        folder=self._folder(b['id']) if folder is None else folder
+        p=(folder/a['path']).resolve()
+        if not p.is_relative_to(folder):raise ValueError('文件地址无效。')
         return p
     def create(self,payload):
         files=payload.get('files')
@@ -108,30 +116,50 @@ class BatchManager:
            'launched':False,'mode':payload.get('mode','auto-paper') if payload.get('mode','auto-paper') in ('auto-pdf','auto-paper','auto-raster') else 'auto-paper','revision':0,'downloads':{}}
         with self.cv:self.batches[ident]=b;self._save(b)
         return self.public(ident)
-    def public(self,ident):
+    def public(self,ident,include_navigation=True):
         with self.cv:
-            b=self._get(ident);files=[]
-            for a in b['assets']:
-                path=self._path(b,a)
-                files.append({k:a.get(k) for k in ('id','relative_path','size','kind','state','error','last_modified')})
-                files[-1]['offset']=min(a['size'],path.stat().st_size) if path.is_file() else 0
-            rows=[dict(t) for t in b['tasks']]
-            for row in rows:
-                row.pop('job_relative',None)
-                row['has_result']=self.state.jobs.get(row.get('job_id'),{}).get('status')=='done'
-                summary=self.state.jobs.get(row.get('job_id'),{}).get('automatic_navigation_summary')
-                if summary:row['automatic_navigation_summary']=dict(summary)
-                nav=getattr(self.state,'navigation',None)
-                if nav and row.get('job_id'):row['survey_starts']=nav.starts_for_job(row['job_id'])
-                if row['status']=='running':row['message']=self.state.jobs.get(row.get('job_id'),{}).get('message',row['message'])
-            counts={s:sum(t['status']==s for t in rows) for s in ('ready','queued','running','done','partial','failed','skipped')}
-            return {k:b.get(k) for k in ('id','name','created_at','status','mode','launched')}|{
-                'files':files,'tasks':rows,'counts':counts,'task_count':len(rows),
-                'ready_files':sum(f['state']=='ready' for f in files),'file_count':len(files),
-                'failed_files':sum(f['state']=='failed' for f in files),
-                'selected_count':sum(t['selected'] for t in rows),
-                'unpaired_count':sum(not t.get('pdf_id') and t['mode']=='auto-paper' for t in rows),
-                'has_active':any(t['status'] in ('queued','running') for t in rows)}
+            source=self._get(ident)
+            b=copy.deepcopy({key:source.get(key) for key in ('id','name','created_at','status','mode','launched','assets','tasks','rerun_of','pause_reason')})
+        files=[];folder=self._folder(b['id'])
+        for a in b['assets']:
+            path=self._path(b,a,folder=folder)
+            files.append({k:a.get(k) for k in ('id','relative_path','size','kind','state','error','last_modified')})
+            if a['state']=='ready':offset=a['size']
+            elif a['state']=='uploading':
+                try:offset=min(a['size'],path.stat().st_size)
+                except FileNotFoundError:offset=0
+            else:offset=0
+            files[-1]['offset']=offset
+        rows=b['tasks'];nav=getattr(self.state,'navigation',None) if include_navigation else None
+        starts=nav.starts_for_jobs([row['job_id'] for row in rows if row.get('job_id')]) if nav and hasattr(nav,'starts_for_jobs') else None
+        for row in rows:
+            row.pop('job_relative',None)
+            state_lock=getattr(self.state,'lock',None)
+            if state_lock:
+                with state_lock:job=copy.deepcopy(self.state.jobs.get(row.get('job_id'),{}))
+            else:job=copy.deepcopy(self.state.jobs.get(row.get('job_id'),{}))
+            tracker=getattr(self.state,'progress_trackers',{}).get(row.get('job_id'))
+            if tracker and not include_navigation:progress=tracker.snapshot()
+            elif job and include_navigation and hasattr(self.state,'progress_for_job'):progress=self.state.progress_for_job(job)
+            else:progress=job.get('progress',row.get('progress'))
+            visible_status='paused' if row['status']=='queued' and b['status']=='paused' else row['status']
+            detail=(progress or {}).get('detail') if visible_status=='running' else row.get('message','')
+            row['progress']=status_snapshot(progress,visible_status,detail or row.get('message',''))
+            row['has_result']=job.get('status')=='done' and not row['progress']['active']
+            summary=job.get('automatic_navigation_summary')
+            if summary:row['automatic_navigation_summary']=dict(summary)
+            if nav and row.get('job_id'):row['survey_starts']=copy.deepcopy(starts.get(row['job_id'],[]) if starts is not None else nav.starts_for_job(row['job_id']))
+            if row['status']=='running':
+                row['message']=row['progress'].get('detail') or job.get('message',row['message'])
+        counts={s:sum(t['status']==s for t in rows) for s in ('ready','queued','running','done','partial','failed','skipped')}
+        return {k:b.get(k) for k in ('id','name','created_at','status','mode','launched','rerun_of','pause_reason')}|{
+            'files':files,'tasks':rows,'counts':counts,'task_count':len(rows),
+            'ready_files':sum(f['state']=='ready' for f in files),'file_count':len(files),
+            'failed_files':sum(f['state']=='failed' for f in files),
+            'selected_count':sum(t['selected'] for t in rows),
+            'unpaired_count':sum(not t.get('pdf_id') and t['mode']=='auto-paper' for t in rows),
+            'has_active':any(t['status'] in ('queued','running') for t in rows),
+            'lightweight':not include_navigation,'navigation_included':include_navigation}
     def listing(self):
         with self.cv:
             return [{k:b[k] for k in ('id','name','created_at','status')} for b in sorted(self.batches.values(),key=lambda x:x['id'],reverse=True)][:100]
@@ -209,7 +237,8 @@ class BatchManager:
             if any(a['state'] in ('uploading','validating') for a in b['assets']):raise ValueError('请先上传完整批次。')
             b['mode']=mode;b['tasks']=make_tasks(b['assets'],mode);b['status']='ready'
             if not b['tasks']:raise ValueError('本模式没有可处理的有效PDF。' if mode=='auto-pdf' else '没有可处理的有效图片；可改选仅论文PDF模式自动找图。')
-            self._save(b);return self.public(ident)
+            self._save(b)
+        return self.public(ident)
     def assign(self,ident,payload):
         with self.cv:
             b=self._get(ident)
@@ -231,7 +260,8 @@ class BatchManager:
             for t,pdf,selected in changes:
                 if pdf!=t['pdf_id']:t['pair_reason']='手动指定对应论文'
                 t.update(pdf_id=pdf,selected=selected)
-            self._save(b);return self.public(ident)
+            self._save(b)
+        return self.public(ident)
     def start(self,ident):
         with self.cv:
             b=self._get(ident)
@@ -241,23 +271,68 @@ class BatchManager:
             if any(t['mode']=='auto-paper' and not t['pdf_id'] for t in chosen):raise ValueError('选中的整图任务仍缺少对应 PDF，请先配对或取消勾选。')
             for t in b['tasks']:t['status']='queued' if t['selected'] else 'skipped'
             b.update(status='queued',launched=True);self._save(b);self.cv.notify_all()
-            return self.public(ident)
+        return self.public(ident)
+    def rerun_batch(self,ident,payload):
+        ids=payload.get('task_ids');key=payload.get('request_id')
+        if payload.get('confirmed') is not True or not isinstance(key,str) or not re.fullmatch(r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}',key):
+            raise ValueError('请在页面确认本次批量重新处理。')
+        if not isinstance(ids,list) or not 1<=len(ids)<=MAX_ASSETS or not all(isinstance(item,str) for item in ids) or len(ids)!=len(set(ids)):
+            raise ValueError('请选择不重复的已处理任务。')
+        wanted=set(ids)
+        with self.cv:
+            parent=self._get(ident)
+            existing=next((b for b in self.batches.values() if b.get('rerun_of')==ident and b.get('rerun_key')==key),None)
+            if existing:
+                if {t['id'] for t in existing['tasks']}!=wanted:raise ValueError('此请求已用于其他任务范围，请重新确认。')
+                return {'id':existing['id'],'count':len(wanted)}
+            if not parent['launched'] or parent['status'] not in ('done','partial','failed','paused') or any(t['status']=='running' for t in parent['tasks']):
+                raise ValueError('请先暂停原批次并等当前论文处理完，再批量重跑。')
+            tasks=[t for t in parent['tasks'] if t['id'] in wanted and t['status'] in RERUN_STATES]
+            if len(tasks)!=len(wanted):raise ValueError('任务状态已变化：只能重跑已完成、部分成功或失败的任务，请刷新。')
+            if shutil.disk_usage(self.root).free<RERUN_RESERVE:raise ValueError('剩余磁盘空间不足 512 MiB，未创建重跑批次。请先释放空间。')
+            needed={t[field] for t in tasks for field in ('pdf_id','image_id') if t.get(field)}
+            assets=[a.copy() for a in parent['assets'] if a['id'] in needed];sources=[]
+            if len(assets)!=len(needed):raise ValueError('缺少原批次输入文件记录，未创建批次。')
+            for asset in assets:
+                path=self._path(parent,asset)
+                if asset['state']!='ready' or not path.is_file() or path.stat().st_size!=asset['size']:
+                    raise ValueError('原始输入缺失或大小已变化：'+asset['relative_path'])
+                sources.append(path);asset['path']='assets/'+path.name
+            batch_id='b_'+time.strftime('%Y%m%d_%H%M%S')+'_'+secrets.token_hex(6)
+            folder=self._folder(batch_id);folder.mkdir()
+            batch=dict(schema=parent['schema'],id=batch_id,name='重跑 · '+parent['name'][:90],created_at=time.strftime('%Y-%m-%d %H:%M:%S'),
+                       status='queued',mode=parent['mode'],assets=assets,launched=True,revision=0,downloads={},rerun_of=ident,rerun_key=key,
+                       tasks=[{field:t.get(field) for field in ('id','image_id','pdf_id','mode','pair_reason')}|
+                              dict(status='queued',selected=True,attempt=0,job_id=None,message='等待按当前规则重新处理') for t in tasks])
+            try:
+                (folder/'assets').mkdir()
+                for path,asset in zip(sources,assets):os.link(path,folder/asset['path'])
+                self._save(batch)
+            except OSError as error:
+                shutil.rmtree(folder)
+                raise ValueError('未创建重跑批次。请确认磁盘支持硬链接、空间足够且原文件可读。') from error
+            self.batches[batch_id]=batch;self.cv.notify_all()
+        return {'id':batch_id,'count':len(tasks)}
+
     def control(self,ident,action,payload):
         with self.cv:
             b=self._get(ident)
             if not b['launched']:raise ValueError('请先开始批次处理。')
             if action=='pause':b['status']='paused'
             elif action=='resume':
+                if b.get('rerun_of') and shutil.disk_usage(self.root).free<RERUN_RESERVE:raise ValueError('剩余磁盘空间不足 512 MiB，暂不能继续重跑。')
+                b.pop('pause_reason',None)
                 b['status']='queued'
             elif action in ('retry','reprocess'):
                 ids=payload.get('task_ids')
                 if ids is not None and (not isinstance(ids,list) or any(not isinstance(x,str) for x in ids)):raise ValueError('重试任务列表无效。')
                 eligible=[t for t in b['tasks'] if t['status'] in (('done','failed','partial') if action=='reprocess' else ('failed','partial')) and (ids is None or t['id'] in ids)]
-                if not eligible:raise ValueError('没有可按新规则重算的已完成任务。' if action=='reprocess' else '没有可重试的失败或部分失败任务。')
-                for t in eligible:t.update(status='queued',message='等待重试',selected=True)
+                if not eligible:raise ValueError('没有可重新计算的任务。' if action=='reprocess' else '没有可重试的失败或部分失败任务。')
+                for t in eligible:t.update(status='queued',message='等待重试',selected=True,progress=status_snapshot(None,'queued','等待新尝试，保留上次结果。'))
                 b['status']='queued'
             else:raise ValueError('批次操作不存在。')
-            self._save(b);self.cv.notify_all();return self.public(ident)
+            self._save(b);self.cv.notify_all()
+        return self.public(ident,include_navigation=False)
     def _finish_status(self,b):
         if any(t['status'] in ('queued','running') for t in b['tasks']):
             if b['status']!='paused':b['status']='running'
@@ -276,7 +351,10 @@ class BatchManager:
                         if t:chosen=(b,t);break
                     if chosen is None:self.cv.wait()
                 if self.stopping:return
-                b,t=chosen;t['attempt']+=1;t.update(status='running',message='正在提取')
+                b,t=chosen
+                if b.get('rerun_of') and shutil.disk_usage(self.root).free<RERUN_RESERVE:
+                    b.update(status='paused',pause_reason='剩余空间不足 512 MiB，已在下一项开始前暂停。释放空间后可继续队列。');self._save(b);continue
+                t['attempt']+=1;t.update(status='running',message='正在提取')
                 t['job_id']=b['id']+'_'+t['id']+'_a'+str(t['attempt'])
                 t['job_relative']='tasks/'+t['id']+'/attempt_'+str(t['attempt'])
                 folder=self._folder(b['id']);directory=folder/t['job_relative']
@@ -297,8 +375,16 @@ class BatchManager:
                         if not public['success_count'] or public['success_count']<public['section_count'] or public.get('document_incomplete'):
                             t['status']='partial' if public['success_count'] else 'failed'
                             t['message']=public.get('failure_reason') or f"剖面成功 {public['success_count']} / {public['section_count']}；可查看结果并重试。"
+                    progress=public.get('progress',{})
+                    if t['status']=='done' and progress.get('status') in ('partial','failed'):
+                        t['status']=progress['status'];t['message']=progress.get('detail') or t['message']
+                    t['progress']=status_snapshot(progress,t['status'],t['message'])
             except Exception as error:
-                with self.cv:t.update(status='failed',message=str(error)[:1000])
+                with self.cv:
+                    t.update(status='failed',message=str(error)[:1000])
+                    job=self.state.jobs.get(t.get('job_id'),{})
+                    progress=self.state.progress_for_job(job) if job and hasattr(self.state,'progress_for_job') else job.get('progress')
+                    t['progress']=status_snapshot(progress,'failed',t['message'])
             finally:
                 with self.cv:self._finish_status(b);self._save(b);self.cv.notify_all()
     def package(self,ident,kind):
@@ -321,7 +407,7 @@ class BatchManager:
                 signature+='_'+hashlib.sha256(json.dumps(versions).encode()).hexdigest()[:12]
                 if signature in b.get('downloads',{}):
                     return {'url':f'/batch-results/{ident}/{signature}.zip','filename':b.get('download_names',{}).get(signature,'剖面结果.zip')}
-                snapshot=self.public(ident)
+            snapshot=self.public(ident)
             target=folder/'downloads'/(signature+'.zip');target.parent.mkdir(exist_ok=True)
             tmp=target.with_suffix('.tmp');count=0;registry=ExportRegistry();papers=set()
             with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as archive:

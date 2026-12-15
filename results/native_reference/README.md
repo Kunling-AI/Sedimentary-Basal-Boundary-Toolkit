@@ -1,5 +1,5 @@
-# 固定结果快照
+# Native Fig. 9e reference results
 
-此目录用于查看当前交付结果和作为回归样例，不作为新任务的输出目录。修改代码后要重跑，请使用examples/jobs/；新结果进入runtime/。
+This snapshot supports inspection and regression checks. Use the [example jobs](../../examples/jobs/) to generate new results under `runtime/`.
 
-JSON中的原始绝对路径保留作来源记录。实际CSV文件名以各面板的point_table_export.json为准；graph.json保存点、连接、待确认连接与标定。网页导出人工修改后的结果才会保存改动。
+The point table export metadata identifies the CSV file. The graph data records points, connections, unresolved links and calibration. Historical absolute paths in the metadata record provenance. Export edited results from the review interface to retain corrections.

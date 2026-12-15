@@ -10,6 +10,7 @@ from pathlib import Path
 import copy,json,math
 import numpy as np
 from .review_confidence import evidence,local_support
+from engine.annotation_geometry import crosses_exclusion,load_exclusion
 
 VERSION='source-stroke-connections-v1'
 GUARDED={'point_moved','frame_contact','edge_frame_ink_suspect','edge_contact_occluded',
@@ -35,7 +36,7 @@ def _ordered(nodes,path):
     return sorted(result,key=lambda item:(item[0],item[1]['node_id']))
 
 
-def reconnect(graph,assets,sources,*,manual_review=False):
+def reconnect(graph,assets,sources,*,manual_review=False,excluded=None):
     """Update a working graph's links only, retaining IDs, positions and order."""
     previous=graph.get('connection_repair',{})
     if not manual_review and previous.get('algorithm')==VERSION:return graph
@@ -71,6 +72,7 @@ def reconnect(graph,assets,sources,*,manual_review=False):
         if any(n.get('manual_modified') or n.get('boundary_relation') or GUARDED.intersection(n.get('review_reasons',[])) for n in (a,b)):continue
         summary['checked_count']+=1
         start=np.array([a['pixel_x'],a['pixel_y']]);scores=[]
+        if crosses_exclusion(excluded,start,start+delta):continue
         for q in start+np.linspace(0,1,max(3,math.ceil(distance/.5)+1))[:,None]*delta:
             ok,detail=local_support(q,delta,assets,background,stroke_half_width=1.25)
             if not ok:break
@@ -100,4 +102,6 @@ def assess(source,graph,*,manual_review=False):
     try:
         if path.is_file():sources=json.loads(path.read_text(encoding='utf-8'))['boundaries']
     except (OSError,ValueError,KeyError):pass
-    return reconnect(result,evidence(source),sources,manual_review=manual_review)
+    mask=Path(source)/'auto_annotation_exclusion_mask.png'
+    return reconnect(result,evidence(source),sources,manual_review=manual_review,
+                     excluded=load_exclusion(mask) if mask.is_file() else None)

@@ -1,5 +1,5 @@
-# 可运行示例
+# Example jobs
 
-jobs/提供整图自动、单图自动和原生Fig9e三个配置。所有输入都以项目内相对路径引用，输出写到runtime/，不会覆盖固定结果。
+The [job configurations](jobs/) cover a full figure, a single raster section and the native Fig. 9e example. Inputs use relative paths. New outputs go to `runtime/` so the reference results remain available for comparison.
 
-inputs/paper.pdf、whole_figure.jpg和native_fig9e.jpg是用户在本对话提供的资料副本；paper_pages/是此前渲染的证据页。native-demo.js是预生成前端演示数据，不是算法源码。
+The inputs directory holds the paper and figures. The rendered pages provide source evidence. The web demo uses precomputed data from `native-demo.js`.

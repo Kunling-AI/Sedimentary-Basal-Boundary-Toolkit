@@ -3,13 +3,24 @@ import re
 import statistics
 import unicodedata
 
-CAPTION=re.compile(r'^(?:Fig(?:ure)?\.?\s*|图\s*)(\d{1,3})([a-z]?)(?:[.．:：\s(（]|(?=[\u4e00-\u9fff])|$)',re.I)
-RESTORED=re.compile(r'\b(?:balanc(?:ed|ing)|restor(?:ed|ation|ing)|palinspastic|back[- ]stripp)\b|恢复|复原|平衡剖面',re.I)
+FIGURE_NUMBER=r'\d{1,3}(?:(?:\s*[-–—]\s*|\.)\d{1,3})*'
+FIGURE_REFERENCE=re.compile(r'(?:Fig(?:ure)?\.?\s*|图\s*)('+FIGURE_NUMBER+r')([a-z]?)',re.I)
+CAPTION=re.compile(r'^'+FIGURE_REFERENCE.pattern+r'(?:[.．:：\s(（]|(?=[\u4e00-\u9fff])|$)',re.I)
+RESTORED=re.compile(r'\b(?:balanc(?:ed|ing)|restor(?:ed|ation|ing)|palinspastic|back[- ]?stripp(?:ed|ing))\b|恢复|复原|平衡剖面|回剥',re.I)
 SECTION=re.compile(r'cross[-–— ]?section|sectional|profiles?|transects?|剖面|断面',re.I)
+SEISMIC_SECTION=re.compile(
+    r'\b(?:seismic|mcs|sub[- ]?bottom)(?:\s+interpretation|\s+reflection|\s+line|\s+time)?\s+(?:profiles?|(?:cross[- ]?)?sections?)\b'
+    r'|地震(?:解释|反射|成像|测线|时间|深度){0,3}(?:剖面|断面)',re.I)
+GEOLOGICAL_SECTION=re.compile(
+    r'\b(?:geologic(?:al)?|structural|stratigraphic)\s+(?:profiles?|(?:cross[- ]?)?sections?)\b'
+    r'|(?:地质|构造|地层)(?:剖面|断面)',re.I)
+FLATTENED=re.compile(r'\bflatten(?:ed|ing)\b|拉平',re.I)
+TIME_DOMAIN=re.compile(r'\b(?:twtt?|two[- ]way\s+travel\s+time|time[- ]domain|time\s+(?:sections?|profiles?))\b|双程走时|时间域|时间剖面|走时剖面',re.I)
 DEPTH_MODEL=re.compile(r'\bdepth(?:[- ]converted)?\s+(?:seismic\s+)?models?\b',re.I)
 NAMED_LINE=re.compile(r'\b(?:seismic\s+)?lines?\s*(?:no\.?\s*)?\d+[a-z0-9_-]*\b',re.I)
 MAP=re.compile(r'location\s+map|structural\s+map|palaeogeograph|paleogeograph|地理图|位置图|构造图',re.I)
 SCHEMATIC=re.compile(r'schematic|conceptual|illustration|示意|概念',re.I)
+MODELED=re.compile(r'\b(?:numerical|analogue|analog|synthetic)\b|\bsimulat(?:ed|ion|ions)\b|数值模拟|物理模拟|模拟实验',re.I)
 
 
 def semantic_text(text):
@@ -17,8 +28,12 @@ def semantic_text(text):
     return re.sub(r'(?<=[\u3400-\u9fff])\s+(?=[\u3400-\u9fff])','',text)
 
 
+def figure_identifier(match):
+    return 'Fig'+re.sub(r'\s+','',match[1]).replace('–','-').replace('—','-')+match[2]
+
+
 def classify(caption):
-    text=semantic_text(caption)
+    text=re.sub(r'\bprofifile(s?)\b',r'profile\1',semantic_text(caption),flags=re.I)
     compact=re.sub(r'[^a-z0-9\u3400-\u9fff]','',text.lower())
     hits=[m for m in RESTORED.finditer(text) if not re.search(r'not\s+$|未$|未经$|不$',text[max(0,m.start()-8):m.start()],re.I)]
     glued=bool(re.search(r'balanced(?:cross)?section|restored(?:cross)?section|(?:cross)?sectionrestor',compact))
@@ -27,29 +42,81 @@ def classify(caption):
     section_expression=bool(SECTION.search(text)) or 'crosssection' in compact or 'balancedsection' in compact
     restored_depth_model_line=bool(restore and DEPTH_MODEL.search(text) and NAMED_LINE.search(text))
     section=section_expression or restored_depth_model_line
-    heading=CAPTION.sub('',text,count=1)
+    flattened=section_expression and bool(FLATTENED.search(text))
+    time_domain=section_expression and bool(TIME_DOMAIN.search(text))
+    seismic_section=bool(SEISMIC_SECTION.search(text))
+    geological_section=bool(GEOLOGICAL_SECTION.search(text))
+    body=CAPTION.sub('',text,count=1)
+    heading=body
     heading=re.split(r'\bFig(?:ure)?\.?\s*\d+',heading,maxsplit=1,flags=re.I)[0]
     heading=re.split(r'(?<=[a-z])\.(?=[A-Z])|[。!?]|\.\s+',heading,maxsplit=1)[0]
+    heading=re.split(r'\b(?:see|refer to)\b|位置见',heading,maxsplit=1,flags=re.I)[0]
     title=re.sub(r'[^a-z0-9\u3400-\u9fff]','',heading.lower())
-    target_title=bool(re.search(r'crosssection|balancedsection|恢复剖面|剖面恢复|平衡剖面',title))
-    map_title=bool(re.search(r'locationmap|structuralmap|structuralunits|welllocations|seismiclinelocations|distributionofseismic|位置图|构造单元|区域位置|分布图',title))
+    target_title=(bool(re.search(r'crosssection|balancedsection|恢复剖面|剖面恢复|平衡剖面',title))
+                  or bool(SEISMIC_SECTION.search(heading) or GEOLOGICAL_SECTION.search(heading)))
+    map_title=bool(re.search(
+        r'locationmap|structuralmap|bathymetrymap|isopachmap|thicknessmap|pala?eogeograph|structuralunits'
+        r'|welllocations|seismic(?:line|profile|section)s?locations?|distributionofseismic|位置图|构造单元|区域位置|分布图',
+        title))
     map_title=map_title or (bool(re.search(r'侵蚀厚度|剥蚀厚度|erosionthickness',title)) and not target_title and not re.search(r'crosssection|balancedsection|恢复剖面|剖面恢复|平衡剖面',title))
-    map_only=(bool(MAP.search(text)) or map_title) and not target_title
+    map_only=map_title or (bool(MAP.search(text)) and not target_title)
     schematic=bool(SCHEMATIC.search(text)) or bool(re.search(r'slipmode|restorationmethod',title))
-    selected=restore and section and not map_only and not schematic
-    if selected:
+    modeled=bool(MODELED.search(text))
+    clauses=re.split(r'\([a-z]\)|\b[a-z]\)|[;；。!?]|\.\s+(?=[A-Z(])',body,flags=re.I)
+    observed_clause=any(
+        (SEISMIC_SECTION.search(clause) or GEOLOGICAL_SECTION.search(clause)
+         or (RESTORED.search(clause) and SECTION.search(clause)))
+        and not (SCHEMATIC.search(clause) or MODELED.search(clause) or MAP.search(clause))
+        and not re.search(r'\b(?:used|locations?|methods?|procedures?)\b|位置|方法',clause,re.I)
+        for clause in clauses)
+    labeled_panels=bool(re.search(r'\([a-z]\)|\b[a-z]\)',body,re.I))
+    mixed_section=bool((schematic or modeled or map_only) and observed_clause
+                       and (not map_title or target_title or labeled_panels))
+    map_only=map_only and not mixed_section
+    selected=(restore and section or flattened or time_domain or seismic_section or geological_section) and not map_only and (not schematic and not modeled or mixed_section)
+    if map_only:
+        kind='location_or_map';reason='位置图、构造图或测线分布图，供核对测线位置。'
+    elif (schematic or modeled) and not mixed_section:
+        kind='other_figure';reason='方法、示意或概念图，不自动取点。'
+    elif restore and section:
         kind='restored_section'
         reason=('图注明确包含恢复、深度模型和编号测线，自动选为恢复剖面候选。' if restored_depth_model_line and not section_expression
                 else '图注明确包含恢复/平衡恢复及剖面含义，自动选为恢复剖面候选。')
-    elif map_only:kind='location_or_map';reason='位置或测线分布图；图注提到恢复研究不等于本图是恢复剖面。'
-    elif schematic:kind='other_figure';reason='方法、示意或概念图，不自动当作实际恢复剖面。'
-    elif section:kind='other_section';reason='包含剖面线索，但不是明确恢复剖面；保留候选供核对。'
-    else:kind='other_figure';reason='未发现明确恢复剖面语义，不自动取点。'
-    refs=re.findall(r'(?:Fig(?:ure)?\.?\s*|图\s*)(\d+[a-z]?)',text,re.I)
+    elif time_domain:
+        kind='interpreted_time_section';reason='图注明确为时间域剖面，时间单位及刻度需核对原图。'
+    elif flattened:
+        kind='flattened_section';reason='图注明确为层位拉平剖面，自动选为剖面候选。'
+    elif seismic_section:
+        kind='seismic_section';reason='图注包含地震剖面线索，自动选为剖面候选。'
+    elif geological_section:
+        kind='geological_section';reason='图注包含地质剖面线索，自动选为剖面候选。'
+    elif section:kind='other_section';reason='包含剖面线索，具体图件类型需核对。'
+    else:kind='other_figure';reason='图注未提供足够的目标剖面线索。'
+    if mixed_section:reason+='图注还包含地图、示意或模拟面板，须逐面板核对后取点。'
+    refs=[figure_identifier(match) for match in FIGURE_REFERENCE.finditer(text)]
     evidence=dict(restored=restore,section_expression=section_expression,
-                  restored_depth_model_line=restored_depth_model_line,map_only=map_only,schematic=schematic)
+                  restored_depth_model_line=restored_depth_model_line,flattened=flattened,time_domain=time_domain,
+                  seismic_section=seismic_section,geological_section=geological_section,map_only=map_only,schematic=schematic,
+                  modeled=modeled,mixed_section=mixed_section)
     return dict(selected=selected,figure_kind=kind,selection_reason=reason,selection_evidence=evidence,
-                referenced_figures=list(dict.fromkeys('Fig'+r for r in refs[1:])))
+                referenced_figures=list(dict.fromkeys(refs[1:] if CAPTION.match(text) else refs)))
+
+
+def restoration_decision(candidate):
+    """Keep the discovery gate separate from descriptive caption classification."""
+    if candidate['figure_kind'] != 'restored_section' or not candidate['selected']:
+        return False, '仅提取恢复剖面：图注未明确表明该图为恢复或平衡剖面。'
+    evidence = candidate['selection_evidence']
+    caption = semantic_text(candidate['caption'])
+    panels = re.split(r'(?:\([a-z]\)|\b[a-z]\))', caption, flags=re.I)[1:]
+    has_unrestored_panel = any(
+        (SEISMIC_SECTION.search(panel) or GEOLOGICAL_SECTION.search(panel) or FLATTENED.search(panel))
+        and not RESTORED.search(panel)
+        for panel in panels
+    )
+    if evidence.get('mixed_section') or has_unrestored_panel:
+        return False, '恢复剖面与其他类型面板混排，需先确认并裁出恢复面板。'
+    return True, candidate['selection_reason']
 
 
 def native_text_lines(page):
@@ -96,7 +163,7 @@ def find_captions(lines,page_width):
             parts.append(semantic_text(after['text']).strip());bottom=max(bottom,after['bottom'])
             if sum(map(len,parts))>2400:break
         caption=' '.join(parts)[:3000]
-        results.append(dict(figure_id='Fig'+match[1]+match[2],caption=caption,
+        results.append(dict(figure_id=figure_identifier(match),caption=caption,
                             caption_bbox_pt=[x0,top,x1,bottom],**classify(caption)))
     merged=[]
     for candidate in results:

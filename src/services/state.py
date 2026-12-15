@@ -10,6 +10,7 @@ import threading
 import time
 from toolkit_config import EXAMPLE_OUTPUT, AUTO_EXAMPLE_OUTPUT, PDF, IMAGE, FILES
 from batch_import.manager import BatchManager
+from batch_import.job_progress import JobProgress,status_snapshot
 from .results import read_json, point_table_file
 from .uploads import save_upload
 from .pdf_preview import preview_pdf
@@ -27,7 +28,7 @@ class State:
 
     def __init__(self,data_dir):
         self.data=Path(data_dir).resolve(); self.data.mkdir(parents=True,exist_ok=True)
-        self.token=secrets.token_urlsafe(24); self.jobs={}; self.lock=threading.Lock()
+        self.token=secrets.token_urlsafe(24); self.jobs={}; self.lock=threading.Lock();self.progress_trackers={};self.progress_stops={}
         self.models=ModelService(self.data/'private/model_api.json')
         self.model_api=self.models.settings
         self.model_lock=self.models.lock
@@ -50,6 +51,8 @@ class State:
 
     def public(self,job):
         data={k:v for k,v in job.items() if k!='out'}
+        data['progress']=self.progress_for_job(job)
+        if data['progress']['active']:data.update(status='running',message=data['progress']['detail'])
         report=job['out']/'automatic_navigation.json'
         if report.is_file():
             auto=read_json(report);data['automatic_navigation_summary']={k:auto.get(k,0) for k in ('located_count','approximate_count','unresolved_count')}
@@ -76,6 +79,56 @@ class State:
             table=point_table_file(job['out'])
             if table and (job['out']/table).is_file():data['files'].append(table)
         return data
+
+    def progress_for_job(self,job):
+        tracker=self.progress_trackers.get(job['id'])
+        if tracker:return tracker.snapshot()
+        status=job.get('progress',{}).get('status') or job['status']
+        path=job['out']/'batch.json'
+        if status=='done' and not job.get('progress') and path.is_file():
+            batch=read_json(path)
+            if not batch.get('success_count'):status='failed'
+            elif batch.get('success_count',0)<batch.get('section_count',0) or batch.get('document_incomplete'):status='partial'
+        return status_snapshot(job.get('progress'),status,job.get('message',''))
+
+    def progress_callback(self,job):
+        tracker=self.progress_trackers.get(job['id'])
+        def progress(event):
+            if tracker is None:return
+            snapshot=tracker.update(event)
+            with self.lock:
+                job['progress']=snapshot
+                if not (isinstance(event,dict) and (event.get('kind')=='heartbeat' or event.get('heartbeat') is True)):
+                    job.update(message=snapshot['detail'],phase=snapshot['stage_label'])
+        return progress
+
+    def start_progress(self,job,stage):
+        tracker=JobProgress(job['out'].parent/'progress.json',stage,job.get('message',''))
+        stop=threading.Event()
+        with self.lock:self.progress_trackers[job['id']]=tracker;self.progress_stops[job['id']]=stop;job['progress']=tracker.snapshot()
+        callback=self.progress_callback(job)
+        def heartbeat():
+            while not stop.wait(2):callback({'kind':'heartbeat'})
+        threading.Thread(target=heartbeat,daemon=True,name='job-progress-'+job['id'][-24:]).start()
+        return callback
+
+    def finish_progress(self,job,result):
+        stop=self.progress_stops.pop(job['id'],None)
+        if stop:stop.set()
+        tracker=self.progress_trackers.get(job['id'])
+        if tracker is None:return
+        outcome='done' if result.get('status')=='done' else 'failed';failed_count=0
+        path=job['out']/'batch.json'
+        if outcome=='done' and path.is_file():
+            batch=read_json(path);failed_count=max(0,batch.get('section_count',0)-batch.get('success_count',0))
+            if not batch.get('success_count'):outcome='failed'
+            elif failed_count or batch.get('document_incomplete'):outcome='partial'
+        if outcome=='done' and (job.get('organization_error') or job.get('automatic_navigation_error')):outcome='partial'
+        detail=result.get('message','')
+        if job.get('organization_error'):detail+=' 整理未完成：'+job['organization_error']
+        if job.get('automatic_navigation_error'):detail+=' 定位步骤未完成：'+job['automatic_navigation_error']
+        snapshot=tracker.finish(outcome,detail,failed_count)
+        with self.lock:job.update(result);job['progress']=snapshot
 
     def submit(self,payload):
         mode=payload.get('mode')
@@ -142,8 +195,7 @@ class State:
         directory.mkdir(parents=True,exist_ok=True)
         job={'id':ident,'status':'running','phase':'论文自动找图','message':'正在读取论文和检索图注。','out':directory/'results'}
         with self.lock:self.jobs[ident]=job
-        def progress(message):
-            with self.lock:job.update(message=message)
+        progress=self.start_progress(job,'discovery')
         try:
             batch=run_pdf_document(pdf,directory,name,progress)
             result=dict(status='done',phase='论文找图与候选提取完成 · 待核对',
@@ -154,6 +206,7 @@ class State:
         if result.get("status")=="done":self.locate_automatically(job)
         with self.lock:job.update(result)
         self.organize_profiles(job)
+        self.finish_progress(job,result)
         return job
 
     def upload(self, directory, key, item):
@@ -162,20 +215,20 @@ class State:
     def preview_pdf(self, payload):
         return preview_pdf(payload, self.data / "previews")
 
-    def model_request(self, payload, test=False):
-        return self.models.request(payload, test=test)
-
     def run(self, job, job_file, config):
+        progress=self.start_progress(job,'extraction')
         try:
-            result = execute(job_file, config, job["out"])
+            result = execute(job_file, config, job["out"],progress=progress)
         except Exception as error:
             result = dict(status="failed", phase="运行失败", message=str(error))
         if result.get("status")=="done":self.locate_automatically(job)
         with self.lock:
             job.update(result)
         self.organize_profiles(job)
+        self.finish_progress(job,result)
 
     def locate_automatically(self,job):
+        self.progress_callback(job)({'stage':'navigation','detail':'关联原文测线、方向和经纬网；定位依据不足时保留未确定。','indeterminate':True})
         with self.lock:job.update(phase='正在自动查证测线起点',message='关联原文测线、方向和经纬网；定位信息将随点表一同导出。')
         try:
             report=self.automatic_navigation.ensure(job)
@@ -185,12 +238,17 @@ class State:
 
     def organize_profiles(self,job):
         if job["status"]!="done":return
+        progress=self.progress_callback(job)
+        progress({'stage':'organizing','current':0,'total':2,'unit':'步骤','detail':'正在整理取点间距与已保存的核对设置。'})
         try:
             self.postprocessing.initialize_sampling_for_new_job(job['id'])
+            progress({'stage':'organizing','current':1,'total':2,'unit':'步骤','detail':'正在生成各剖面点表、原图对比和下载索引。'})
             self.profile_results.prepare(job["id"])
+            progress({'stage':'organizing','current':2,'total':2,'unit':'步骤','detail':'剖面点表与核对图已整理，正在完成任务记录。'})
         except Exception as error:
             with self.lock:job["organization_error"]=str(error)
 
     def close(self):
         """Stop queue scheduling when the HTTP process shuts down."""
         self.batches.close()
+        for stop in list(self.progress_stops.values()):stop.set()

@@ -11,7 +11,7 @@ from navigation.automatic import ALGORITHM,line_ids,explicit_route,section_direc
 from navigation.regional_estimate import regional_sketch_route,VERSION as REGIONAL_VERSION,QUALITY as REGIONAL_QUALITY,LEGACY_VERSION as REGIONAL_LEGACY_VERSION
 from .results import read_json
 from .survey_location import SurveyLocationService
-from navigation.survey_location import VERSION as SURVEY_VERSION
+from navigation.survey_location import VERSION as SURVEY_VERSION, caption as survey_caption
 from navigation.reference_selection import VERSION as REFERENCE_VERSION
 from navigation.regional_estimate import SUPERSEDED_VERSIONS
 from .joint_export import source_hash,matched_record,uncertain
@@ -29,6 +29,9 @@ REASONS={
  'map_line_path_ambiguous':'测线标签附近存在多条候选路径，无法唯一确定。',
  'readable_vector_survey_line_missing':'没有可独立追踪的矢量测线路径，栅格或遮挡线路暂不自动猜测。',
  'no_supported_location_map':'未找到能自动配准并对应当前测线的位置图。',
+ 'source_survey_path_ambiguous':'已找到论文位置图和测线标号，但邻近线路不能唯一对应；未把相邻测线的端点填入。',
+ 'raster_survey_label_unreadable':'已找到位图位置图并追踪候选线，但图内测线编号尚未可靠匹配。',
+ 'source_map_registration_missing':'已找到论文位置图，尚未建立测线图与经纬网或参考井位之间的配准；图上像素位置不能直接当作经纬度。',
  'no_explicit_start_coordinate':'未读取到可唯一匹配、且坐标基准明确的原文起点经纬度。',
  'conflicting_published_start_coordinates':'原文存在互相冲突的起点坐标。',
  'multiple_map_origins':'多张位置图给出了不同的候选起点。',
@@ -107,14 +110,11 @@ class AutomaticNavigationService:
             candidates=[c for c in read_json(out/'pdf_discovery.json').get('candidates',[]) if c.get('selected') and c.get('figure_id')==figure and (not page_number or c.get('page')==page_number)]
             if len(candidates)==1:caption=candidates[0].get('caption','');page_number=candidates[0].get('page')
         if not caption and figure:
-            # Only use the actual figure caption, not a body sentence merely referring to a figure.
-            number=re.search(r'\d+',figure)
-            if number:
-                pattern=re.compile(r'^\s*(?:Fig(?:ure)?\.?|图)\s*'+number[0]+r'\s*[.．:：]\s*(.+)$',re.I)
-                for page in pages:
-                    if page_number and page['page']!=page_number:continue
-                    for row in page['lines']:
-                        if pattern.match(row['text']):caption=row['text'];page_number=page['page'];break
+            matches = [(text, page['page']) for page in pages
+                       if (not page_number or page['page'] == page_number)
+                       and (text := survey_caption([page], figure))]
+            if len(matches) == 1:
+                caption, page_number = matches[0]
         ids=line_ids(caption);profile=identity.get('profile_id','')
         if len(ids)==1:profile=ids[0]
         elif uncertain(profile):profile=''
@@ -252,7 +252,13 @@ class AutomaticNavigationService:
                                         record['supersedes_record_ids']=ancestors
                                 overlay=self.overlay(path,found);record=self.state.navigation.store.add(record,overlay);records.insert(0,record)
                                 row.update(status='located',record_id=record['record_id'],method=found['method'],reference_page=found['page'],longitude_deg_e=start['longitude_deg_e'],latitude_deg_n=start['latitude_deg_n']);reasons=[]
-                            elif row['status']!='located':reasons+=['no_explicit_start_coordinate','no_supported_location_map']
+                            elif row['status']!='located':
+                                if survey and survey.get('candidates'):
+                                    candidates=survey['candidates']
+                                    if any(c.get('status')=='path_ambiguous' for c in candidates):reasons.append('source_survey_path_ambiguous')
+                                    elif any(c.get('raster_map_count') and c.get('status')=='label_missing' for c in candidates):reasons.append('raster_survey_label_unreadable')
+                                    reasons.append('source_map_registration_missing')
+                                reasons+=['no_explicit_start_coordinate','no_supported_location_map']
                 except Exception as exc:reasons=['automatic_step_error'];row['error']=type(exc).__name__+': '+str(exc)[:240]
                 active=next((r for r in records if r.get('record_id')==row.get('record_id')),None)
                 if row['status']=='located' and active and active.get('coordinate_quality')==REGIONAL_QUALITY:

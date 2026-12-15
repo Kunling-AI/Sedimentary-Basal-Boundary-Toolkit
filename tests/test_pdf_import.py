@@ -6,6 +6,9 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
 from paper_import.captions import classify,find_captions,infer_crop,native_frames,align_frame,open_frame_panels,native_text_lines
 from paper_import.discovery import discover,needs_local_ocr,orient_objects
+from paper_import.twt_figures import HSU_2021_SHA, HSU_FIG4, HSU_FIGURE_SIZE, ZHU_2019_SHA, ZHU_FIG10, hsu_panel_boxes, verified_figure, panel_calibrations
+from services.interpreted_basement import prepare as prepare_interpreted_basement, prepare_orange_z
+from services.results import preparation_tools
 from batch_import.pairing import make_tasks
 from batch_import.manager import BatchManager
 from services.state import State
@@ -32,10 +35,97 @@ class PdfImportTests(unittest.TestCase):
         for caption in ['Fig. 9. Balanced cross-section revealing tectonic inversion.','图 3. 地质恢复剖面及演化过程']:
             self.assertTrue(classify(caption)['selected'])
         for caption in ['Fig. 3. Schematic cross-sectional model of a normal fault.',
-                        'Fig. 4. NW-SE seismic profile showing modern structure.',
                         'Fig. 1. Restored paleogeographic map showing seismic profile locations.',
                         'Fig. 2. Unrestored cross-section.','Fig. 3. Unbalanced cross-section.','Fig. 4. Not restored cross-section.']:
             self.assertFalse(classify(caption)['selected'],caption)
+
+    def test_non_restored_profiles_are_eligible(self):
+        captions=[
+            ('图 5 迎翠轩工区三维地震解释（T30拉平时间剖面，测线位置见图2a）','interpreted_time_section'),
+            ('Fig. 5. Interpreted MCS profifiles of MGL0906-14.','seismic_section'),
+            ('Fig. 4. NW-SE seismic profile showing modern structure.','seismic_section'),
+            ('图 4 西湖凹陷地质剖面。','geological_section'),
+            ('Fig. 3. Geological cross-section (see location map).','geological_section'),
+            ('Fig. 7. Cross-section flattened on horizon T30.','flattened_section'),
+            ('Fig. 6. Seismic profile (TWT in ms).','interpreted_time_section'),
+        ]
+        for caption,kind in captions:
+            with self.subTest(caption=caption):
+                result=classify(caption)
+                self.assertTrue(result['selected'])
+                self.assertFalse(result['selection_evidence']['restored'])
+                self.assertEqual(result['figure_kind'],kind)
+        for caption in [
+            'Fig. 2. Location map of the seismic profiles used in this study.',
+            'Fig. 2. Location map of the geological cross-sections.',
+            'Fig. 8. Sediment thickness maps. The seismic profiles used are in Fig. 2.',
+            'Fig. 3. Schematic seismic profile.',
+            'Fig. 3. Bathymetric profile across a sediment wave field.',
+        ]:
+            with self.subTest(caption=caption):
+                self.assertFalse(classify(caption)['selected'])
+
+    def test_verified_time_interpretation_keeps_its_own_ticks_and_scale(self):
+        self.assertEqual(verified_figure(ZHU_2019_SHA,15,'Fig10'),ZHU_FIG10)
+        for source,page,figure in [('f'*64,15,'Fig10'),(ZHU_2019_SHA,18,'Fig12'),(ZHU_2019_SHA,14,'Fig10')]:
+            self.assertIsNone(verified_figure(source,page,figure))
+        frames=[[200,78,1991,642],[204,773,1990,1436]]
+        panels=panel_calibrations(ZHU_FIG10,(2097,1467),frames)
+        self.assertEqual([p['accepted_scale']['scale_bar_km'] for p in panels],[10,20])
+        self.assertEqual([t[1] for t in panels[1]['printed_time_axis']['ticks_figure_px']],[1,2,3])
+        with self.assertRaises(ValueError):panel_calibrations(ZHU_FIG10,(2097,1467),frames[::-1])
+
+    def test_hsu_uses_only_the_printed_mcs808_1_diagram(self):
+        self.assertEqual(verified_figure(HSU_2021_SHA,7,'Fig4'),HSU_FIG4)
+        self.assertIsNone(verified_figure(HSU_2021_SHA,9,'Fig5'))
+        self.assertIsNone(verified_figure('f'*64,7,'Fig4'))
+        frame=hsu_panel_boxes(HSU_FIGURE_SIZE)
+        self.assertEqual(frame,[[188,147,1569,558]])
+        record,=panel_calibrations(HSU_FIG4,HSU_FIGURE_SIZE,frame)
+        self.assertEqual(record['horizon_name'],'Z')
+        self.assertEqual(record['accepted_scale']['scale_bar_km'],10)
+        self.assertEqual([t[1] for t in record['printed_time_axis']['ticks_figure_px']],[4,5,6,7,8])
+        self.assertEqual(record['printed_time_axis']['unit'],'s')
+        self.assertLessEqual(record['preview_box_figure_px'][3],564)
+
+    def test_orange_z_leaves_ambiguous_stroke_gaps_and_omits_the_legend(self):
+        from PIL import ImageDraw
+        image=Image.new('RGB',(201,101),'white')
+        draw=ImageDraw.Draw(image)
+        orange=(237,128,48)
+        draw.line((11,50,79,50),fill=orange,width=3)
+        draw.line((97,62,189,62),fill=orange,width=3)
+        draw.line((121,48,127,48),fill=orange,width=3)  # two competing bands
+        draw.line((150,82,180,82),fill=orange,width=3)  # legend
+        draw.line((12,32,188,32),fill=(25,116,181),width=3)
+        with self.temporary() as tmp:
+            job=prepare_orange_z(image,[10,10,190,91],Path(tmp),[[145,78,187,87]])
+            paths=json.loads(Path(job['candidates']).read_text('utf-8'))['boundaries']
+        self.assertEqual([(p['points_px'][0][0],p['points_px'][-1][0]) for p in paths],
+                         [(11,79),(97,120),(128,189)])
+        self.assertTrue(all(y in (50,62) for p in paths for x,y in p['points_px']))
+        self.assertLess(job['validation']['maximum_trace_gap_px'],2)
+        graph={'nodes':[{'node_id':'A','pixel_x':79,'pixel_y':50},
+                        {'node_id':'B','pixel_x':97,'pixel_y':62}],
+               'automatic_preparation':job['auto_report']}
+        preparation_tools().validated.add_display_metadata(graph)
+        self.assertEqual(graph['display_bridges'],[])
+
+    def test_interpreted_contact_uses_gray_body_and_leaves_overprint_gap(self):
+        from PIL import ImageDraw
+        im=Image.new('RGB',(301,161),'white');draw=ImageDraw.Draw(im)
+        draw.rectangle((5,70,294,155),fill=(187,187,187))
+        draw.line((7,42,291,42),fill='black',width=2)
+        draw.line((91,24,104,130),fill=(200,20,20),width=4)
+        draw.rectangle((155,59,188,83),fill='white');draw.text((160,65),'Tg',fill='black')
+        with self.temporary() as tmp:
+            job=prepare_interpreted_basement(im,[5,5,295,155],Path(tmp),[[153,58,190,86]])
+            paths=json.loads(Path(job['candidates']).read_text('utf-8'))['boundaries']
+        points=[p for path in paths for p in path['points_px']]
+        self.assertEqual(len(paths),2)
+        self.assertTrue(all(abs(y-70)<2 and (x<153 or x>=190) for x,y in points))
+        self.assertLess(min(x for x,y in points),12)
+        self.assertGreater(max(x for x,y in points),288)
     def test_restored_depth_model_with_numbered_line_is_a_profile_candidate(self):
         captions=[
             'Fig. 19. Sequential restoration of depth model of Line 1. Vertical exaggeration ~5x.',
@@ -73,6 +163,43 @@ class PdfImportTests(unittest.TestCase):
                dict(text='Fig.9 Balanced section recovery.',x0=110,x1=450,top=516,bottom=524)]
         caps=find_captions(lines,595)
         self.assertEqual(len(caps),1);self.assertTrue(caps[0]['selected'])
+
+    def test_chapter_figure_identifiers_and_references_are_preserved(self):
+        for prefix,expected in [('图3-12','Fig3-12'),('Fig.3-12','Fig3-12'),
+                                ('Figure3.12','Fig3.12'),('Fig. 3–12b','Fig3-12b')]:
+            with self.subTest(prefix=prefix):
+                text=prefix+' 地质恢复剖面，位置见图3-2和Figure3.4a。'
+                lines=[dict(text=text,x0=30,x1=550,top=500,bottom=508)]
+                candidate,=find_captions(lines,595)
+                self.assertEqual(candidate['figure_id'],expected)
+                self.assertTrue(candidate['selected'])
+                self.assertEqual(candidate['referenced_figures'],['Fig3-2','Fig3.4a'])
+        separate=find_captions([
+            dict(text='Fig. 3-12. Geological section.',x0=30,x1=550,top=400,bottom=408),
+            dict(text='Fig. 3-13. Geological section.',x0=30,x1=550,top=500,bottom=508)],595)
+        self.assertEqual([candidate['figure_id'] for candidate in separate],['Fig3-12','Fig3-13'])
+
+    def test_mixed_schematic_or_model_panels_keep_observed_section_candidates(self):
+        for caption in [
+            'Fig. 3. (a) Seismic profile across the basin. (b) Schematic tectonic model.',
+            'Fig. 3. (a) Schematic model. (b) Geological cross-section through well A.',
+            '图3-12 (a) 数值模拟结果；(b) 地质恢复剖面。',
+            'Fig. 4. (a) Location map. (b) Seismic profile across the basin.',
+        ]:
+            with self.subTest(caption=caption):
+                result=classify(caption)
+                self.assertTrue(result['selected'])
+                self.assertTrue(result['selection_evidence']['mixed_section'])
+                self.assertIn('逐面板',result['selection_reason'])
+        for caption in [
+            'Fig. 3. Schematic geological cross-section.',
+            'Fig. 3. Numerical model of geological cross-sections.',
+            'Fig. 3. Simulated seismic profiles.',
+            'Fig. 8. Sediment thickness maps. The seismic profiles used are in Fig. 2.',
+            'Fig. 2. Structural units and well locations. Lines were used for balanced cross-section restoration.',
+        ]:
+            with self.subTest(caption=caption):
+                self.assertFalse(classify(caption)['selected'])
 
     def test_short_centered_caption_keeps_full_width_native_image(self):
         line=dict(text='图 8 平衡剖面恢复',x0=220,x1=375,top=760,bottom=768)
@@ -126,11 +253,11 @@ class PdfImportTests(unittest.TestCase):
         self.assertEqual(len(boxes),6);self.assertTrue(all(abs(round(actual)-expected)<=1 for actual,expected in zip([b[1] for b in boxes],[20,215,410,605,800,995])));self.assertIn('interrupted_axes',method)
         self.assertTrue(all(abs((b[3]-b[1])-145)<=3 for b in boxes))
 
-    def test_depth_tick_fit_uses_axis_origin_to_disambiguate_duplicate_ocr(self):
+    def test_depth_tick_fit_uses_printed_values_even_if_zero_is_outside_the_crop(self):
         sys.path.insert(0,str(ROOT/'src/engine'));import auto_paper
-        self.assertEqual(auto_paper.fit_depth_ticks([[560,2],[582,2],[733,4]],417,357),[[582.0,2.0],[733.0,4.0]])
-        self.assertEqual(auto_paper.fit_depth_ticks([[225.5,2],[235,2],[305,3]],70,275),[[225.5,2.0],[305.0,3.0]])
-        self.assertIsNone(auto_paper.fit_depth_ticks([[560,2],[733,4]],50,357),'A fit whose inferred zero is far outside the panel must be rejected')
+        self.assertIsNone(auto_paper.fit_depth_ticks([[560,2],[582,2],[733,4]],417,357))
+        self.assertIsNone(auto_paper.fit_depth_ticks([[225.5,2],[235,2],[305,3]],70,275))
+        self.assertEqual(auto_paper.fit_depth_ticks([[20,3],[120,4],[220,5]],20,200),[[20,3],[120,4],[220,5]])
 
     def test_reviewed_depth_units_are_fingerprint_and_figure_scoped(self):
         sys.path.insert(0,str(ROOT/'src/engine'));import auto_paper
@@ -152,6 +279,23 @@ class PdfImportTests(unittest.TestCase):
         self.assertEqual(auto_paper.known_depth_axis_spec(cukur,'Fig21')['tick_step_km'],1.)
         self.assertEqual(auto_paper.known_depth_axis_spec(cukur,'Fig20')['figure_size'],[2059,2649])
         self.assertIsNone(auto_paper.known_depth_axis_spec('0'*64,'Fig19'))
+
+    def test_cukur_d0206_plot_ticks_survive_missing_ocr(self):
+        from services.results import figure_tools
+        from engine.cukur_source import D0206_SHA, D0206_FIGURES, checked_panels
+        from batch_import.export_layout import CUKUR_PERIODS
+        from paper_import.selected_restorations import calibration
+        for figure, km in zip(D0206_FIGURES.values(), (15,20,10)):
+            axis=figure_tools().known_depth_axis_spec(D0206_SHA,figure)
+            panels=checked_panels(figure,axis['figure_size'],axis,CUKUR_PERIODS[figure])
+            self.assertEqual(len(panels),6)
+            for panel in panels:
+                depth,scale,_=calibration(panel)
+                self.assertEqual(depth[0],[panel['box'][1],0])
+                self.assertGreater(depth[1][1],0)
+                self.assertEqual(scale['scale_bar_km'],km)
+            with self.assertRaises(ValueError):
+                checked_panels(figure,(200,100),axis,CUKUR_PERIODS[figure])
 
     def test_printed_metre_depth_ticks_are_normalized_to_km(self):
         sys.path.insert(0,str(ROOT/'src/engine'));import auto_paper
@@ -185,7 +329,7 @@ class PdfImportTests(unittest.TestCase):
         sparse=auto_paper.geometric_depth_ticks([20,60,180],20,190,2.,allow_sparse=True)
         self.assertEqual([value for _,value in sparse],[0.,2.,8.])
 
-    def test_shared_figure_depth_axis_fills_ocr_gaps_only_with_strong_evidence(self):
+    def test_shared_figure_depth_scale_cannot_supply_a_missing_local_origin(self):
         sys.path.insert(0,str(ROOT/'src/engine'));import auto_paper
         boxes=[[10,10,500,310],[10,350,500,650],[10,700,500,1000]]
         yes={'depth_unit_km_confirmed':True};missing=(None,None,dict(yes))
@@ -193,8 +337,8 @@ class PdfImportTests(unittest.TestCase):
         shared=auto_paper.shared_figure_depth_axis([strong,missing,missing],boxes)
         self.assertAlmostEqual(shared['depth_km_per_px'],.01);self.assertEqual(shared['source_panels'],[1])
         applied,shared=auto_paper.apply_shared_figure_depth_axis([strong,missing,missing],boxes)
-        self.assertEqual(applied[1][0][0],[350.0,0.0]);self.assertAlmostEqual(applied[1][0][1][0],450.0)
-        self.assertEqual(applied[1][2]['depth_calibration_method'],'shared_figure_depth_axis_from_verified_ticks')
+        self.assertIsNone(applied[1][0]);self.assertIsNone(applied[1][2]['accepted_depth_ticks'])
+        self.assertEqual(applied[1][2]['depth_origin_status'],'local_numeric_ticks_missing')
         self.assertEqual(applied[0][2]['depth_calibration_method'],'ocr_depth_ticks')
         weak=([[10,0],[210,2]],None,dict(yes))
         self.assertIsNone(auto_paper.shared_figure_depth_axis([weak,missing,missing],boxes))
@@ -222,16 +366,115 @@ class PdfImportTests(unittest.TestCase):
         self.assertGreaterEqual(frame[3],118)
         self.assertLessEqual(max(abs(a-b) for a,b in zip(frame,[10,10,210,121])),4)
 
-    def test_real_paper_selects_fig9_on_page9_and_all_six_source_frames(self):
+    def test_real_paper_selects_only_restoration_and_all_six_fig9_frames(self):
         with self.temporary() as tmp:
-            report=discover(ROOT/'examples/inputs/paper.pdf',Path(tmp))
-            self.assertEqual([(c['figure_id'],c['page']) for c in report['selected_figures']],[('Fig9',9)])
-            figure=report['selected_figures'][0]
+            events=[]
+            report=discover(ROOT/'examples/inputs/paper.pdf',Path(tmp),progress=events.append)
+            self.assertEqual(events[0]['current'],0)
+            self.assertEqual(events[-1]['current'],report['page_count'])
+            self.assertTrue(all(event['stage']=='discovery' and event['total']==report['page_count'] for event in events))
+            self.assertEqual([(c['figure_id'],c['page'],c['figure_kind']) for c in report['selected_figures']],
+                             [('Fig9',9,'restored_section')])
+            interpretations=[item for item in report['candidates'] if item['figure_id'] in ('Fig4','Fig5','Fig6')]
+            self.assertEqual(len(interpretations),3)
+            self.assertTrue(all(not item['selected'] and 'image' not in item for item in interpretations))
+            figure,=report['selected_figures']
             self.assertEqual(len(figure['native_frames_pt']),6)
             self.assertLess(figure['crop_bbox_pt'][0],75,'Depth-axis labels must not be clipped')
             self.assertTrue((Path(tmp)/figure['image']).is_file())
             self.assertTrue(report['profile_information_candidates'])
             self.assertEqual(len(report['candidates']),11)
+            self.assertEqual(report['searched_page_range'],[1,report['page_count']])
+            self.assertEqual(report['unsearched_page_ranges'],[])
+            self.assertIn('figure_text_lines_pt',figure)
+            box=figure['crop_bbox_pt']
+            self.assertTrue(all(line['x1']>box[0] and line['x0']<box[2]
+                                and line['bottom']>box[1] and line['top']<box[3]
+                                for line in figure['figure_text_lines_pt']))
+
+    def test_figure_text_lines_keep_only_geometry_inside_the_crop(self):
+        from reportlab.pdfgen import canvas
+        with self.temporary() as tmp:
+            root=Path(tmp);pdf=root/'text.pdf';document=canvas.Canvas(str(pdf))
+            document.setFillColorRGB(.8,.8,.6);document.rect(70,400,220,200,fill=1)
+            document.setFillColorRGB(0,0,0)
+            document.drawString(85,500,'Target Tg')
+            document.drawString(40,700,'Unrelated paragraph above the figure.')
+            document.drawString(40,375,'Fig. 3. Balanced geological cross-section across the basin.')
+            document.showPage();document.save()
+            report=discover(pdf,root/'results')
+            figure,=report['selected_figures']
+            self.assertEqual([line['text'] for line in figure['figure_text_lines_pt']],['Target Tg'])
+            first,second=figure['annotation_words_pt']
+            self.assertLess(first[2],second[0])
+
+    def test_long_documents_report_bounded_and_resumable_search_ranges(self):
+        from reportlab.pdfgen import canvas
+        with self.temporary() as tmp:
+            root=Path(tmp);pdf=root/'long.pdf';document=canvas.Canvas(str(pdf))
+            for number in range(253):
+                document.drawString(40,700,f'Page {number+1}: regular body text without any figure or section captions.')
+                document.showPage()
+            document.save()
+            first=discover(pdf,root/'first')
+            self.assertEqual(first['page_count'],253)
+            self.assertEqual(first['searched_page_count'],250)
+            self.assertEqual(first['searched_page_range'],[1,250])
+            self.assertEqual(first['unsearched_page_ranges'],[[251,253]])
+            self.assertTrue(first['search_incomplete'])
+            self.assertIn('page_budget_exhausted',first['search_incomplete_reasons'])
+            self.assertEqual(first['ocr_attempt_count'],0)
+            continued=discover(pdf,root/'continued',page_start=251)
+            self.assertEqual([page['page'] for page in continued['pages']],[251,252,253])
+            self.assertEqual(continued['unsearched_page_ranges'],[[1,250]])
+            bounded=discover(pdf,root/'bounded',page_start=2,page_end=4,max_pages=2)
+            self.assertEqual(bounded['requested_page_range'],[2,4])
+            self.assertEqual(bounded['searched_page_range'],[2,3])
+            self.assertEqual(bounded['unsearched_page_ranges'],[[1,1],[4,253]])
+            with self.assertRaises(ValueError):discover(pdf,root/'invalid',page_start=254)
+            with self.assertRaises(ValueError):discover(pdf,root/'invalid',page_start=3,page_end=2)
+            with self.assertRaises(ValueError):discover(pdf,root/'invalid',max_pages=0)
+
+    def test_figure_budget_is_reported_as_incomplete_search(self):
+        from reportlab.pdfgen import canvas
+        with self.temporary() as tmp:
+            root=Path(tmp);pdf=root/'restore.pdf';document=canvas.Canvas(str(pdf))
+            for index, caption in enumerate((
+                'Restored cross-sections and schematic simulation results.',
+                'Seismic profiles: (a) interpreted seismic profile; (b) restored cross-section.',
+                'Balanced geological cross-section across the basin.',
+                'Back-stripped cross-section across the basin.',
+            ),1):
+                document.setFillColorRGB(.8,.8,.6);document.rect(70,400,220,200,fill=1)
+                document.setFillColorRGB(0,0,0)
+                document.drawString(40,375,f'Fig. {index}. {caption}')
+                document.showPage()
+            document.save()
+            report=discover(pdf,root/'results',max_figures=1)
+            self.assertEqual(report['selected_count'],1)
+            self.assertEqual([item['figure_id'] for item in report['selected_figures']],['Fig3'])
+            rejected=[item for item in report['candidates'] if item['figure_id'] in ('Fig1','Fig2')]
+            self.assertEqual(len(rejected),2)
+            self.assertTrue(all(not item['selected'] and 'image' not in item for item in rejected))
+            self.assertTrue(report['search_incomplete'])
+            self.assertIn('figure_budget_exhausted',report['search_incomplete_reasons'])
+            self.assertTrue(any(candidate.get('blocked_reason')=='figure_budget_exhausted'
+                                for candidate in report['candidates']))
+
+    def test_verified_modern_time_figure_cannot_bypass_restoration_gate(self):
+        from reportlab.pdfgen import canvas
+        with self.temporary() as tmp:
+            root=Path(tmp);pdf=root/'modern.pdf';document=canvas.Canvas(str(pdf))
+            document.setFillColorRGB(.8,.8,.6);document.rect(70,400,220,200,fill=1)
+            document.setFillColorRGB(0,0,0)
+            document.drawString(40,375,'Fig. 4. NW-SE seismic profile showing modern structure.')
+            document.showPage();document.save()
+            with mock.patch('paper_import.discovery.verified_figure',return_value='verified_modern_panel'):
+                report=discover(pdf,root/'results')
+            self.assertEqual(report['selected_figures'],[])
+            self.assertEqual(report['public_files'],[])
+            self.assertEqual(report['candidates'][0]['figure_kind'],'interpreted_time_section')
+
     def test_pdf_only_tasks_never_require_or_guess_image_pairing(self):
         assets=[{'id':'f_a','kind':'pdf','state':'ready','relative_path':'A/paper.pdf'},
                 {'id':'f_b','kind':'pdf','state':'ready','relative_path':'B/paper.pdf'},
