@@ -1,7 +1,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np,subprocess
-root=Path(__file__).resolve().parents[1];im=Image.open('C:/Users/26766/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg').convert('RGB')
+root=Path(__file__).resolve().parents[1];im=Image.open('C:/Users/example/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg').convert('RGB')
 font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',40)
 tiles=[]
 for y in [65,180,299,416,533,649,765]:tiles.append(im.crop((32,y-23,90,y+23)))

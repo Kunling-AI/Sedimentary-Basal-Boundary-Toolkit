@@ -4,7 +4,7 @@ import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 // The sandbox disallows creating a junction to the bundled dependency folder;
 // resolve the package's public entry with Node instead. Dependencies stay intact.
-const require=createRequire('C:/Users/26766/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/package.json');
+const require=createRequire('C:/Users/example/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/package.json');
 const {Workbook}=await import(pathToFileURL(require.resolve('@oai/artifact-tool')).href);
 const root=process.cwd(),out=path.join(root,'outputs/按要求导出点坐标');await fs.mkdir(out,{recursive:true});
 const data=JSON.parse(await fs.readFile('work/point_tables_data.json','utf8'));

@@ -1,5 +1,5 @@
 {
-  "manual_reference": "C:\\Users\\26766\\Desktop\\Lang2026_Fig9_F2_T80_restored_basement_1.csv",
+  "manual_reference": "C:\\Users\\example\\Desktop\\Lang2026_Fig9_F2_T80_restored_basement_1.csv",
   "manual_sha256": "7381855e93a42be5a0b9e87d09d4d69178ac23968ad7c3b8a522fb285519bc13",
   "manual_row_count": 138,
   "required_columns": [
@@ -195,5 +195,5 @@
   "only_format_and_packaging_changed": true,
   "internal_point_tables": "preserved as diagnostic_*.csv under 核对记录 inside complete results",
   "reference_value_policy": "Manual column order is the contract; manual point coordinates, project identifiers and horizon interpretation were not copied into a different automatic dataset.",
-  "zip": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\按手动样表_六剖面标准CSV.zip"
+  "zip": "C:\\Users\\example\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\按手动样表_六剖面标准CSV.zip"
 }

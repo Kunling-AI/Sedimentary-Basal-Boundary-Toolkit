@@ -9,7 +9,7 @@ from pypdf import PdfReader
 root=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('base',root/'outputs/extract_fig9e.py')
 base=importlib.util.module_from_spec(spec); spec.loader.exec_module(base)
-reader=PdfReader(next(Path('C:/Users/26766/Desktop/Lang2026_jiang/文献/files/63').glob('*.pdf')))
+reader=PdfReader(next(Path('C:/Users/example/Desktop/Lang2026_jiang/文献/files/63').glob('*.pdf')))
 paths=base.parse_form(reader.pages[8]['/Resources']['/XObject']['/I10'].get_object(),reader)
 sc=16
 mask=Image.new('1',(math.ceil(base.FIGURE_WIDTH*sc)+2,math.ceil(base.FIGURE_HEIGHT*sc)+2))

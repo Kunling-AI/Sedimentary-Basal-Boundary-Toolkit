@@ -221,6 +221,7 @@
     const originSummary=el('p',undefined,'hint');
     if(s.status==='done'){
       metrics.append(el('span',s.valid_point_count+' 点'));
+      if(s.zero_depth_ends?.added_count)metrics.append(el('span','含零深度补点 '+s.zero_depth_ends.added_count+' 个'));
       if(q)metrics.append(el('span','点距 '+(typeof q.spacing_median_px==='number'?q.spacing_median_px.toFixed(2):q.horizontal_step_px)+' px'));
       if(complete)metrics.append(el('span','深度已填 '+complete.depth_populated_count+'/'+complete.point_count,complete.depth_missing_count?'metric-pending':''));
       metrics.append(el('span',s.point_navigation_summary?.approximate?'估算定位 · 待核实':s.point_navigation_summary?.complete?'定位已完成':'定位待完成',s.point_navigation_summary?.complete?'':'metric-pending'));

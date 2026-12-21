@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 
 root=Path(__file__).resolve().parents[1]
-target=np.array(Image.open('C:/Users/26766/AppData/Local/Temp/codex-clipboard-2f704d71-590f-462c-9c26-47343506f423.png').convert('RGB'))
+target=np.array(Image.open('C:/Users/example/AppData/Local/Temp/codex-clipboard-2f704d71-590f-462c-9c26-47343506f423.png').convert('RGB'))
 original=np.array(Image.open(root/'outputs/agent_example/bottom_overlay.png').convert('RGB'))
 meta=json.loads((root/'outputs/agent_example/run_metadata.json').read_text(encoding='utf-8'))
 tf=meta['calibration']['form_to_screenshot']

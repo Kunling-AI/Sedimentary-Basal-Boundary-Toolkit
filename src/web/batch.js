@@ -1,7 +1,7 @@
 'use strict';
 (() => {
-  const $=id=>document.getElementById(id), EXPECTED='20261128-panel-boundary-zero-v62', CHUNK=4*1024*1024, PAGE_SIZE=50;
-  const compatibleBuilds=new Set([EXPECTED,'20261128-original-axis-origins-v61','20261128-equivalent-geometry-acceleration-v60','20261127-simple-overview-fast-history-v59','20261127-per-paper-progress-v58','20261127-depth-first-confirmed-conversion-v57']);
+  const $=id=>document.getElementById(id), EXPECTED='zero-ends-native-contact-v64', CHUNK=4*1024*1024, PAGE_SIZE=50;
+  const compatibleBuilds=new Set([EXPECTED,'auto-graticule-endpoints-v63','20261128-panel-boundary-zero-v62','20261128-original-axis-origins-v61','20261128-equivalent-geometry-acceleration-v60','20261127-simple-overview-fast-history-v59','20261127-per-paper-progress-v58','20261127-depth-first-confirmed-conversion-v57']);
   const supported=/\.(pdf|png|jpe?g|tiff?|bmp|zip)$/i;
   const labels={uploading:'正在上传',ready:'等待开始',queued:'等待处理',running:'正在处理',paused:'队列已暂停',
     done:'处理完成 · 请核对',partial:'部分成功 · 可重试',failed:'失败 · 可重试',skipped:'未选择处理'};
@@ -288,7 +288,7 @@
   async function download(kind){
     await act('正在打包下载…',async()=>{
       const boot=await request('/api/bootstrap');
-      if(boot.app_build!==EXPECTED)throw Error('请在当前论文处理结束后重新启动服务，再按绘图区边界零点导出。');
+      if(boot.app_build!==EXPECTED&&boot.app_build!=='auto-graticule-endpoints-v63')throw Error('请在当前论文处理结束后重新启动服务，再使用自动测线配准导出。');
       const result=await request(endpoint('package'),{kind});
       const link=node('a',kind==='joint'?'下载最终点表 ZIP':'下载已生成的核对结果 ZIP','button');
       link.href=result.url;link.download=result.filename;$('downloadLinks').appendChild(link);link.click();

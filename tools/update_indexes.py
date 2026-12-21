@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-from package_toolkit import include
+from package_toolkit import public_files
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,8 +42,8 @@ def refresh():
     snapshot = json.loads((ROOT / "config/SOURCE_SNAPSHOT.json").read_text(encoding="utf-8"))
     previous = {row['path']: row for row in snapshot['copied_files']}
     records = []
-    for path in sorted(ROOT.rglob("*")):
-        if not include(path) or path.name in ("MANIFEST.json", "SOURCE_MAP.json"):
+    for path in sorted(public_files()):
+        if path.name in ("MANIFEST.json", "SOURCE_MAP.json"):
             continue
         relative = path.relative_to(ROOT).as_posix()
         before = previous.get(relative)

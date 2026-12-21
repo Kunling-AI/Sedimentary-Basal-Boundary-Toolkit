@@ -64,7 +64,7 @@ class ProfileResultsService:
     def signature(self,ident):
         job,sections=self.inputs(ident)
         if hasattr(self.state,'automatic_navigation'):self.state.automatic_navigation.ensure(job)
-        digest=hashlib.sha256(('profile-results-v16:printed-pages-and-panel-scales:'+LAYOUT_VERSION).encode())
+        digest=hashlib.sha256(('profile-results-v17:derived-geometry:'+LAYOUT_VERSION).encode())
         digest.update(json.dumps(sections,sort_keys=True,ensure_ascii=False).encode())
         for s in sections:
             folder=job['out']/s.get('id','')
@@ -107,6 +107,7 @@ class ProfileResultsService:
                 item['review_confidence_summary']=graph.get('review_confidence_summary')
                 item['point_review_enabled']=False
                 item['sampling_summary']=graph.get('sampling_summary')
+                item['zero_depth_ends']=graph.get('zero_depth_ends')
                 item['deleted_point_count']=len(graph.get('deleted_node_ids',[]))
                 item['connection_repair']=graph.get('connection_repair')
                 item['source_stage_evidence']=stage_decision
@@ -122,7 +123,10 @@ class ProfileResultsService:
                 if stage_decision:write_json(target/'source_stage_evidence.json',stage_decision)
                 if graph:
                     write_json(target/'graph.json',graph)
-                    if graph.get('connection_repair',{}).get('repaired_count') or graph.get('point_editing_mode')=='manual_all_points':
+                    revised=bool(graph.get('connection_repair',{}).get('repaired_count')
+                                 or graph.get('point_editing_mode')=='manual_all_points'
+                                 or graph.get('sampling_summary') or graph.get('zero_depth_ends'))
+                    if revised:
                         # Keep the old diagnostic assets explicitly separate;
                         # the exported link tables must describe the shown graph.
                         history=target/'extraction_originals';history.mkdir(exist_ok=True)
@@ -138,7 +142,7 @@ class ProfileResultsService:
                         im=im.convert('RGB');im.save(target/'original.png');item['width'],item['height']=im.size
                         if graph:
                             overlay=draw_geometry(im,graph,item['route_markers']);overlay.save(target/'points_and_lines.png')
-                            if graph.get('connection_repair',{}).get('repaired_count') or graph.get('point_editing_mode')=='manual_all_points':overlay.save(target/'bottom_overlay.png')
+                            if revised:overlay.save(target/'bottom_overlay.png')
                             pair=Image.new('RGB',(im.width,im.height*2+56),'white');pair.paste(im,(0,28));pair.paste(overlay,(0,im.height+56));draw=ImageDraw.Draw(pair)
                             draw.text((8,7),'Original',fill='#163e48');draw.text((8,im.height+35),'Points + validated lines (red: review)',fill='#163e48');pair.save(target/'comparison.png')
                 if jt:

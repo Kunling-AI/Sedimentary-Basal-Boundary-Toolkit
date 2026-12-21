@@ -1,6 +1,6 @@
 {
   "revision": "20261018-literature-metadata-v5",
-  "source_pdf": "C:\\Users\\26766\\Desktop\\Lang2026_jiang\\文献\\files\\63\\Yu 等 - 2026 - Structural styles and growth of inversion structures in the Xihu Depression, East China Sea Shelf Ba.pdf",
+  "source_pdf": "C:\\Users\\example\\Desktop\\Lang2026_jiang\\文献\\files\\63\\Yu 等 - 2026 - Structural styles and growth of inversion structures in the Xihu Depression, East China Sea Shelf Ba.pdf",
   "source_pdf_sha256": "b2f35300798581765a1c633477a1b7641e7744c7b9b2b2e4389c99be7d2314f9",
   "evidence": {
     "schema": "literature-metadata-evidence-v1",
@@ -326,5 +326,5 @@
   "manual_sha256": "7381855e93a42be5a0b9e87d09d4d69178ac23968ad7c3b8a522fb285519bc13",
   "manual_profile_id_difference": "手动参考的 F2 为原文断层编号；目标测线在 Fig.1b 标注 Fig.9，论文未给独立测线代码，故 profile_id=Fig9。",
   "type_interpretation": "restored_basement 按用户说明书是恢复剖面底界类别；不把 T80 解释为 Tg 变质基底。",
-  "current_csv_zip": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\论文核实_六剖面标准CSV.zip"
+  "current_csv_zip": "C:\\Users\\example\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\论文核实_六剖面标准CSV.zip"
 }

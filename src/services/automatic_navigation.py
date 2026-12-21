@@ -7,6 +7,7 @@ from pathlib import Path
 import hashlib,io,json,re,threading
 import pdfplumber
 from PIL import Image,ImageDraw
+from navigation import framed_map,printed_grid
 from navigation.automatic import ALGORITHM,line_ids,explicit_route,section_direction,vector_map,angles,verified_raster_route
 from navigation.regional_estimate import regional_sketch_route,VERSION as REGIONAL_VERSION,QUALITY as REGIONAL_QUALITY,LEGACY_VERSION as REGIONAL_LEGACY_VERSION
 from .results import read_json
@@ -18,6 +19,10 @@ from .joint_export import source_hash,matched_record,uncertain
 from toolkit_config import PDF,AUTO_EXAMPLE_OUTPUT,EXAMPLE_OUTPUT
 
 REASONS={
+ 'survey_length_mismatch':'图上测线与原文全长相差超过 5%，请核对测线编号和端点。',
+ 'survey_extent_mismatch':'已估算原测线两端，但剖面里程范围与全线不一致或横尺缺失。请核对对应点，未自动写入经纬度。',
+ 'framed_map_read_failed':'位置图自动读图未完成，请检查本机 OCR 或使用位置图配准。',
+
  'no_source_pdf':'没有对应的论文PDF，无法查证测线起点。',
  'profile_identity_conflict':'图注测线与已有剖面代号相冲突，未自动套用坐标。',
  'profile_identity_missing':'原文图注未能唯一确定测线代号。',
@@ -105,6 +110,7 @@ class AutomaticNavigationService:
         out=job['out'];sid=section.get('id','');folder=out/sid;config=read_json(folder/'job.json') if (folder/'job.json').is_file() else {}
         figure=section.get('source_figure_id') or config.get('image_provenance',{}).get('source_figure_id') or identity.get('figure_id','')
         figure=re.sub(r'[a-z]$','',figure)
+        candidates=[]
         caption='';page_number=section.get('source_pdf_page') or config.get('image_provenance',{}).get('pdf_page')
         if (out/'pdf_discovery.json').is_file() and read_json(out/'pdf_discovery.json').get('pdf_sha256')==sha:
             candidates=[c for c in read_json(out/'pdf_discovery.json').get('candidates',[]) if c.get('selected') and c.get('figure_id')==figure and (not page_number or c.get('page')==page_number)]
@@ -127,6 +133,8 @@ class AutomaticNavigationService:
                 bounds=[origin[0]*72/dpi,origin[1]*72/dpi,(origin[0]+width)*72/dpi,(origin[1]+height)*72/dpi]
                 source=next((p for p in pages if p['page']==page_number),None)
                 if source:direction=section_direction(source['words'],bounds)
+        if not direction and len(candidates)==1 and proof and re.fullmatch(r'Line \d+',profile):
+            direction=printed_grid.group_direction(candidates[0])
         return profile,proof,direction,figure
 
     def overlay(self,path,result):
@@ -156,11 +164,11 @@ class AutomaticNavigationService:
             if (out/'pdf_discovery.json').is_file():specs.append((out/'pdf_discovery.json').read_bytes())
             from .joint_export import user_reviewed
             reviewed=[r for r in self.state.navigation.store.listing(limit=None) if r.get('job_id')==job['id'] and user_reviewed(r)]
-            signature=hashlib.sha256(ALGORITHM.encode()+REGIONAL_VERSION.encode()+SURVEY_VERSION.encode()+REFERENCE_VERSION.encode()+b':manual-chart-priority-v2'+sha.encode()+json.dumps(REASONS,sort_keys=True,ensure_ascii=False).encode()+json.dumps(reviewed,sort_keys=True).encode()+b''.join(specs)).hexdigest()
+            signature=hashlib.sha256(ALGORITHM.encode()+REGIONAL_VERSION.encode()+SURVEY_VERSION.encode()+framed_map.VERSION.encode()+REFERENCE_VERSION.encode()+b':manual-chart-priority-v2'+sha.encode()+json.dumps(REASONS,sort_keys=True,ensure_ascii=False).encode()+json.dumps(reviewed,sort_keys=True).encode()+b''.join(specs)).hexdigest()
             target=out/'automatic_navigation.json'
             if target.is_file():
                 saved=read_json(target)
-                if saved.get('signature')==signature:
+                if saved.get('signature')==signature and not any('framed_map_read_failed' in row.get('reason_codes',[]) for row in saved.get('sections',[])):
                     with self.state.lock:job['automatic_navigation_summary']={k:saved.get(k,0) for k in ('located_count','approximate_count','unresolved_count')}
                     return saved
             pages=[];error='';rows=[]
@@ -224,6 +232,19 @@ class AutomaticNavigationService:
                                     if item:maps.append(item)
                                 if len(maps)==1:found=maps[0]
                                 elif len(maps)>1:reasons+=['multiple_map_origins']
+                            blocked={'conflicting_published_start_coordinates','multiple_map_origins',
+                                     'multiple_end_coordinates','explicit_coordinate_ambiguous','coordinate_pair_ambiguous',
+                                     'map_line_and_section_direction_disagree','multiple_route_roles_in_one_line'}
+                            if (not found and section.get('status','done')=='done' and survey
+                                    and survey.get('status')=='matched' and not blocked.intersection(reasons)):
+                                estimate=survey.get('match',{}).get('estimate')
+                                if estimate and estimate['evidence']['profile']==profile.upper() and identity:
+                                    if estimate.get('method')==printed_grid.METHOD and proof and direction:
+                                        found=dict(estimate)
+                                    elif not uncertain(identity.get('profile_id','')) and framed_map.profile_matches(folder,spec,estimate):
+                                        found=dict(estimate)
+                                    else:
+                                        reasons=['survey_extent_mismatch']
                             if found and identity:
                                 if survey and survey['status']=='matched':found['evidence']=dict(found['evidence'],paper_survey_location=survey)
                                 start=found['route_points'][0];record=dict(paper_id=identity['paper_id'],profile_id=identity.get('profile_id') if not uncertain(identity.get('profile_id','')) else profile,resolved_profile_id=profile,job_id=job['id'],
@@ -234,6 +255,10 @@ class AutomaticNavigationService:
                                     estimated_registration_error_m=found['estimated_registration_error_m'],provider_id='published_paper',source_url='',official_enc=False,
                                     point_interpolation=found.get('point_interpolation'),coordinate_quality=found.get('coordinate_quality','published_exact'),
                                     notes=('原文位置图测线路线；按图上经纬网配准并沿已标定里程插值，属于地图近似坐标。' if found.get('point_interpolation') else '原文现代测线起点；自动读取和几何校验，未经人工核对。不是恢复底界各点的地理坐标。'))
+                                if found.get('coordinate_quality')==printed_grid.QUALITY:
+                                    record['notes']='按原文测线编号和经纬网估算现代测线两端，内部点不插值。'
+                                if found.get('coordinate_quality') in (framed_map.QUALITY,printed_grid.QUALITY):
+                                    record['notes']='按原文图框经纬度自动配准，端点为图上估值，非实测航迹。仅关联通过范围检查的两端，不向内部点插值。'
                                 if found.get('coordinate_quality')==REGIONAL_QUALITY:
                                     record['notes']='原文区域示意图测线端点，按比例尺与共同构造锚点粗略估算；不是原始航迹坐标。'
                                     older=[r for r in records if r.get('job_id')==job['id'] and r.get('paper_id')==identity['paper_id']
@@ -253,18 +278,26 @@ class AutomaticNavigationService:
                                 overlay=self.overlay(path,found);record=self.state.navigation.store.add(record,overlay);records.insert(0,record)
                                 row.update(status='located',record_id=record['record_id'],method=found['method'],reference_page=found['page'],longitude_deg_e=start['longitude_deg_e'],latitude_deg_n=start['latitude_deg_n']);reasons=[]
                             elif row['status']!='located':
-                                if survey and survey.get('candidates'):
+                                checks=[c.get('status') for c in (survey or {}).get('candidates',[]) if c.get('status') in REASONS]
+                                if 'survey_extent_mismatch' in reasons:
+                                    row['estimate_only']=True
+                                elif checks:
+                                    reasons+=checks
+                                elif survey and survey.get('candidates'):
                                     candidates=survey['candidates']
                                     if any(c.get('status')=='path_ambiguous' for c in candidates):reasons.append('source_survey_path_ambiguous')
                                     elif any(c.get('raster_map_count') and c.get('status')=='label_missing' for c in candidates):reasons.append('raster_survey_label_unreadable')
                                     reasons.append('source_map_registration_missing')
-                                reasons+=['no_explicit_start_coordinate','no_supported_location_map']
+                                if not checks and not row.get('estimate_only'):
+                                    reasons+=['no_explicit_start_coordinate','no_supported_location_map']
                 except Exception as exc:reasons=['automatic_step_error'];row['error']=type(exc).__name__+': '+str(exc)[:240]
                 active=next((r for r in records if r.get('record_id')==row.get('record_id')),None)
-                if row['status']=='located' and active and active.get('coordinate_quality')==REGIONAL_QUALITY:
-                    row.update(status='approximate',coordinate_quality=REGIONAL_QUALITY,estimated_registration_error_m=active['estimated_registration_error_m'])
+                if row['status']=='located' and active and active.get('coordinate_quality') in (REGIONAL_QUALITY,framed_map.QUALITY,printed_grid.QUALITY):
+                    row.update(status='approximate',coordinate_quality=active['coordinate_quality'],estimated_registration_error_m=active['estimated_registration_error_m'])
                 row['reason_codes']=list(dict.fromkeys(reasons));row['reasons']=[REASONS.get(r,r) for r in row['reason_codes']]
                 row['note']='自动查证已执行；找到有依据的坐标才填表，未确定时留空并记录原因。'
+                if row.get('coordinate_quality') in (framed_map.QUALITY,printed_grid.QUALITY):
+                    row['note']='已用论文位置图自动配准，端点为图上估值，非实测导航坐标。'
                 write_json(folder/'navigation_analysis.json',row);rows.append(row)
             report=dict(schema='sediment-automatic-navigation-v1',algorithm=ALGORITHM,signature=signature,source_pdf_sha256=sha,sections=rows,located_count=sum(r['status']=='located' for r in rows),approximate_count=sum(r['status']=='approximate' for r in rows),unresolved_count=sum(r['status'] not in ('located','approximate') for r in rows),remote_model_used=False)
             write_json(target,report)

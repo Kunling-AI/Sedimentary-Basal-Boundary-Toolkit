@@ -60,6 +60,8 @@ def line_ids(caption):
         for match in re.finditer(pattern,caption,re.I):
             value=match[1]
             if value.casefold() not in [v.casefold() for v in values]:values.append(value)
+    for number in re.findall(r'\bline\s+(\d{1,4})(?![\w-])',caption,re.I):
+        if 'Line '+number not in values:values.append('Line '+number)
     return values
 
 

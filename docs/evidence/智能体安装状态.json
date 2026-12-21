@@ -1,7 +1,7 @@
 {
   "installed": true,
   "algorithm": "all-intersections-validated-nearest-v3",
-  "root": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\.agents\\skills\\sediment-bottom-agent",
+  "root": "C:\\Users\\example\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\.agents\\skills\\sediment-bottom-agent",
   "delivered_version_installed": false,
   "pending_write_permission": true,
   "files": [

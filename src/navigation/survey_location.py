@@ -8,7 +8,7 @@ import math
 import re
 import unicodedata
 
-VERSION = 'caption-linked-survey-v4'
+VERSION = 'caption-linked-survey-v7-vector'
 CHAPTER_SEPARATOR = r'\s*[-–—−]\s*'
 FIGURE = re.compile(r'(?:Fig(?:ure)?\.?|图)\s*(\d+(?:'+CHAPTER_SEPARATOR+r'\d+)?)\s*([a-z]?)(?![a-z0-9]|'+CHAPTER_SEPARATOR+r'\d)', re.I)
 
@@ -21,7 +21,7 @@ def figure_id(value):
 def caption_figure(text):
     text = unicodedata.normalize('NFKC', text).lstrip()
     match = FIGURE.match(text)
-    if match and (text.startswith('图') or re.match(r'\s*[.:]', text[match.end():])):
+    if match and (text.startswith('图') or re.match(r'\s*(?:[.:]|\([a-zA-Z]\)\s+)', text[match.end():])):
         return figure_id(match[0])
     return ''
 
@@ -60,7 +60,7 @@ def search_plan(pages, figure, profile, profile_caption='', profile_page=None):
                     r'(?P<figure>'+FIGURE.pattern+r')[^.;\n]{0,35}?(?:for\s+(?:the\s+)?location|示出.*位置|位置见)'):
         for match in re.finditer(pattern, normalized, re.I):
             value = figure_id(match['figure'])
-            if value not in references:
+            if value != figure_id(figure) and value not in references:
                 references.append(value)
     candidates = []
     seen = set()
@@ -72,7 +72,7 @@ def search_plan(pages, figure, profile, profile_caption='', profile_page=None):
             if not numbered and not anonymous:
                 continue
             exact = [ref for ref in references if value and value in (ref, re.sub(r'[a-z]$', '', ref))]
-            map_caption=re.search(r'location\s*(?:map|and)|structural\s*(?:map|units)|位置|测线(?:布置|分布)|构造单元|well\s*locations',row['text'],re.I)
+            map_caption=re.search(r'location\s*(?:map|and)|structural\s*(?:map|units)|tectonic\s+map|位置|测线(?:布置|分布)|构造(?:单元|区划)|well\s*locations',unicodedata.normalize('NFKC',row['text']),re.I)
             if exact or (not references and map_caption) or (anonymous and map_caption):
                 map_figure = exact[0] if exact else value
                 key = (page['page'], map_figure or row['text'])

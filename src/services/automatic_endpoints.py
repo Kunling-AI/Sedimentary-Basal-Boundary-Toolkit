@@ -5,8 +5,9 @@ The caller admits only records matched to this job, paper, line and section.
 """
 import math
 from navigation.geometry import coordinate
+from navigation import printed_grid
 
-VERSION='automatic-profile-endpoints-v1'
+VERSION='automatic-profile-endpoints-v2'
 METHOD='automatic_profile_extrema'
 
 
@@ -19,7 +20,7 @@ def extrema(choices):
     return [next(p for p in values if p['pixel_x']==low),next(p for p in reversed(values) if p['pixel_x']==high)]
 
 
-def binding(choices,record):
+def binding(choices,record,frame=None):
     pair=extrema(choices);route=record.get('route_points',[]) if record else []
     result=dict(algorithm=VERSION,method=METHOD,record_id=record.get('record_id') if record else None,
                 assignments=[],endpoints=[],coordinates_reviewed=False,source_validated=False,
@@ -33,6 +34,14 @@ def binding(choices,record):
     result['source_validated']=valid_source
     for pick,role in zip(pair,('start','end')):
         endpoint=dict(pick,point_role=role,longitude_deg_e=None,latitude_deg_n=None,status='georeference_missing')
+        if record and record.get('coordinate_quality')==printed_grid.QUALITY:
+            # The first visible sediment may start far inside the section.
+            # A clipped trace must never stand in for a full survey endpoint.
+            if not frame or abs(pick['pixel_x']-frame[0 if role=='start' else 2])>max(3,.01*(frame[2]-frame[0])):
+                endpoint['status']='survey_endpoint_outside_trace'
+                result['endpoints'].append(endpoint)
+                result['status']='survey_endpoint_outside_trace'
+                continue
         indices=[i for i,p in enumerate(route) if p.get('point_role')==role]
         if valid_source and len(indices)==1:
             order=indices[0];p=route[order]

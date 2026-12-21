@@ -1,8 +1,9 @@
 """Send a fixed text request to test an OpenAI-compatible connection."""
 from __future__ import annotations
-import ipaddress, json, socket, time
+import ipaddress, json, os, socket, time
 from datetime import datetime, timezone, timedelta
-from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
+from urllib import request as urllib_request
+from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler, getproxies
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from .config import normalize_url
@@ -37,6 +38,20 @@ def build_request(settings,key):
                    headers={'Authorization':'Bearer '+key,'Content-Type':'application/json',
                             'Accept':'application/json','User-Agent':'SedimentToolkit/20261025'},method='POST')
 
+def system_proxy_handler():
+    """Use the proxy already configured for the current Windows user."""
+    proxies={k:v for k,v in getproxies().items() if k in ('http','https')}
+    if os.name=='nt':
+        try:
+            read_registry=getattr(urllib_request,'getproxies_registry',None)
+            registry=read_registry() if read_registry else {}
+            for scheme,address in registry.items():
+                if scheme in ('http','https') and scheme not in proxies:
+                    proxies[scheme]=address
+        except OSError:
+            pass
+    return ProxyHandler(proxies)
+
 def extract_answer(data,protocol):
     if not isinstance(data,dict):raise ValueError('模型返回的内容不是兼容的 JSON 对象。')
     if protocol=='responses':
@@ -57,7 +72,7 @@ def extract_answer(data,protocol):
 def respond(settings,key,*,opener=None,check_destination=True):
     request=build_request(settings,key)
     if check_destination:validate_destination(settings['base_url'])
-    if opener is None:opener=build_opener(ProxyHandler({}),NoRedirect())
+    if opener is None:opener=build_opener(system_proxy_handler(),NoRedirect())
     started=time.monotonic()
     try:
         with opener.open(request,timeout=settings['timeout_seconds']) as response:

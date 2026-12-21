@@ -1,5 +1,11 @@
 # Sedimentary Basal Boundary Toolkit
 
+## Project team and version
+
+Project lead: Ze Liu (刘泽), Kunling-AI. Principal contributors: 姜承志、刘泽、尤逸迅。
+
+The `main` branch contains the revised v64 source. The previous main is preserved as `archive-before-revision-4277db4`. The v0.1 downloads below are from the earlier version.
+
 Trace the base of sedimentary units in geological and seismic sections, check the trace against the source figure, and export a CSV point table for each section. The toolkit runs in a local browser and accepts paper PDFs, ZIP archives and cropped figures.
 
 ## Download v0.1

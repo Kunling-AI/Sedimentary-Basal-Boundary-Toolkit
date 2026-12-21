@@ -13,6 +13,7 @@ from PIL import Image,ImageDraw,ImageOps
 from navigation.survey_location import VERSION,search_plan,match_map,survey_paths,label_matches
 from navigation.reference_selection import select_references,yu_candidates
 from navigation.regional_estimate import PDF_SHA
+from navigation import printed_grid
 from navigation.raster_survey import straight_strokes,unrotate_box
 from paper_import.discovery import ocr_lines
 
@@ -67,6 +68,7 @@ class SurveyLocationService:
         enriched=dict(page,survey_paths=[],raster_maps=[])
         with pdfplumber.open(path) as document:
             source=document.pages[page['page']-1]
+            enriched['numbered_labels']=printed_grid.numbered_labels(source.chars)
             for kind,objects in [('line',source.lines),('curve',source.curves)]:
                 for obj in objects:
                     pts=obj.get('pts') or []
@@ -163,6 +165,39 @@ class SurveyLocationService:
         if not warnings:write_json(cache,result)
         return result
 
+    def framed_route(self, path, sha, page, info, direction):
+        """Read the native bitmap once per PDF, preserving the exact pixel-to-page transform."""
+        from pypdf import PdfReader
+        from navigation import framed_map
+        from .route_scale import segment_km
+
+        cache=self.root/sha/VERSION/f"frame_{page['page']}.json"
+        if cache.is_file():
+            data=json.loads(cache.read_text(encoding='utf-8'))
+        else:
+            original=PdfReader(path).pages[page['page']-1]
+            if original.rotation or len(original.images)!=1:
+                return None,'multiple_maps_or_inconsistent_graticule'
+            # Reject transforms that mirror, rotate, tile or reuse a raster.
+            placements=[]
+            def visit(op,args,cm,tm):
+                if op==b'Do':placements.append(cm[:])
+            original.extract_text(visitor_operand_before=visit)
+            if len(placements)!=1:
+                return None,'multiple_maps_or_inconsistent_graticule'
+            a,b,c,d,x,y=placements[0]
+            if a<=0 or d<=0 or b or c:
+                return None,'multiple_maps_or_inconsistent_graticule'
+            box=page['raster_maps'][0]
+            if max(abs(u-v) for u,v in zip(box,[x,page['height']-y-d,x+a,page['height']-y]))>1:
+                return None,'multiple_maps_or_inconsistent_graticule'
+            image=original.images[0].image
+            if min(image.size)<400 or image.width*image.height>12000000:
+                return None,'insufficient_readable_graticule_ticks'
+            data=framed_map.recognize(image.convert('RGB'),Path(__file__).resolve().parents[1]/'engine/ocr_words.ps1')
+            write_json(cache,data)
+        return framed_map.match_line(data,info,page['raster_maps'][0],page['page'],direction,segment_km)
+
     def locate(self,path,sha,pages,figure,profile,profile_caption='',profile_page=None,direction=None):
         plan=search_plan(pages,figure,profile,profile_caption,profile_page)
         signature=hashlib.sha256(json.dumps([VERSION,sha,plan,direction],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
@@ -173,9 +208,32 @@ class SurveyLocationService:
                 return saved,folder/(signature+'.png')
         result=dict(version=VERSION,source_pdf_sha256=sha,search_plan=plan,status='unresolved',candidates=[],
                     geographic_coordinates_inferred=False,extent_match_required=False)
+        from navigation.framed_map import line_evidence
         target=profile or figure;matches=[]
+        info=line_evidence(pages,target.upper()) if profile else None
+        seen_frames=set()
         for candidate in plan['candidate_maps']:
             page=next(p for p in pages if p['page']==candidate['page']);page=self.map_page(path,sha,page)
+            if candidate['priority']==0 and re.fullmatch(r'Line \d+',target,re.I):
+                fitted=printed_grid.match(page,target,direction)
+                if fitted:
+                    matches.append(dict(fitted,location_figure=candidate['figure'],map_caption=candidate['caption']))
+                    result['candidates'].append(dict(candidate,status='matched',warnings=[]))
+                    continue
+            if info and len(page.get('raster_maps',[]))==1:
+                if page['page'] in seen_frames:continue
+                seen_frames.add(page['page'])
+                warnings=[]
+                try:
+                    fitted,reason=self.framed_route(path,sha,page,info,direction)
+                except Exception as error:
+                    fitted=None;reason='framed_map_read_failed'
+                    warnings.append(type(error).__name__+': '+str(error)[:110])
+                if fitted or reason not in ('frame_or_lines_missing','multiple_maps_or_inconsistent_graticule'):
+                    result['candidates'].append(dict(candidate,status='matched' if fitted else reason,
+                        raster_map_count=1,warnings=warnings))
+                    if fitted:matches.append(dict(fitted,location_figure=candidate['figure'],map_caption=candidate['caption']))
+                    continue
             labels=native_labels(page.get('words',[]))
             match_direction=direction
             # Exact-paper fallback for lettering converted to PDF outlines.
@@ -206,8 +264,15 @@ class SurveyLocationService:
             result['candidates'].append(dict(candidate,status='matched' if found else reason,warnings=warnings,
                 raster_map_count=len(page.get('raster_maps',[])),observed_path_count=len(survey_paths(page))))
             if found:matches.append(dict(found,location_figure=candidate['figure'],map_caption=candidate['caption']))
-        if len(matches)==1:
-            result.update(status='matched',match=matches[0])
+        incomplete=any(c.get('warnings') or c['status'] in ('map_line_label_not_unique','path_ambiguous','label_ambiguous') for c in result['candidates'])
+        if incomplete and any(m.get('estimate') for m in matches):
+            result['reason']='incomplete_or_ambiguous_search'
+        elif len(matches)==1:
+            fitted=bool(matches[0].get('estimate'))
+            needs_span=fitted and matches[0]['method']!=printed_grid.METHOD
+            if fitted:
+                plan.update(endpoint_scope='published_graticule_endpoints',extent_match_required=needs_span)
+            result.update(status='matched',match=matches[0],geographic_coordinates_inferred=fitted,extent_match_required=needs_span)
         elif len(matches)>1:result['reason']='multiple_matching_maps'
         else:result['reason']='no_unique_label_and_path'
         if sha==PDF_SHA:

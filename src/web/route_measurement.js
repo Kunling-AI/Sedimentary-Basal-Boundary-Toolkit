@@ -10,15 +10,23 @@ window.SedimentRouteMeasurement={async attach(box,s,ctx,data){
   let rows=[],activeGeo=null,activePoint=null,ready=false,chart,provider,connecting=null,sourceMode=data.default_coordinate_source||'automatic_endpoints';
   const mode=e('select');mode.setAttribute('aria-label',s.key+' 坐标来源');
   for(const [v,t]of [['automatic_endpoints','自动定位边缘两点'],['chart_pick','手动海图测量（高级）'],['known_coordinates','填写已有经纬度']]){const o=e('option',t);o.value=v;mode.append(o)}mode.value=sourceMode;
-  const approximate=data.coordinate_quality==='regional_sketch_estimate',digits=approximate?3:6;
+  const framed=['raster_graticule_estimate','vector_graticule_estimate'].includes(data.coordinate_quality),approximate=framed||data.coordinate_quality==='regional_sketch_estimate',digits=approximate?3:6;
   const allowance=data.estimated_registration_error_m??data.navigation_binding?.estimated_registration_error_m;
-  const approximationText='区域图估算定位'+(Number.isFinite(allowance)?' · 约 '+Math.round(allowance/1000)+' km 保守误差范围':'')+' · 非实测航迹，待核实';
+  const approximationText=framed?'位置图自动配准 · 仅估算两端'+(Number.isFinite(allowance)?' · 图内误差约 '+(allowance/1000).toFixed(2)+' km':'')+' · 非实测航迹，待核实':'区域图估算定位'+(Number.isFinite(allowance)?' · 约 '+Math.round(allowance/1000)+' km 保守误差范围':'')+' · 非实测航迹，待核实';
   const savedRoute=data.route_points||[],completeRoute=savedRoute.length>=2&&savedRoute[0].point_role==='start'&&savedRoute[savedRoute.length-1].point_role==='end';
   if(completeRoute){const o=e('option','使用已保存的路线坐标');o.value='saved_route';mode.append(o);if(sourceMode==='chart_pick')mode.value=sourceMode='saved_route';}
   const endpointSummary=e('div',undefined,'measurement-endpoints');endpointSummary.setAttribute('aria-label',s.key+' 起终点定位');box.append(endpointSummary);
   const tools=e('div',undefined,'measurement-tools');tools.append(e('span','坐标来源'),mode);box.append(tools);
   if(s.urls?.['survey_location.png']){const link=e('a','原文测线位置');link.href=s.urls['survey_location.png'];link.target='_blank';link.rel='noopener';tools.append(link)}
-  const missingLocation=e('section',undefined,'measurement-location-missing');missingLocation.hidden=true;missingLocation.setAttribute('role','status');missingLocation.append(e('strong','测线尚未取得地理坐标'));
+  const candidate=s.automatic_navigation?.paper_survey_location?.match?.estimate;
+  const partial=!!(s.automatic_navigation?.estimate_only && candidate?.route_points?.length===2);
+  if(partial || (framed && candidate)){
+    const info=candidate.evidence;
+    const label=partial?'原测线估值，未写入本期剖面':'图上测线估值';
+    const coords=candidate.route_points.map(p=>p.longitude_deg_e.toFixed(3)+'°, '+p.latitude_deg_n.toFixed(3)+'°').join(' → ');
+    box.append(e('p',label+'（经度、纬度） '+coords+'。PDF 第 '+candidate.page+' 页，'+info.control_count+' 个控制点，图上全长 '+info.length_km.toFixed(2)+' km，原文 '+info.reference_length_km+' km。','hint'));
+  }
+  const missingLocation=e('section',undefined,'measurement-location-missing');missingLocation.hidden=true;missingLocation.setAttribute('role','status');missingLocation.append(e('strong',partial?'本剖面的端点对应关系待核对':'测线尚未取得地理坐标'));
   const issues=e('ul'),bindingState=data.navigation_binding?.status;
   const reasons=bindingState==='geometry_changed'?['剖面点位已修改，旧坐标对应已失效，需要重新核对。']:bindingState==='profile_extrema_missing'?['当前剖面缺少两个可识别的边缘点。']:(s.automatic_navigation?.reasons||[]).filter(value=>typeof value==='string'&&value.trim());
   for(const reason of new Set(reasons.length?reasons:['已识别剖面边缘点，但缺少可对应此测线的经纬度依据。']))issues.append(e('li',reason));missingLocation.append(issues);
@@ -96,7 +104,7 @@ window.SedimentRouteMeasurement={async attach(box,s,ctx,data){
   const save=button('保存坐标并写入点表',async()=>{if(sourceMode==='automatic_endpoints')return;save.disabled=true;try{if(!confirmed.checked)throw Error('请先勾选位置与对应点确认。');if(sourceMode==='chart_pick'&&!ready)throw Error('海图尚未加载成功；请重试，或使用有依据的已有坐标。');const points=rows.map((r,i)=>{const p=choices.get(r.pid.value.trim());if(!p||!r.lon.value.trim()||!r.lat.value.trim())throw Error('请补齐每一行的经纬度和对应点。');return {...p,point_role:i===0?'start':i===rows.length-1?'end':'turn',longitude_deg_e:Number(r.lon.value),latitude_deg_n:Number(r.lat.value)}});
     if(sourceMode==='saved_route'){if(points.length!==route.length||points.some((p,i)=>p.longitude_deg_e!==route[i].longitude_deg_e||p.latitude_deg_n!==route[i].latitude_deg_n))throw Error('路线坐标已变化，请选择海图测量或填写已有经纬度。');await ctx.request('/api/postprocess/navigation',{job_id:ctx.job,section_key:s.key,record_id:data.record_id,assignments:points.map((p,i)=>({point_id:p.point_id,route_order:i})),confirmed:true,coordinates_reviewed:true,require_complete:true,evidence:evidence.value});}
     else await ctx.request('/api/navigation/measure',{job_id:ctx.job,section_key:s.key,geometry_fingerprint:data.geometry_fingerprint,points,coordinate_source:sourceMode,evidence:evidence.value,confirmed:true});status.textContent='已写入对应点行，正在刷新最终点表。';await ctx.onSaved(s.key)}catch(error){status.textContent=error.message;save.disabled=false}});
-  function automaticMode(){const automatic=sourceMode==='automatic_endpoints';for(const n of [fields,addTurn,evidence,label,save])n.hidden=automatic;if(automatic){const pair=[rows[0],rows[rows.length-1]];status.textContent=approximate&&pair.every(located)?approximationText:pair.every(located)&&pair.every(r=>choices.has(r.pid.value.trim()))?'已自动对应边缘两点，现有测线经纬度同步到最终点表，无需手动保存。':pair.every(located)?'已有测线坐标，但当前剖面缺少有效的端点对应。':'当前测线尚无可用地理坐标，暂不能在地图上显示。'}}
+  function automaticMode(){const automatic=sourceMode==='automatic_endpoints';for(const n of [fields,addTurn,evidence,label,save])n.hidden=automatic;if(automatic){const pair=[rows[0],rows[rows.length-1]];status.textContent=approximate&&pair.every(located)?approximationText:pair.every(located)&&pair.every(r=>choices.has(r.pid.value.trim()))?'已自动对应边缘两点，现有测线经纬度同步到最终点表，无需手动保存。':pair.every(located)?'已有测线坐标，但当前剖面缺少有效的端点对应。':partial?'原测线已估算，本幅剖面范围待核对。':'当前测线尚无可用地理坐标，暂不能在地图上显示。'}}
   box.append(e('p','仅S、T、E对应行填写两列经纬度；不会向整条恢复剖面插值。','hint'));renderRows();redraw();automaticMode();
   activeGeo=sourceMode==='chart_pick'?rows.find(r=>!located(r))||null:null;redraw();
   if(activeGeo)status.textContent='请在海图点击 '+name(activeGeo)+'；起点、终点分别标记为 S、E。';

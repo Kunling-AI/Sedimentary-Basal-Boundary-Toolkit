@@ -1,3 +1,7 @@
-# Historical scripts
+# 历史工具归档
 
-Earlier debugging, analysis, testing and packaging scripts are grouped by purpose for provenance. Some refer to absolute paths or modify historical workspaces. Use the current [tools](../../tools/), [workflows](../../workflows/) and [tests](../../tests/) for this release. The parent directory contains the original file inventory and checksums.
+这些脚本保留了本对话先前的调试、检查、发布、修补和打包过程，按 checks / analysis / packaging / iterations 分类。
+
+它们可能包含旧绝对路径，部分会修改旧目录，不能作为当前合集的运行入口。当前工具使用 src/、workflows/、tools/；检查使用 tests/。历史脚本只供查阅与追溯。
+
+完整来源及 SHA 见上一级的《历史工具清单.json》。没有重复收集图片结果页面、缓存及每次运行生成的数据副本。

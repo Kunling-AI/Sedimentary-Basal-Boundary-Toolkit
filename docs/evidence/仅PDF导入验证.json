@@ -106,9 +106,9 @@
       }
     }
   ],
-  "out": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\batches\\b_20261031_103757_52ce4786f47b\\tasks\\t_2bdfe1565a8ee0e7\\attempt_3\\results",
+  "out": "C:\\Users\\example\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\batches\\b_20261031_103757_52ce4786f47b\\tasks\\t_2bdfe1565a8ee0e7\\attempt_3\\results",
   "geographic_coordinates_generated": false,
-  "points_archive": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\batches\\b_20261031_103757_52ce4786f47b\\downloads\\points_13.zip",
+  "points_archive": "C:\\Users\\example\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\沉积底界工具合集\\runtime\\batches\\b_20261031_103757_52ce4786f47b\\downloads\\points_13.zip",
   "build": "20261031-pdf-only-v5",
   "total_candidate_points": 4998,
   "pending_connections": 2,

@@ -17,7 +17,7 @@ from engine.annotation_geometry import crosses_exclusion, load_exclusion
 from .stroke_thickness import local_thickness
 from engine.cukur_source import REFERENCE_SHA as CUKUR_PDF_SHA256, RESTORATION_COPIES
 
-REVISION='20261204-annotation-exclusion-v10'
+REVISION='20261221-native-contact-v11'
 T=preparation_tools();morph=T.region.morph;labels=T.region.labels
 REVIEW_LABELS={'thin_layer_overlap':'薄层或上下描线过近，局部位置仍需核对',
  'edge_contact_occluded':'底界靠近已识别图框，部分像素可能被遮挡',
@@ -601,6 +601,10 @@ def prepare(config,base,out):
     raw=[dict(id='raw_'+str(i),points_px=p.tolist()) for i,p in enumerate(paths)];write_json(out/'auto_centerline_before_cleanup.json',dict(boundaries=raw))
     sources,faults,cleanup,budgets,rejected=protected_sources(paths,disturbance,morph(disturbance|contact,5,'dilate'),excluded,region,fill,rgb,supported,frame_mask)
     if not sources:raise ValueError('排除图框后未取得可靠底界，核查候选已保留。')
+    if config.get('word_strokes_px') and not semantic_report:
+        report['native_contacts']=annotation_ink.recover_contacts(
+            config['word_strokes_px'], sources, region, floor, fill, target,
+            annotation_mask, frame_mask, symbol_report.get('arrow_boxes_px', ()))
     report.update(candidate_pixel_count=int(target.sum()),point_position_rule='zero crossing between observed sediment fill and bottom-connected background',
         stroke_anchor_count=len(anchor_audit),maximum_stroke_anchor_shift_px=.75,raster_smoothing=dict(method='bounded_local_quadratic',maximum_shift_px=.5,changed_point_count=len(smoothing_audit),sharp_corners_protected=True,partition_endpoints_fixed=True),fault_junctions=faults,constrained_fault_count=sum(bool(a.get('applied')) for a in faults),thin_layer_budgets=budgets,
         thin_protected_source_count=sum(a['thin_layer'] for a in budgets),frame_segment_exclusions=rejected,

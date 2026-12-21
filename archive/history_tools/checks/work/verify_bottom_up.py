@@ -31,7 +31,7 @@ ys=scan.raster_first_intersections(mask,excluded)
 assert ys[0]==5 and np.isnan(ys[1]) and ys[2]==9 and np.isnan(ys[3])
 
 # Strong color-invariance test: replace EVERY PDF fill/stroke color.
-pdf=next(Path('C:/Users/26766/Desktop/Lang2026_jiang/文献/files/63').glob('*.pdf'))
+pdf=next(Path('C:/Users/example/Desktop/Lang2026_jiang/文献/files/63').glob('*.pdf'))
 reader=PdfReader(pdf)
 paths=scan.utils.parse_form(reader.pages[8]['/Resources']['/XObject']['/I10'].get_object(),reader)
 args=(scan.utils.PANEL,scan.utils.FIGURE_WIDTH,scan.utils.FIGURE_HEIGHT)

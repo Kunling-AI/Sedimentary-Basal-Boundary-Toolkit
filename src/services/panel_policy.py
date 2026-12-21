@@ -11,17 +11,18 @@ from .results import table_tools
 VERSION = 'depth-first-panel-policy-v1'
 
 
-def figure_lines(figure):
+def figure_lines(figure, field='figure_text_lines_pt'):
     scale_x, scale_y = figure.get('render_scale', [1, 1])
     origin_x, origin_y = figure.get('crop_bbox_px', [0, 0])[:2]
     return [dict(text=str(line['text']), x0=line['x0'] * scale_x - origin_x,
                  x1=line['x1'] * scale_x - origin_x,
                  top=line['top'] * scale_y - origin_y,
-                 bottom=line['bottom'] * scale_y - origin_y)
-            for line in figure.get('figure_text_lines_pt', [])]
+                 bottom=line['bottom'] * scale_y - origin_y,
+                 vertical_order=line.get('vertical_order',0))
+            for line in figure.get(field, [])]
 
 
-def axis_reading(lines, box, domain):
+def axis_reading(lines, box, domain, *, framed=False):
     left, top, right, bottom = box
     width, height = right - left, bottom - top
     candidates = []
@@ -30,7 +31,15 @@ def axis_reading(lines, box, domain):
         band = [line for line in lines if top - 6 <= (line['top'] + line['bottom']) / 2 <= bottom + 6
                 and ((left - margin <= line['x0'] and line['x1'] <= left + 3) if side == 'left'
                      else (right - 3 <= line['x0'] and line['x1'] <= right + margin))]
-        text = ' '.join(line['text'] for line in band)
+        # Keep a rotated title together even when the numeric labels are
+        # interleaved with it in PDF reading order. Never reverse tick digits.
+        horizontal = [w for w in band if not w.get('vertical_order')]
+        titles = [' '.join(w['text'] for w in horizontal)]
+        for order in (-1,1):
+            vertical = [w for w in band if w.get('vertical_order')==order]
+            vertical.sort(key=lambda w:(round(w['x0']),order*w['top']))
+            titles.append(' '.join(w['text'] for w in vertical))
+        text = ' | '.join(titles)
         if domain == 'depth':
             match = re.search(r'(?:depth|深度|深さ)\s*(?:[/（(]|in\s*)?\s*(km|m|千米|米)(?![A-Za-z])', text, re.I)
             if not match:
@@ -43,7 +52,7 @@ def axis_reading(lines, box, domain):
             if not match:
                 continue
             unit = 'ms' if match[1].lower() in ('ms', '毫秒') else 's'
-        ticks = [[(line['top'] + line['bottom']) / 2, float(line['text'])] for line in band
+        ticks = [[(line['top'] + line['bottom']) / 2, float(line['text'])] for line in horizontal
                  if re.fullmatch(r'-?\d+(?:\.\d+)?', line['text'].strip())]
         try:
             ticks, fit, error = parse_ticks(ticks, minimum=3)
@@ -51,8 +60,17 @@ def axis_reading(lines, box, domain):
             continue
         if fit[0] <= 0 or ticks[-1][0] - ticks[0][0] < height * .35:
             continue
-        candidates.append(dict(unit=unit, ticks=ticks, side=side, source='source_pdf_panel_axis_text',
-                               linear_fit=fit, fit_max_error=error))
+        reading=dict(unit=unit, ticks=ticks, side=side, source='source_pdf_panel_axis_text',
+                     linear_fit=fit, fit_max_error=error)
+        # Digit centres can be a few pixels below the top stroke. Only adjust
+        # a printed zero next to a confirmed frame, never a nonzero first tick.
+        if framed and ticks[0][1]==0 and abs(ticks[0][0]-top)<=min(6,.2*(ticks[1][0]-ticks[0][0])):
+            shift=top+fit[1]/fit[0]
+            reading['label_ticks']=ticks
+            reading['ticks']=[[y+shift,v] for y,v in ticks]
+            reading['linear_fit']=[fit[0],-top*fit[0]]
+            reading['zero_reference']='printed_zero_at_top_frame'
+        candidates.append(reading)
     if not candidates:
         return None
     anchor = candidates[0]
@@ -101,8 +119,14 @@ def enrich_calibration(figure, box, calibration):
     depth, scale, original = calibration
     evidence = dict(original)
     lines = figure_lines(figure)
-    native_depth = axis_reading(lines, box, 'depth')
-    native_time = axis_reading(lines, box, 'time')
+    words = figure_lines(figure, 'axis_words_pt')
+    def read_vertical(domain):
+        if words:
+            reading=axis_reading(words,box,domain,framed=bool(figure.get('native_frames_pt')))
+            if reading:return reading
+        return axis_reading(lines,box,domain)
+    native_depth = read_vertical('depth')
+    native_time = read_vertical('time')
     native_horizontal = horizontal_reading(lines, box)
     axis_source = 'source_pdf_panel_axis_text' if figure.get('text_source', 'pdf_text') == 'pdf_text' else 'local_ocr_panel_axis_text_requires_review'
     for reading in (native_depth, native_time, native_horizontal):
@@ -116,6 +140,7 @@ def enrich_calibration(figure, box, calibration):
                         depth_axis_unit_source=native_depth['source'],
                         depth_calibration_method='source_pdf_panel_depth_ticks', native_depth_axis=native_depth)
     if native_time:
+        evidence['native_time_axis'] = native_time
         evidence['printed_time_axis'] = dict(unit=native_time['unit'], source=native_time['source'],
                                              ticks_figure_px=native_time['ticks'])
     if native_horizontal:

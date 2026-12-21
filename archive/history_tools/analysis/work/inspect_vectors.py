@@ -7,7 +7,7 @@ from pypdf import PdfReader
 from pypdf.generic import ContentStream
 
 ROOT = Path(__file__).resolve().parents[1]
-PDF = next(Path('C:/Users/26766/Desktop/Lang2026_jiang/文献/files/63').glob('*.pdf'))
+PDF = next(Path('C:/Users/example/Desktop/Lang2026_jiang/文献/files/63').glob('*.pdf'))
 reader = PdfReader(PDF)
 form = reader.pages[8]['/Resources']['/XObject']['/I10'].get_object()
 height = float(form['/BBox'][3])

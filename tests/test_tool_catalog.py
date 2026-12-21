@@ -29,7 +29,7 @@ assert not module.include(ROOT/'runtime/private/model_api.json')
 assert not module.include(ROOT/'.env')
 assert module.include(ROOT/'src/model_api/client.py')
 # File selection assertions cover all sharing boundaries without recompressing 100MB per check.
-files=[p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if module.include(p)]
+files=[p.relative_to(ROOT).as_posix() for p in module.public_files()]
 assert not any(name.startswith('runtime/') or '__pycache__' in name for name in files)
 assert 'skills/sediment-bottom-agent/SKILL.md' in files
 print(f"PASS: {len(catalog['groups'])} categories, {sum(len(g['tools']) for g in catalog['groups'])} current tools, {preserved} preserved + {len(adapted)} provenance-marked adapted engine files, and runtime-free share selection.")

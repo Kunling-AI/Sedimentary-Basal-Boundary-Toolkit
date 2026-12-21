@@ -1,6 +1,7 @@
 """Per-section coordinate bindings and TWT conversion; source results are immutable."""
 from pathlib import Path
 from datetime import datetime,timezone
+from navigation import framed_map,printed_grid
 from navigation.regional_estimate import METHOD as REGIONAL_METHOD,QUALITY as REGIONAL_QUALITY
 import copy,csv,hashlib,html,json,math,re,secrets,threading
 import numpy as np
@@ -20,6 +21,7 @@ from .directional_sampling import resample,parameters as sampling_parameters,DEF
 from .reference_curve import RasterEvidence
 from .automatic_endpoints import binding as automatic_endpoint_binding,VERSION as ENDPOINT_VERSION,METHOD as ENDPOINT_METHOD
 from .exposed_basement import complete as complete_exposed,VERSION as EXPOSED_VERSION,PREFIX as EXPOSED_PREFIX
+from . import zero_depth_ends
 
 CONVERSION_POLICY='explicit_after_extraction_v1'
 REVIEW_LINK_FIELDS=('from_node','to_node','status','connection_kind','reason','support','boundary_relation')
@@ -174,7 +176,7 @@ def label(point,order):
 def route_svg(record,bindings,path):
     route=route_points(record);world=np.array([mercator(*coordinate(p['longitude_deg_e'],p['latitude_deg_n'])) for p in route]);low=world.min(axis=0);span=np.ptp(world,axis=0);scale=min(680/max(span[0],1),310/max(span[1],1));xy=(world-low)*scale;xy[:,0]+=70;xy[:,1]=380-xy[:,1]
     e=lambda value:html.escape(str(value),quote=True)
-    title='Published map route coordinates - approximate graticule interpolation' if record.get('datum')=='published_geographic_graticule' else 'WGS84 route coordinates - schematic, verify against source map'
+    title='Published map route - estimated endpoints only' if record.get('coordinate_quality') in (framed_map.QUALITY,printed_grid.QUALITY) else 'Published map route coordinates - approximate graticule interpolation' if record.get('datum')=='published_geographic_graticule' else 'WGS84 route coordinates - schematic, verify against source map'
     height=max(560,460+len(route)*20)
     parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{height}" viewBox="0 0 900 {height}"><rect width="900" height="{height}" fill="#f4f8fa"/><text x="24" y="30" font-family="sans-serif" font-size="19">{title}</text>']
     if len(route)>1:parts.append('<polyline fill="none" stroke="#008b9f" stroke-width="3" points="'+' '.join(f'{p[0]:.2f},{p[1]:.2f}' for p in xy)+'"/>')
@@ -245,7 +247,21 @@ class PostprocessingService:
             if len(read_json(path).get('nodes',[]))<2:continue
             self.save('sampling',dict(job_id=ident,section_key=key,confirmed=True,automatic_initialization=True,**SAMPLING_DEFAULTS),return_view=False)
 
-    def effective_graph(self,job,source,graph=None,settings=None):
+    def effective_graph(self,job,source,graph=None,settings=None,*,include_zero_ends=True):
+        settings=self.settings(job,source) if settings is None else settings
+        result=self._edited_graph(job,source,graph,settings)
+        # Compute after sampling, so an endpoint cannot move the ordinary
+        # picks or consume their IDs. A user's geometry always takes priority.
+        if not include_zero_ends or settings.get('review') or settings.get('shared_boundaries'):
+            return result
+        spec_path=source/'point_table_export.json'
+        if not spec_path.is_file():return result
+        spec=read_json(spec_path).get('spec',{})
+        frame=section_config(source).get('frame_px') or spec.get('frame_px')
+        step=settings.get('sampling',{}).get('parameters',SAMPLING_DEFAULTS)['horizontal_step_px']
+        return zero_depth_ends.complete(source,result,frame,spec,lambda:self.axis(job,source,result,settings),step)
+
+    def _edited_graph(self,job,source,graph,settings):
         """Apply a reviewed geometry revision without mutating extraction output."""
         graph=read_json(source/'graph.json') if graph is None else graph
         settings=self.settings(job,source) if settings is None else settings
@@ -349,6 +365,7 @@ class PostprocessingService:
     def signature(self,ident):
         h=hashlib.sha256(('postprocessing-v20:survey-route-scale:'+CONVERSION_POLICY+SAMPLING_VERSION+REVIEW_VERSION+CONNECTION_VERSION+ENDPOINT_VERSION+EXPOSED_VERSION).encode())
         h.update(b'default-twt-time-axis-v1')
+        h.update(zero_depth_ends.VERSION.encode())
         job=self.state.jobs.get(ident)
         if job and any(selected_line(section_config(path.parent)) for path in sorted(job['out'].glob('section_*/job.json'))):
             h.update(b'liu-fig1-chainage-ranked-points-v1')
@@ -434,7 +451,7 @@ class PostprocessingService:
                 if ident in nodes:result.append(dict(point_id=row['point_id'],node_id=ident,pixel_x=nodes[ident]['pixel_x'],pixel_y=nodes[ident]['pixel_y']))
         used={p['node_id'] for p in result};pids=reserved|{p['point_id'] for p in result}|{n['export_point_id'] for n in graph['nodes'] if n.get('export_point_id')};index=len(result)+1
         for node in graph['nodes']:
-            if node['node_id'] in used or not node['node_id'].startswith(('SH_manual_shared_','RS_',EXPOSED_PREFIX,MANUAL_POINT_PREFIX)):continue
+            if node['node_id'] in used or not node['node_id'].startswith(('SH_manual_shared_','RS_',EXPOSED_PREFIX,MANUAL_POINT_PREFIX,zero_depth_ends.PREFIX)):continue
             pid=node.get('export_point_id')
             if not pid:
                 while f'p{index:04d}' in pids:index+=1
@@ -453,6 +470,7 @@ class PostprocessingService:
         if reference:axis=dict(axis,panel_origin_px=reference['origin_px'],coordinate_reference='panel_boundaries',x_km_per_px=reference['x_km_per_px'],depth_km_per_px=reference['depth_km_per_px'])
         if selected_line(section_config(source)):axis=dict(axis,point_numbering='left_to_right_P')
         view=dict(job_id=ident,section_key=key,geometry_fingerprint=section_fingerprint(source),axis_info=axis,choices=self.choices(source,graph),route_points=route_points(record),record_id=record['record_id'] if record else None,navigation_binding=binding,point_navigation_summary=summary,route_markers=markers,reusable_routes=self.state.navigation.reusable_routes(job,source,spec),reference_page=record.get('reference_page') if record else None,coordinate_quality=record.get('coordinate_quality') if record else None,estimated_registration_error_m=record.get('estimated_registration_error_m') if record else None,review_saved=bool(settings.get('review')),review_confidence_summary=graph.get('review_confidence_summary'),shared_boundaries=settings.get('shared_boundaries',[]),shared_boundary_summary=graph.get('shared_boundary_summary'),sampling=settings.get('sampling',{}).get('parameters',SAMPLING_DEFAULTS),sampling_summary=graph.get('sampling_summary'),sampling_undo_available='sampling_undo' in settings,time_depth_settings={k:v for k,v in settings.get('time_depth',{}).items() if k!='curve_csv'},time_depth_curve_csv=settings.get('time_depth',{}).get('curve_csv',''),time_depth_status=conversion)
+        if graph.get('zero_depth_ends'):view['zero_depth_ends']=graph['zero_depth_ends']
         if include_editor:
             view['editor_graph']=editor_geometry(graph)
         return view
@@ -466,7 +484,7 @@ class PostprocessingService:
             if saved.get('record_id')==record['record_id']:return saved
             if saved.get('record_id') and saved['record_id'] in [record.get('supersedes_record_id'),*record.get('supersedes_record_ids',[])]:
                 return dict(saved,record_id=record['record_id'],binding_reused_from_record_id=saved['record_id'])
-        result=automatic_endpoint_binding(self.choices(source,graph),record)
+        result=automatic_endpoint_binding(self.choices(source,graph),record,section_config(source).get('frame_px'))
         key='root' if source==job['out'] else source.name;path=self.root/job['id']/key/'current.json'
         stale=not settings and path.is_file() and read_json(path).get('basis')!=self.basis(job,source)
         added_geometry=any(n.get('point_kind')==MANUAL_POINT_KIND for n in graph.get('nodes',[]))
@@ -489,14 +507,15 @@ class PostprocessingService:
         reviewed=bool(record and (user_reviewed(record) or binding.get('coordinates_reviewed')))
         validated=reviewed or binding.get('source_validated',False)
         bound_complete=has_start and has_end and len(markers)==len(route) and validated
-        approximate=bool(record and record.get('coordinate_quality')==REGIONAL_QUALITY)
+        approximate=bool(record and record.get('coordinate_quality') in (REGIONAL_QUALITY,framed_map.QUALITY,printed_grid.QUALITY))
         complete=bound_complete and not approximate
         status='approximate' if bound_complete and approximate else 'complete' if complete else 'route_missing' if not route else 'endpoint_missing' if not (has_start and has_end) else 'binding_pending'
         return dict(route_vertex_count=len(route),bound_vertex_count=len(markers),unmatched_vertex_count=len(route)-len(markers),has_start=has_start,has_end=has_end,coordinates_reviewed=reviewed,coordinates_validated=bool(validated and not approximate),binding_coordinates_reviewed=binding.get('coordinates_reviewed') is True,approximate=approximate,binding_method=binding.get('method'),complete=complete,status=status,interpolated_point_count=0,coordinate_quality=record.get('coordinate_quality') if record else None),sorted(markers,key=lambda p:p['route_order'])
 
     def save(self,kind,payload,*,return_view=True):
         with self.lock:
-            ident=payload.get('job_id');key=payload.get('section_key');job,source,raw,spec=self.inputs(ident,key);current=self.settings(job,source);graph=self.effective_graph(job,source,raw,current)
+            ident=payload.get('job_id');key=payload.get('section_key');job,source,raw,spec=self.inputs(ident,key);current=self.settings(job,source)
+            graph=self.effective_graph(job,source,raw,current,include_zero_ends=kind not in ('sampling','shared-boundary'))
             if payload.get('confirmed') is not True:raise ValueError('请先核对并确认本剖面的设置。')
             if kind in ('origin','axis') and 'expected_origin_px' in payload:
                 reference=boundary_reference(source,spec,self.axis(job,source,graph,current)) or {}
@@ -504,7 +523,12 @@ class PostprocessingService:
                     raise ValueError('原点已在其他页面更改，请刷新后重新核对。')
             if kind=='review':
                 full=self.geometry_base(raw,current)
-                current['review']=self._review(payload,source,full,current.get('review',{}).get('added_nodes',[]))
+                previous=list(current.get('review',{}).get('added_nodes',[]))
+                if graph.get('zero_depth_ends'):
+                    derived=[n for n in graph['nodes'] if n['node_id'].startswith(zero_depth_ends.PREFIX)]
+                    full['nodes'].extend(derived)
+                    previous.extend(derived)
+                current['review']=self._review(payload,source,full,previous)
                 before={n['node_id']:(n['pixel_x'],n['pixel_y']) for n in graph['nodes']}
                 after={n['node_id']:(n['pixel_x'],n['pixel_y']) for n in current['review']['nodes']}
                 if before!=after:current.pop('navigation',None)
@@ -652,11 +676,13 @@ class PostprocessingService:
         suppressed=set(graph.get('sampling_suppressed_node_ids',[]));rows=[row for row in rows if node_for(row) not in deleted|suppressed]
         existing={node_for(row) for row in rows};choices={p['node_id']:p for p in self.choices(source,graph)}
         for node in graph.get('nodes',[]):
-            if node['node_id'] in existing or not node['node_id'].startswith(('SH_manual_shared_','RS_',EXPOSED_PREFIX,MANUAL_POINT_PREFIX)):continue
+            if node['node_id'] in existing or not node['node_id'].startswith(('SH_manual_shared_','RS_',EXPOSED_PREFIX,MANUAL_POINT_PREFIX,zero_depth_ends.PREFIX)):continue
             row={key:'' for key in columns};row.update(spec.get('identity',{}));row.update(point_id=choices[node['node_id']]['point_id'],
                 x_type=spec.get('x_type','unscaled_pending_review'),notes='node_id='+node['node_id']+'; geometry_source='+('directional_sampling' if node['node_id'].startswith('RS_') else 'observed_exposed_basement' if node['node_id'].startswith(EXPOSED_PREFIX) else 'user_reviewed_shared_boundary'))
             if node.get('point_kind')==MANUAL_POINT_KIND:
                 row['notes']='node_id='+node['node_id']+'; point_origin=manual_addition'
+            elif node.get('point_kind')==zero_depth_ends.KIND:
+                row['notes']='node_id='+node['node_id']+'; point_origin=observed_zero_depth; edge='+node['node_id'].split('_')[1]
             if spec.get('x_km_per_px') is not None and spec.get('x_left_px') is not None:row['chainage_km']=(node['pixel_x']-spec['x_left_px'])*spec['x_km_per_px']
             if spec.get('depth_km_per_px') is not None and spec.get('depth_zero_px') is not None:
                 row['depth_km']=(node['pixel_y']-spec['depth_zero_px'])*spec['depth_km_per_px'];row['depth_method']=spec.get('depth_method') or 'direct_depth'
@@ -740,12 +766,25 @@ class PostprocessingService:
                     row['notes']+='; direct_depth_status=geometry_changed_requires_depth_calibration';row['depth_km']='';row['depth_method']=''
             if assignment and route[assignment['route_order']].get('point_role') in ('start','turn','end'):
                 point=route[assignment['route_order']];row['longitude_deg_e']=format(point['longitude_deg_e'],'.8f');row['latitude_deg_n']=format(point['latitude_deg_n'],'.8f');row['navigation_method']=record.get('navigation_method','chart_direct_measurement') if record.get('review_status')=='user_reviewed_chart_measurement' else 'published_line_map'
+                if record.get('coordinate_quality') in (framed_map.QUALITY,printed_grid.QUALITY):
+                    row['longitude_deg_e']=format(point['longitude_deg_e'],'.3f')
+                    row['latitude_deg_n']=format(point['latitude_deg_n'],'.3f')
+                    row['notes']=row['notes'].replace('无可靠导航或测线配准依据，经纬度留空。','')
+                    row['notes']+='; coordinate_status=approximate; 图框配准端点估值，非实测航迹，待核实。'
                 if record.get('coordinate_quality')==REGIONAL_QUALITY:
                     row['longitude_deg_e']=format(point['longitude_deg_e'],'.3f');row['latitude_deg_n']=format(point['latitude_deg_n'],'.3f');row['navigation_method']=REGIONAL_METHOD
                     row['notes']=row['notes'].replace('无可靠导航或测线配准依据，经纬度留空。','区域示意图估算定位，非原始航迹坐标。')
                     row['notes']+='; coordinate_status=approximate; uncertainty_kind=conservative_allowance_not_confidence_interval; profile_extent_correspondence=schematic'
                 row['notes']+='; route_point_role='+point['point_role']+'; route_point_order='+str(assignment['route_order'])+'; route_node_binding='+('automatic_profile_extrema' if assignment.get('binding_method')==ENDPOINT_METHOD else 'user_reviewed')+'; route_record_id='+record['record_id']
                 row['notes']+='; final_navigation_status=bound_route_vertex; route_coordinate_source='+record.get('navigation_method','')+'; coordinate_quality='+str(record.get('coordinate_quality') or record.get('review_status',''))+'; estimated_registration_error_m='+str(record.get('estimated_registration_error_m',''))
+            # A verified zero-line pick reads zero directly, even before a
+            # velocity model is imported. Never zero a moved or unknown pick.
+            zero_pick=bool(node and node.get('point_kind')==zero_depth_ends.KIND
+                and not node.get('manual_modified') and reference and reference.get('origin_px')
+                and node['pixel_y']==reference['origin_px'][1]
+                and zero_depth_ends.zero_at_top(axis,spec,reference['frame_px']))
+            if zero_pick:
+                row.update(depth_km='0',depth_method='direct_depth')
             if axis.get('travel_time_kind')=='owt':
                 row['twt_ms']=''
                 if row.get('depth_method')=='TWT_converted':
@@ -755,7 +794,7 @@ class PostprocessingService:
                     row['notes']+='; original_travel_time='+format(original,'.9g')+'; original_time_unit='+axis['unit']+'; travel_time_kind=owt'
             if is_twt_axis(axis) and axis.get('calibrated') and node:
                 raw=axis['linear_fit'][0]*node['pixel_'+axis['axis']]+axis['linear_fit'][1];t=raw/(1000 if axis['unit']=='ms' else 1)
-                if abs(t)<1e-12:t=0.;raw=0.
+                if zero_pick or abs(t)<1e-12:t=0.;raw=0.
                 milliseconds=t*1000
                 row['twt_ms']=format(milliseconds,'.9g')
                 direct=row.get('depth_method')=='direct_depth' and finite_depth(row)
@@ -806,6 +845,7 @@ class PostprocessingService:
             if row.get('depth_km','') in ('',None):row['notes']+='; depth_status=not_calibrated_or_not_converted'
             elif float(row['depth_km'])<0:row['notes']+='; depth_status=above_zero_reference_needs_review'
         write_json(target/'data_completeness.json',meta['data_completeness']);files.append('data_completeness.json')
+        if graph.get('zero_depth_ends'):meta['zero_depth_ends']=graph['zero_depth_ends']
         if graph.get('exposed_basement_audit'):
             write_json(target/'exposed_basement_audit.json',graph['exposed_basement_audit']);files.append('exposed_basement_audit.json');meta['exposed_basement_audit']=graph['exposed_basement_audit']
         meta['files']=files;write_json(target/'postprocessing.json',meta);files.append('postprocessing.json');return rows,out_columns,meta

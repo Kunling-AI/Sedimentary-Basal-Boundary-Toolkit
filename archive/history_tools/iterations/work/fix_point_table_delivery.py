@@ -4,8 +4,8 @@ from PIL import Image
 root=Path(__file__).resolve().parents[1];out=root/'outputs';app=out/'sediment_bottom_app'
 sys.path.insert(0,str(app/'engine'))
 import point_table,validated_bottom,auto_paper
-manual=Path('C:/Users/26766/Desktop/Lang2026_Fig9_F2_T80_restored_basement_1.csv')
-requirement=Path('C:/Users/26766/Documents/Codex/2026-10-17/tu/outputs/点坐标表填写要求.xlsx')
+manual=Path('C:/Users/example/Desktop/Lang2026_Fig9_F2_T80_restored_basement_1.csv')
+requirement=Path('C:/Users/example/Documents/Codex/2026-10-17/tu/outputs/点坐标表填写要求.xlsx')
 manual_hash=hashlib.sha256(manual.read_bytes()).hexdigest()
 with manual.open(encoding='utf-8-sig',newline='') as f:
     reader=csv.DictReader(f);reference=reader.fieldnames;manual_rows=list(reader)

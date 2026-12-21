@@ -2,43 +2,43 @@
   {
     "path": "src/batch_import/export_layout.py",
     "symbol": "verified_stages",
-    "line": 23,
+    "line": 24,
     "kind": "FunctionDef"
   },
   {
     "path": "src/batch_import/export_layout.py",
     "symbol": "read",
-    "line": 38,
+    "line": 39,
     "kind": "FunctionDef"
   },
   {
     "path": "src/batch_import/export_layout.py",
     "symbol": "component",
-    "line": 43,
+    "line": 44,
     "kind": "FunctionDef"
   },
   {
     "path": "src/batch_import/export_layout.py",
     "symbol": "paper_name",
-    "line": 52,
+    "line": 53,
     "kind": "FunctionDef"
   },
   {
     "path": "src/batch_import/export_layout.py",
     "symbol": "period_title",
-    "line": 65,
+    "line": 66,
     "kind": "FunctionDef"
   },
   {
     "path": "src/batch_import/export_layout.py",
     "symbol": "ExportRegistry",
-    "line": 87,
+    "line": 90,
     "kind": "ClassDef"
   },
   {
     "path": "src/batch_import/export_layout.py",
     "symbol": "ExportLayout",
-    "line": 113,
+    "line": 116,
     "kind": "ClassDef"
   },
   {
@@ -120,87 +120,99 @@
     "kind": "FunctionDef"
   },
   {
+    "path": "src/engine/annotation_geometry.py",
+    "symbol": "load_exclusion",
+    "line": 9,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/engine/annotation_geometry.py",
+    "symbol": "crosses_exclusion",
+    "line": 17,
+    "kind": "FunctionDef"
+  },
+  {
     "path": "src/engine/auto_paper.py",
     "symbol": "known_depth_axis_spec",
-    "line": 31,
+    "line": 33,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "known_depth_axis_unit",
-    "line": 39,
+    "line": 42,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "depth_ticks_in_km",
-    "line": 44,
+    "line": 47,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "geometric_depth_ticks",
-    "line": 51,
+    "line": 54,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "detect_panels",
-    "line": 84,
+    "line": 87,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "ocr",
-    "line": 194,
+    "line": 197,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "glyphs",
-    "line": 208,
+    "line": 211,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "normalized",
-    "line": 219,
+    "line": 222,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "fit_depth_ticks",
-    "line": 226,
+    "line": 229,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "infer_calibration",
-    "line": 248,
+    "line": 251,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "shared_figure_depth_axis",
-    "line": 390,
+    "line": 397,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "apply_shared_figure_depth_axis",
-    "line": 413,
+    "line": 420,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "write_batch_review",
-    "line": 427,
+    "line": 434,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/auto_paper.py",
     "symbol": "run",
-    "line": 441,
+    "line": 448,
     "kind": "FunctionDef"
   },
   {
@@ -297,6 +309,12 @@
     "path": "src/engine/centerline_geometry.py",
     "symbol": "constrain_faults",
     "line": 278,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/engine/cukur_source.py",
+    "symbol": "checked_panels",
+    "line": 23,
     "kind": "FunctionDef"
   },
   {
@@ -474,123 +492,147 @@
     "kind": "FunctionDef"
   },
   {
+    "path": "src/engine/figure_scale.py",
+    "symbol": "apply_figure_scales",
+    "line": 4,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/engine/geologic_stage.py",
+    "symbol": "period",
+    "line": 25,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/engine/geologic_stage.py",
+    "symbol": "stratigraphic_unit",
+    "line": 34,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/engine/geologic_stage.py",
+    "symbol": "translate_stage",
+    "line": 44,
+    "kind": "FunctionDef"
+  },
+  {
     "path": "src/engine/point_table.py",
     "symbol": "schema_fields",
-    "line": 18,
+    "line": 20,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "package_result",
-    "line": 23,
+    "line": 25,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "caption_profile_id",
-    "line": 60,
+    "line": 62,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "verified_figure_metadata",
-    "line": 73,
+    "line": 75,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "verified_yu_metadata",
-    "line": 102,
+    "line": 104,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "literature_search",
-    "line": 135,
+    "line": 137,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "number",
-    "line": 155,
+    "line": 157,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "token",
-    "line": 159,
+    "line": 161,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "stage",
-    "line": 165,
+    "line": 167,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "document_context",
-    "line": 181,
+    "line": 184,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "section_context",
-    "line": 204,
+    "line": 207,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "automatic_panel",
-    "line": 222,
+    "line": 225,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "panel_frame",
-    "line": 226,
+    "line": 229,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "distance_scale",
-    "line": 233,
+    "line": 236,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "printed_distance_origin",
-    "line": 241,
+    "line": 244,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "unsupported_depth_origin",
-    "line": 249,
+    "line": 252,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "build_spec",
-    "line": 257,
+    "line": 260,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "rows_for",
-    "line": 341,
+    "line": 352,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "write_export",
-    "line": 363,
+    "line": 374,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/point_table.py",
     "symbol": "package_tables",
-    "line": 397,
+    "line": 408,
     "kind": "FunctionDef"
   },
   {
@@ -644,181 +686,187 @@
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "locate",
-    "line": 34,
+    "line": 35,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "write_json",
-    "line": 39,
+    "line": 40,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "table",
-    "line": 43,
+    "line": 44,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "sample_region",
-    "line": 49,
+    "line": 50,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "interface_scores",
-    "line": 57,
+    "line": 58,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "point_is_interface",
-    "line": 69,
+    "line": 70,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "validate_link",
-    "line": 77,
+    "line": 78,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "all_vector_hits",
-    "line": 100,
+    "line": 101,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "raster_hits",
-    "line": 127,
+    "line": 128,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "draw_sources",
-    "line": 138,
+    "line": 139,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "grow",
-    "line": 144,
+    "line": 145,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "frame_aligned",
-    "line": 148,
+    "line": 149,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "remove_frame_segments",
-    "line": 160,
+    "line": 161,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "frame_guard_mask",
-    "line": 179,
+    "line": 180,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "validate_frame",
-    "line": 185,
+    "line": 186,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "seeded_components",
-    "line": 195,
+    "line": 196,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "prepare_pdf",
-    "line": 212,
+    "line": 213,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "prepare_generic",
-    "line": 300,
+    "line": 301,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "nearest_connections",
-    "line": 354,
+    "line": 355,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "assign_chains",
-    "line": 394,
+    "line": 400,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "add_display_metadata",
-    "line": 412,
+    "line": 418,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "physical",
-    "line": 508,
+    "line": 515,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "run",
-    "line": 522,
+    "line": 529,
     "kind": "FunctionDef"
   },
   {
     "path": "src/engine/validated_bottom.py",
     "symbol": "render",
-    "line": 677,
+    "line": 689,
     "kind": "FunctionDef"
   },
   {
     "path": "src/model_api/client.py",
     "symbol": "NoRedirect",
-    "line": 12,
+    "line": 13,
     "kind": "ClassDef"
   },
   {
     "path": "src/model_api/client.py",
     "symbol": "validate_destination",
-    "line": 16,
+    "line": 17,
     "kind": "FunctionDef"
   },
   {
     "path": "src/model_api/client.py",
     "symbol": "build_request",
-    "line": 25,
+    "line": 26,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/model_api/client.py",
+    "symbol": "system_proxy_handler",
+    "line": 41,
     "kind": "FunctionDef"
   },
   {
     "path": "src/model_api/client.py",
     "symbol": "extract_answer",
-    "line": 40,
+    "line": 55,
     "kind": "FunctionDef"
   },
   {
     "path": "src/model_api/client.py",
     "symbol": "respond",
-    "line": 57,
+    "line": 72,
     "kind": "FunctionDef"
   },
   {
     "path": "src/model_api/client.py",
     "symbol": "stamp",
-    "line": 91,
+    "line": 106,
     "kind": "FunctionDef"
   },
   {
@@ -872,25 +920,115 @@
   {
     "path": "src/navigation/automatic.py",
     "symbol": "mentions",
-    "line": 66,
+    "line": 68,
     "kind": "FunctionDef"
   },
   {
     "path": "src/navigation/automatic.py",
     "symbol": "explicit_route",
-    "line": 70,
+    "line": 72,
     "kind": "FunctionDef"
   },
   {
     "path": "src/navigation/automatic.py",
     "symbol": "section_direction",
-    "line": 107,
+    "line": 109,
     "kind": "FunctionDef"
   },
   {
     "path": "src/navigation/automatic.py",
     "symbol": "vector_map",
-    "line": 120,
+    "line": 122,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "bands",
+    "line": 16,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "frame_axis",
+    "line": 21,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "frame",
+    "line": 35,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "components",
+    "line": 52,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "line_candidates",
+    "line": 75,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "label_tiles",
+    "line": 101,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "read_tiles",
+    "line": 132,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "controls_from_ticks",
+    "line": 168,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "line_evidence",
+    "line": 200,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "recognize",
+    "line": 225,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "label_agrees",
+    "line": 238,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "match_line",
+    "line": 244,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "accepts_span",
+    "line": 309,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "profile_matches",
+    "line": 321,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/framed_map.py",
+    "symbol": "valid_record",
+    "line": 334,
     "kind": "FunctionDef"
   },
   {
@@ -939,6 +1077,36 @@
     "path": "src/navigation/pdf_context.py",
     "symbol": "inspect_pdf",
     "line": 6,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/printed_grid.py",
+    "symbol": "valid_record",
+    "line": 11,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/printed_grid.py",
+    "symbol": "group_direction",
+    "line": 23,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/printed_grid.py",
+    "symbol": "numbered_labels",
+    "line": 41,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/printed_grid.py",
+    "symbol": "fit_axis",
+    "line": 66,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/navigation/printed_grid.py",
+    "symbol": "match",
+    "line": 86,
     "kind": "FunctionDef"
   },
   {
@@ -1038,6 +1206,24 @@
     "kind": "FunctionDef"
   },
   {
+    "path": "src/paper_import/bukhari_depth.py",
+    "symbol": "locate",
+    "line": 32,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/paper_import/bukhari_depth.py",
+    "symbol": "calibration",
+    "line": 79,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/paper_import/bukhari_depth.py",
+    "symbol": "prepare_contact",
+    "line": 92,
+    "kind": "FunctionDef"
+  },
+  {
     "path": "src/paper_import/captions.py",
     "symbol": "semantic_text",
     "line": 26,
@@ -1057,74 +1243,116 @@
   },
   {
     "path": "src/paper_import/captions.py",
-    "symbol": "native_text_lines",
+    "symbol": "restoration_decision",
     "line": 105,
     "kind": "FunctionDef"
   },
   {
     "path": "src/paper_import/captions.py",
+    "symbol": "native_text_lines",
+    "line": 122,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/paper_import/captions.py",
     "symbol": "find_captions",
-    "line": 127,
+    "line": 144,
     "kind": "FunctionDef"
   },
   {
     "path": "src/paper_import/captions.py",
     "symbol": "infer_crop",
-    "line": 164,
+    "line": 186,
     "kind": "FunctionDef"
   },
   {
     "path": "src/paper_import/captions.py",
     "symbol": "native_frames",
-    "line": 208,
+    "line": 230,
     "kind": "FunctionDef"
   },
   {
     "path": "src/paper_import/captions.py",
     "symbol": "align_frame",
-    "line": 227,
+    "line": 265,
     "kind": "FunctionDef"
   },
   {
     "path": "src/paper_import/captions.py",
     "symbol": "open_frame_panels",
-    "line": 255,
+    "line": 293,
     "kind": "FunctionDef"
   },
   {
     "path": "src/paper_import/discovery.py",
     "symbol": "fingerprint",
-    "line": 19,
+    "line": 24,
     "kind": "FunctionDef"
   },
   {
     "path": "src/paper_import/discovery.py",
     "symbol": "ocr_lines",
-    "line": 26,
+    "line": 31,
     "kind": "FunctionDef"
   },
   {
     "path": "src/paper_import/discovery.py",
     "symbol": "needs_local_ocr",
-    "line": 44,
+    "line": 49,
     "kind": "FunctionDef"
   },
   {
     "path": "src/paper_import/discovery.py",
     "symbol": "orient_objects",
-    "line": 51,
+    "line": 56,
     "kind": "FunctionDef"
   },
   {
     "path": "src/paper_import/discovery.py",
     "symbol": "raster_region",
-    "line": 63,
+    "line": 68,
     "kind": "FunctionDef"
   },
   {
     "path": "src/paper_import/discovery.py",
     "symbol": "discover",
-    "line": 91,
+    "line": 96,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/paper_import/scale_bars.py",
+    "symbol": "native_bars",
+    "line": 6,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/paper_import/selected_restorations.py",
+    "symbol": "Figure",
+    "line": 17,
+    "kind": "ClassDef"
+  },
+  {
+    "path": "src/paper_import/selected_restorations.py",
+    "symbol": "locate",
+    "line": 73,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/paper_import/selected_restorations.py",
+    "symbol": "calibration",
+    "line": 140,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/paper_import/selected_restorations.py",
+    "symbol": "_retain_fault_fill",
+    "line": 159,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/paper_import/selected_restorations.py",
+    "symbol": "prepare_contact",
+    "line": 188,
     "kind": "FunctionDef"
   },
   {
@@ -1152,9 +1380,27 @@
     "kind": "FunctionDef"
   },
   {
+    "path": "src/paper_import/word_strokes.py",
+    "symbol": "_sample",
+    "line": 7,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/paper_import/word_strokes.py",
+    "symbol": "word_strokes",
+    "line": 41,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/paper_import/word_strokes.py",
+    "symbol": "in_panel",
+    "line": 71,
+    "kind": "FunctionDef"
+  },
+  {
     "path": "src/server/bootstrap.py",
     "symbol": "main",
-    "line": 9,
+    "line": 10,
     "kind": "FunctionDef"
   },
   {
@@ -1166,175 +1412,229 @@
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "write_json",
-    "line": 25,
-    "kind": "FunctionDef"
-  },
-  {
-    "path": "src/services/adaptive_preparation.py",
-    "symbol": "frame_evidence",
     "line": 27,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
+    "symbol": "frame_evidence",
+    "line": 29,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/adaptive_preparation.py",
     "symbol": "component_pixels",
-    "line": 73,
+    "line": 75,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "known_basal_pattern",
-    "line": 82,
+    "line": 84,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "filter_known_gray_sediment",
-    "line": 88,
+    "line": 90,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "basal_contact_target",
-    "line": 149,
+    "line": 151,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "annotation_box_mask",
-    "line": 173,
+    "line": 175,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "bottom_legend_mask",
-    "line": 192,
+    "line": 194,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "remove_vertical_target_runs",
-    "line": 226,
+    "line": 228,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "split_near_vertical_faults",
-    "line": 236,
+    "line": 238,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "learning_seeds",
-    "line": 250,
+    "line": 252,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "anchor_visible_stroke",
-    "line": 270,
+    "line": 272,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "smooth_visible_stroke",
-    "line": 298,
+    "line": 300,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "protected_sources",
-    "line": 309,
+    "line": 311,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "refine_labels",
-    "line": 373,
+    "line": 375,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "prepare",
-    "line": 455,
+    "line": 457,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_preparation.py",
     "symbol": "audit_nodes",
-    "line": 612,
+    "line": 627,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/adaptive_runner.py",
     "symbol": "main",
-    "line": 15,
+    "line": 18,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/annotation_ink.py",
+    "symbol": "panel_text_boxes",
+    "line": 10,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/annotation_ink.py",
+    "symbol": "_components",
+    "line": 25,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/annotation_ink.py",
+    "symbol": "_arrow",
+    "line": 40,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/annotation_ink.py",
+    "symbol": "_text_runs",
+    "line": 87,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/annotation_ink.py",
+    "symbol": "detect",
+    "line": 120,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/annotation_ink.py",
+    "symbol": "recover_contacts",
+    "line": 168,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/annotation_ink.py",
+    "symbol": "save_mask",
+    "line": 228,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/automatic_endpoints.py",
     "symbol": "extrema",
-    "line": 13,
+    "line": 14,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/automatic_endpoints.py",
     "symbol": "binding",
-    "line": 22,
+    "line": 23,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/automatic_navigation.py",
     "symbol": "write_json",
-    "line": 51,
+    "line": 56,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/automatic_navigation.py",
     "symbol": "effective_identity",
-    "line": 54,
+    "line": 59,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/automatic_navigation.py",
     "symbol": "AutomaticNavigationService",
-    "line": 60,
+    "line": 65,
     "kind": "ClassDef"
   },
   {
     "path": "src/services/axis_types.py",
+    "symbol": "time_axis_label",
+    "line": 17,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/axis_types.py",
     "symbol": "time_unit",
-    "line": 8,
+    "line": 33,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/axis_types.py",
+    "symbol": "is_twt_axis",
+    "line": 38,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/axis_types.py",
     "symbol": "candidate",
-    "line": 16,
+    "line": 42,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/axis_types.py",
     "symbol": "detect",
-    "line": 24,
+    "line": 54,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/boundary_connections.py",
     "symbol": "_ordered",
-    "line": 20,
+    "line": 21,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/boundary_connections.py",
     "symbol": "reconnect",
-    "line": 38,
+    "line": 39,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/boundary_connections.py",
     "symbol": "assess",
-    "line": 98,
+    "line": 100,
     "kind": "FunctionDef"
   },
   {
@@ -1388,55 +1688,55 @@
   {
     "path": "src/services/exposed_basement.py",
     "symbol": "applicable",
-    "line": 18,
+    "line": 19,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/exposed_basement.py",
     "symbol": "evidence",
-    "line": 24,
+    "line": 26,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/exposed_basement.py",
     "symbol": "bare_interval",
-    "line": 47,
+    "line": 49,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/exposed_basement.py",
     "symbol": "connector",
-    "line": 57,
+    "line": 59,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/exposed_basement.py",
     "symbol": "routes",
-    "line": 84,
+    "line": 86,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/exposed_basement.py",
     "symbol": "apply_routes",
-    "line": 142,
+    "line": 145,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/exposed_basement.py",
     "symbol": "complete",
-    "line": 188,
+    "line": 194,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/exposed_basement.py",
     "symbol": "finalize",
-    "line": 210,
+    "line": 218,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/exposed_basement.py",
     "symbol": "emit_full",
-    "line": 240,
+    "line": 251,
     "kind": "FunctionDef"
   },
   {
@@ -1496,43 +1796,43 @@
   {
     "path": "src/services/joint_export.py",
     "symbol": "source_hash",
-    "line": 19,
+    "line": 20,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/joint_export.py",
     "symbol": "uncertain",
-    "line": 36,
+    "line": 37,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/joint_export.py",
     "symbol": "user_reviewed",
-    "line": 40,
+    "line": 41,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/joint_export.py",
     "symbol": "section_fingerprint",
-    "line": 44,
+    "line": 45,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/joint_export.py",
     "symbol": "matched_record",
-    "line": 53,
+    "line": 54,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/joint_export.py",
     "symbol": "analysis_allows",
-    "line": 83,
+    "line": 86,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/joint_export.py",
     "symbol": "JointExportService",
-    "line": 89,
+    "line": 92,
     "kind": "ClassDef"
   },
   {
@@ -1563,6 +1863,18 @@
     "path": "src/services/line_continuity.py",
     "symbol": "audit",
     "line": 4,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/liu_chainage.py",
+    "symbol": "selected_line",
+    "line": 18,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/liu_chainage.py",
+    "symbol": "map_calibration",
+    "line": 24,
     "kind": "FunctionDef"
   },
   {
@@ -1598,103 +1910,115 @@
   {
     "path": "src/services/panel_policy.py",
     "symbol": "axis_reading",
-    "line": 24,
+    "line": 25,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/panel_policy.py",
     "symbol": "horizontal_reading",
-    "line": 70,
+    "line": 88,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/panel_policy.py",
     "symbol": "enrich_calibration",
-    "line": 100,
+    "line": 118,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/panel_policy.py",
     "symbol": "describe",
-    "line": 138,
+    "line": 163,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/panel_policy.py",
     "symbol": "direct_depth_calibration",
-    "line": 184,
+    "line": 209,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/panel_policy.py",
     "symbol": "write_time_observations",
-    "line": 206,
+    "line": 231,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/panel_policy.py",
     "symbol": "source_signature",
-    "line": 244,
+    "line": 269,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/panel_policy.py",
     "symbol": "preferred_specs",
-    "line": 258,
+    "line": 283,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/panel_policy.py",
     "symbol": "depth_coverage",
-    "line": 282,
+    "line": 307,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/panel_policy.py",
     "symbol": "select_depth_sources",
-    "line": 322,
+    "line": 347,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/pdf_document.py",
     "symbol": "write_json",
-    "line": 23,
+    "line": 29,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/pdf_document.py",
     "symbol": "known_labels",
-    "line": 27,
+    "line": 33,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/pdf_document.py",
     "symbol": "discovery_review",
-    "line": 40,
+    "line": 46,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/pdf_document.py",
     "symbol": "batch_review",
-    "line": 58,
+    "line": 65,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/pdf_document.py",
     "symbol": "package_tables",
-    "line": 78,
+    "line": 85,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/pdf_document.py",
     "symbol": "plan_figure",
-    "line": 89,
+    "line": 96,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/pdf_document.py",
+    "symbol": "printed_stages",
+    "line": 125,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/pdf_document.py",
+    "symbol": "two_stage_restoration",
+    "line": 145,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/pdf_document.py",
     "symbol": "run",
-    "line": 109,
+    "line": 153,
     "kind": "FunctionDef"
   },
   {
@@ -1711,80 +2035,116 @@
   },
   {
     "path": "src/services/postprocessing.py",
+    "symbol": "editor_geometry",
+    "line": 32,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/postprocessing.py",
     "symbol": "boundary_reference",
-    "line": 41,
+    "line": 43,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/postprocessing.py",
+    "symbol": "validate_panel_origin",
+    "line": 64,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/postprocessing.py",
+    "symbol": "horizontal_reference",
+    "line": 75,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "origin_review",
-    "line": 87,
+    "line": 89,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "finite_depth",
-    "line": 95,
+    "line": 97,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "converted_boundary_depth",
-    "line": 101,
+    "line": 103,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "write_json",
-    "line": 114,
+    "line": 116,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "table",
-    "line": 121,
+    "line": 123,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "node_for",
-    "line": 126,
+    "line": 128,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "ordered_graph",
-    "line": 130,
+    "line": 132,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/postprocessing.py",
+    "symbol": "section_config",
+    "line": 138,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/postprocessing.py",
+    "symbol": "ranked_points",
+    "line": 143,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/postprocessing.py",
+    "symbol": "before_review_table",
+    "line": 149,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "route_points",
-    "line": 165,
+    "line": 167,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "label",
-    "line": 170,
+    "line": 172,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "route_svg",
-    "line": 174,
+    "line": 176,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "depth_svg",
-    "line": 188,
+    "line": 190,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/postprocessing.py",
     "symbol": "PostprocessingService",
-    "line": 199,
+    "line": 201,
     "kind": "ClassDef"
   },
   {
@@ -1832,19 +2192,19 @@
   {
     "path": "src/services/restoration_stage.py",
     "symbol": "unresolved",
-    "line": 9,
+    "line": 10,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/restoration_stage.py",
     "symbol": "resolve_all",
-    "line": 13,
+    "line": 14,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/restoration_stage.py",
     "symbol": "apply_rows",
-    "line": 37,
+    "line": 40,
     "kind": "FunctionDef"
   },
   {
@@ -1926,6 +2286,18 @@
     "kind": "FunctionDef"
   },
   {
+    "path": "src/services/route_scale.py",
+    "symbol": "segment_km",
+    "line": 11,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/route_scale.py",
+    "symbol": "geographic_scale",
+    "line": 18,
+    "kind": "FunctionDef"
+  },
+  {
     "path": "src/services/shared_boundary.py",
     "symbol": "detect",
     "line": 15,
@@ -1934,19 +2306,19 @@
   {
     "path": "src/services/shared_boundary.py",
     "symbol": "reviewed",
-    "line": 70,
+    "line": 71,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/shared_boundary.py",
     "symbol": "append_routes",
-    "line": 91,
+    "line": 92,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/shared_boundary.py",
     "symbol": "note",
-    "line": 127,
+    "line": 128,
     "kind": "FunctionDef"
   },
   {
@@ -1964,31 +2336,31 @@
   {
     "path": "src/services/survey_location.py",
     "symbol": "write_json",
-    "line": 20,
+    "line": 21,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/survey_location.py",
     "symbol": "render",
-    "line": 24,
+    "line": 25,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/survey_location.py",
     "symbol": "native_labels",
-    "line": 31,
+    "line": 32,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/survey_location.py",
     "symbol": "caption_identifier",
-    "line": 43,
+    "line": 44,
     "kind": "FunctionDef"
   },
   {
     "path": "src/services/survey_location.py",
     "symbol": "SurveyLocationService",
-    "line": 59,
+    "line": 60,
     "kind": "ClassDef"
   },
   {
@@ -2013,6 +2385,24 @@
     "path": "src/services/uploads.py",
     "symbol": "save_upload",
     "line": 5,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/zero_depth_ends.py",
+    "symbol": "zero_at_top",
+    "line": 18,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/zero_depth_ends.py",
+    "symbol": "_tip",
+    "line": 46,
+    "kind": "FunctionDef"
+  },
+  {
+    "path": "src/services/zero_depth_ends.py",
+    "symbol": "complete",
+    "line": 112,
     "kind": "FunctionDef"
   }
 ]

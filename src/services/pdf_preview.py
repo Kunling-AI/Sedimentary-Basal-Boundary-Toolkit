@@ -29,22 +29,8 @@ def render_pdf(path,directory,page=1,pdf_name='paper.pdf'):
     poppler=shutil.which('pdftoppm')
     bundled=Path.home()/'.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/Library/bin/pdftoppm.exe'
     if not poppler and bundled.is_file():poppler=str(bundled)
+    if not poppler:raise ValueError('缺少 PDF 页面渲染工具 pdftoppm；可先上传裁剪后的图片。')
     prefix=directory/'page'
-    if not poppler:
-        import pypdfium2 as pdfium
-        with pdfium.PdfDocument(path) as document:
-            pdf_page=document[page-1]
-            bitmap=None
-            try:
-                bitmap=pdf_page.render(scale=dpi/72.)
-                bitmap.to_pil().convert('RGB').save(prefix.with_suffix('.png'))
-            finally:
-                if bitmap is not None:bitmap.close()
-                pdf_page.close()
-        with Image.open(prefix.with_suffix('.png')) as image:size=image.size
-        return {'preview_id':ident,'url':f'/previews/{ident}/page.png','width':size[0],'height':size[1],
-                'page':page,'page_count':count,'render_dpi':dpi,'pdf_name':str(pdf_name)[:160]}
-
     command=[poppler,'-f',str(page),'-l',str(page),'-r',str(dpi),'-cropbox','-singlefile','-png',path,str(prefix)]
     result=subprocess.run(command,capture_output=True,timeout=90)
     if result.returncode or not prefix.with_suffix('.png').is_file():raise ValueError('论文页面预览失败，请检查 PDF 或先上传截图。')

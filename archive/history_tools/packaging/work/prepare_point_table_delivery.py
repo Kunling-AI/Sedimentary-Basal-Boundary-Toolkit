@@ -33,7 +33,7 @@ for folder in [out/'agent_example_v2',out/'automatic_single_example',out/'auto_c
     assert before==[(n['node_id'],n['pixel_x'],n['pixel_y']) for n in g['nodes']]
     validated_bottom.render(Image.open(folder/'source_preview.png').convert('RGB'),g,folder)
     for name in ['metadata.json','run_metadata.json']:(folder/name).write_text(json.dumps(m,ensure_ascii=False,indent=2),encoding='utf-8')
-requirement=Path('C:/Users/26766/Documents/Codex/2026-10-17/tu/outputs/点坐标表填写要求.xlsx')
+requirement=Path('C:/Users/example/Documents/Codex/2026-10-17/tu/outputs/点坐标表填写要求.xlsx')
 ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
 with zipfile.ZipFile(requirement) as z:
     strings=[]

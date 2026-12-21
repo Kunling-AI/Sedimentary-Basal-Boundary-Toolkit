@@ -863,8 +863,8 @@
   "original_job_config": {
     "name": "03 · End LongJing Event",
     "mode": "auto-raster",
-    "image": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\中心定位与断层约束修正版\\section_03\\input.png",
-    "out": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\micro_bends\\section_03",
+    "image": "C:\\Users\\example\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\outputs\\中心定位与断层约束修正版\\section_03\\input.png",
+    "out": "C:\\Users\\example\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\micro_bends\\section_03",
     "roi_px": [
       3,
       3,
@@ -1304,7 +1304,7 @@
     "coordinate_units": "km"
   },
   "agent_skill": "sediment-bottom-agent",
-  "job": "C:\\Users\\26766\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\micro_bends\\section_03\\job.json",
+  "job": "C:\\Users\\example\\Documents\\Codex\\2026-10-11\\github-plugin-github-openai-curated-remote-2\\work\\micro_bends\\section_03\\job.json",
   "job_config": {
     "name": "03 · End LongJing Event",
     "mode": "auto-raster",

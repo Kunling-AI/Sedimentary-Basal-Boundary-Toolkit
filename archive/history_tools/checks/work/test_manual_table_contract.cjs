@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
-const manual=fs.readFileSync('C:/Users/26766/Desktop/Lang2026_Fig9_F2_T80_restored_basement_1.csv','utf8').replace(/^\uFEFF/,'').split(/\r?\n/)[0].split(',');
+const manual=fs.readFileSync('C:/Users/example/Desktop/Lang2026_Fig9_F2_T80_restored_basement_1.csv','utf8').replace(/^\uFEFF/,'').split(/\r?\n/)[0].split(',');
 for(const section of ['section_01','section_02']){
  const page=fs.readFileSync('outputs/sediment_bottom_app/auto_example/'+section+'/bottom_review.html','utf8');
  const source=page.split('<script>')[1].split('</script>')[0],elements={},downloads=[];let lastBlob=null;

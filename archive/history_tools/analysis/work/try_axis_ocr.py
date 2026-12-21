@@ -2,7 +2,7 @@ from pathlib import Path
 import json,subprocess
 from PIL import Image
 root=Path(__file__).resolve().parents[1];work=root/'work/automatic_tests/ocr';work.mkdir(exist_ok=True)
-image=Image.open('C:/Users/26766/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg').convert('RGB')
+image=Image.open('C:/Users/example/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg').convert('RGB')
 for name,box,rotation,scale in [('ticks',(33,45,96,790),0,2),('units',(0,55,39,314),90,3),('scale',(670,730,860,790),0,3),('scale2',(660,725,865,790),0,2)]:
     patch=image.crop(box)
     if rotation:patch=patch.rotate(rotation,expand=True)

@@ -4,7 +4,6 @@ The search is heuristic and auditable. Unsupported captions/layouts are reported
 not silently treated as a successful exhaustive literature search.
 """
 from pathlib import Path
-from portable_ocr import recognize
 import hashlib
 import json
 import math
@@ -17,6 +16,8 @@ from .captions import find_captions,infer_crop,native_frames,native_text_lines,s
 from .captions import restoration_decision
 from . import bukhari_depth, selected_restorations
 from engine.cukur_source import D0206_SHA, D0206_FIGURES
+from .scale_bars import native_bars
+from .word_strokes import word_strokes
 from .twt_figures import verified_figure
 
 
@@ -28,14 +29,17 @@ def fingerprint(path):
 
 
 def ocr_lines(image,folder,script,width,height):
+    exe=Path('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe')
+    if not exe.is_file() or not Path(script).is_file():return [],'local_ocr_unavailable'
     ratio=min(1.,2100/max(image.size));small=image.resize((max(1,round(image.width*ratio)),max(1,round(image.height*ratio))))
     path=folder/'ocr_page.png';small.save(path)
     try:
-        value=recognize(path,script);groups={}
-        for word in value.get('words',[]):groups.setdefault(word.get('line_id',word.get('line',word['text'])),[]).append(word)
+        completed=subprocess.run([str(exe),'-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',str(script),'-ImagePath',str(path)],capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=45)
+        if completed.returncode:raise ValueError('OCR runtime failed')
+        value=json.loads(completed.stdout);groups={}
+        for word in value.get('words',[]):groups.setdefault(word.get('line',word['text']),[]).append(word)
         sx,sy=width/small.width,height/small.height;lines=[]
-        for _,words in groups.items():
-            text=words[0].get('line',' '.join(w['text'] for w in words))
+        for text,words in groups.items():
             lines.append(dict(text=text,x0=min(w['x'] for w in words)*sx,x1=max(w['x']+w['width'] for w in words)*sx,
                               top=min(w['y'] for w in words)*sy,bottom=max(w['y']+w['height'] for w in words)*sy))
         return lines,None
@@ -144,7 +148,13 @@ def discover(pdf,out,ocr_script=None,progress=lambda message:None,max_pages=250,
                 width,height=float(page.width),float(page.height)
                 if width<=0 or height<=0 or width>4000 or height>4000:raise ValueError('PDF页面尺寸异常。')
                 source_width,source_height=width,height
-                words=page.extract_words(x_tolerance=2,y_tolerance=2)
+                words=page.extract_words(x_tolerance=2,y_tolerance=2,return_chars=True)
+                for word in words:
+                    chars=word.pop('chars',[])
+                    if not word.get('upright',True) and chars:
+                        # pdfplumber orders rotated words top to bottom by default.
+                        # Preserve the actual reading direction of the PDF glyphs.
+                        word['vertical_order']=-1 if chars[0]['matrix'][1]>0 else 1
                 lines=native_text_lines(page);method='pdf_text';image=None;warning=None;rotation=0;ocr_attempts=[]
                 ocr_reason=needs_local_ocr(len(page.chars),lines,bool(page.images))
                 if ocr_reason:
@@ -197,7 +207,7 @@ def discover(pdf,out,ocr_script=None,progress=lambda message:None,max_pages=250,
                         if box:crop_method='ocr_colour_region_requires_review'
                     cap.update(crop_bbox_pt=box,crop_method=crop_method,selection_requires_review=True)
                     if box:
-                        cap['native_frames_pt']=native_frames(objects,box,width,height)
+                        cap['native_frames_pt']=native_frames(objects,box,width,height,words)
                         cap['figure_text_lines_pt']=[
                             {key:line[key] for key in ('text','x0','x1','top','bottom')}
                             for line in lines if line['x1']>box[0] and line['x0']<box[2]
@@ -209,6 +219,12 @@ def discover(pdf,out,ocr_script=None,progress=lambda message:None,max_pages=250,
                     candidates.append(cap)
                     if not cap['selected']:continue
                     if method=='pdf_text':
+                        cap['axis_words_pt']=[
+                            dict(text=w['text'][::-1] if w.get('vertical_order')==-1 else w['text'],
+                                 x0=w['x0'],x1=w['x1'],top=w['top'],bottom=w['bottom'],
+                                 vertical_order=w.get('vertical_order',0))
+                            for w in words if w['x1']>box[0] and w['x0']<box[2]
+                            and w['bottom']>box[1] and w['top']<box[3]]
                         cap['annotation_words_pt']=[
                             [word['x0'],word['top'],word['x1'],word['bottom']] for word in words
                             if any(c.isalnum() for c in word['text']) and word['x1']>box[0]
@@ -217,6 +233,10 @@ def discover(pdf,out,ocr_script=None,progress=lambda message:None,max_pages=250,
                     page_name=f'pdf_page_{page_no:03d}.png'
                     if page_name not in public_files:image.save(out/page_name);public_files.append(page_name)
                     sx,sy=image.width/width,image.height/height
+                    if method=='pdf_text':
+                        cap['scale_bars_px']=native_bars(page,words,box,sx,sy)
+                        if not rotation:
+                            cap['word_strokes_px']=word_strokes(page,cap['annotation_words_pt'],sx,sy)
                     pixels=[max(0,int(math.floor(box[0]*sx))),max(0,int(math.floor(box[1]*sy))),min(image.width,int(math.ceil(box[2]*sx))),min(image.height,int(math.ceil(box[3]*sy)))]
                     number=len(selected)+1;name=f'pdf_figure_{number:03d}.png'
                     image.crop(pixels).save(out/name);public_files.append(name)

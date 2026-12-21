@@ -2,8 +2,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 root=Path(__file__).resolve().parents[1];old=root/'outputs/中心定位与断层约束修正版';new=root/'work/micro_bends'
-paths=['C:/Users/26766/AppData/Local/Temp/codex-clipboard-922c7fed-5e16-4070-ae7b-b5618867159b.png',
-       'C:/Users/26766/AppData/Local/Temp/codex-clipboard-bb5c26f3-91c8-455a-9537-51894181b8b5.png']
+paths=['C:/Users/example/AppData/Local/Temp/codex-clipboard-922c7fed-5e16-4070-ae7b-b5618867159b.png',
+       'C:/Users/example/AppData/Local/Temp/codex-clipboard-bb5c26f3-91c8-455a-9537-51894181b8b5.png']
 matches=[]
 for path in paths:
     t=np.asarray(Image.open(path).convert('RGB')).astype('int16');h,w=t.shape[:2]

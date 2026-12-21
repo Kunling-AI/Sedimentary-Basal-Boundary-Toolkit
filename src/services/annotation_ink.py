@@ -165,5 +165,65 @@ def detect(rgb, roi, pdf_boxes=()):
                         pdf_word_count=native_count,raster_text_run_count=len(runs))
 
 
+def recover_contacts(strokes, sources, region, floor, fill, target, excluded, frame, arrows):
+    """Restore only a unique native contact between two observed path ends.
+
+    All arrays are in panel pixels. Only the thin corridor occupied by the
+    native line may pass the text exclusion. It still goes through the normal
+    interface and connection checks in the geometric engine.
+    """
+    ends = {}
+    for path in sources:
+        points = path['points_px']
+        for x,y in (points[0], points[-1]):
+            if x == round(x):
+                ends.setdefault(int(x), []).append(y)
+    height, width = region.shape
+    candidates = {}
+    for stroke in strokes:
+        start, ys = stroke['x'], np.asarray(stroke['ys'], dtype=float)
+        stop = start + len(ys) - 1
+        if (not 4 <= stop-start <= 50 or start < 0 or stop >= width
+                or not np.isfinite(ys).all() or ys.min() < 4 or ys.max() >= height-4):
+            continue
+        anchors = [[v for v in ends.get(i, ()) if abs(v-y) <= 1]
+                   for i,y in ((start,ys[0]), (stop,ys[-1]))]
+        if any(len(a) != 1 for a in anchors):
+            continue
+        if any(l <= stop and r >= start and t <= ys.max()+2 and b >= ys.min()-2
+               for l,t,r,b in arrows):
+            continue
+        xs = np.arange(start,stop+1)
+        ys[0],ys[-1] = anchors[0][0],anchors[1][0]
+        iy = np.rint(ys).astype(int)
+        # Every column must still be on the outside of the sediment.
+        # Letter strokes, internal horizons and frames fail these probes.
+        if (not excluded[iy[1:-1],xs[1:-1]].all() or excluded[iy[[0,-1]],xs[[0,-1]]].any()
+                or not region[iy-1,xs].all() or not floor[iy+1,xs].all()
+                or np.mean(fill[iy-2,xs] | fill[iy-3,xs] | fill[iy-4,xs]) < .65
+                or any(frame[iy+d,xs].any() for d in range(-2,3))):
+            continue
+        candidates.setdefault((start,stop),[]).append((xs,ys,iy))
+
+    recovered = []
+    for (start,stop),matches in candidates.items():
+        if len(matches) != 1 or any(max(start,a)<min(stop,b) for a,b in candidates
+                                     if (a,b)!=(start,stop)):
+            continue
+        xs,ys,iy = matches[0]
+        # Restore the pixel footprint of each segment, retaining the rest
+        # of the exclusion (including the remainder of the same glyph).
+        for i in range(1,len(xs)-1):
+            y = ys[i]
+            band = (y, (y+ys[i-1])/2, (y+ys[i+1])/2)
+            excluded[round(min(band)):round(max(band))+1,xs[i]] = False
+        target[iy,xs] = True
+        name = 'pdf_contact_' + str(len(recovered)+1)
+        sources.append(dict(id=name, points_px=np.column_stack((xs,ys)).tolist(),
+                            coordinate_origin='native_pdf_stroke', preferred=True))
+        recovered.append(dict(id=name, first_column=start+1, last_column=stop-1))
+    return recovered
+
+
 def save_mask(path, mask):
     Image.fromarray(mask.astype('uint8') * 255).save(path)

@@ -13,7 +13,7 @@ for name in ['run_agent.py','extract_bottom_up.py','extract_fig9e.py']:
 example=app/'example'; example.mkdir(exist_ok=True)
 for source in (root/'outputs/agent_example').iterdir():
     if source.is_file(): shutil.copyfile(source,example/source.name)
-Image.open('C:/Users/26766/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg').convert('RGB').save(example/'source_preview.png')
+Image.open('C:/Users/example/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg').convert('RGB').save(example/'source_preview.png')
 shutil.copyfile(root/'outputs/agent_jobs/yu_fig9e.json',example/'job.json')
 with zipfile.ZipFile(example/'result.zip','w',zipfile.ZIP_DEFLATED) as archive:
     for source in example.iterdir():

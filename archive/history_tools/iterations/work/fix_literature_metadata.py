@@ -11,10 +11,10 @@ def load(path):return json.loads(path.read_text(encoding='utf-8'))
 def digest(graph):
     return hashlib.sha256(json.dumps({k:graph[k] for k in ['nodes','edges','pending','chains','calibration']},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
-manual=Path('C:/Users/26766/Desktop/Lang2026_Fig9_F2_T80_restored_basement_1.csv')
+manual=Path('C:/Users/example/Desktop/Lang2026_Fig9_F2_T80_restored_basement_1.csv')
 manual_hash=hashlib.sha256(manual.read_bytes()).hexdigest()
-pdf=Path('C:/Users/26766/Desktop/Lang2026_jiang/文献/files/63/Yu 等 - 2026 - Structural styles and growth of inversion structures in the Xihu Depression, East China Sea Shelf Ba.pdf')
-original_image=Path('C:/Users/26766/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg')
+pdf=Path('C:/Users/example/Desktop/Lang2026_jiang/文献/files/63/Yu 等 - 2026 - Structural styles and growth of inversion structures in the Xihu Depression, East China Sea Shelf Ba.pdf')
+original_image=Path('C:/Users/example/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg')
 context=pt.document_context({'pdf':str(pdf)},root,Image.open(original_image))
 assert context['_verified_yu_fig9']=='panel9e'
 assert context['literature_search']['pages_searched']==12

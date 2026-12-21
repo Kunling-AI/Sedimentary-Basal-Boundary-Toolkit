@@ -144,9 +144,10 @@ def native_text_lines(page):
 def find_captions(lines,page_width):
     lines=sorted(lines,key=lambda l:(round(l['top'],1),l['x0']))
     results=[]
+    location_ref=re.compile(r'^Fig(?:ure)?\.?\s*\d+\s+for\s+(?:the\s+)?location\b',re.I)
     for i,line in enumerate(lines):
         content=semantic_text(line['text']).strip();match=CAPTION.match(content)
-        if not match:continue
+        if not match or location_ref.match(content):continue
         # In prose a figure reference is often in a longer paragraph with a body
         # baseline; graphical support is still required before any execution.
         x0,x1,top,bottom=[float(line[k]) for k in ('x0','x1','top','bottom')]
@@ -157,7 +158,11 @@ def find_captions(lines,page_width):
             if after['top']-bottom>height*1.8 or after['top']>top+140:break
             overlap=max(0,min(x1,after['x1'])-max(x0,after['x0']))
             if overlap<min(x1-x0,after['x1']-after['x0'])*.45:continue
-            if CAPTION.match(after['text'].strip()):break
+            if CAPTION.match(after['text'].strip()):
+                if location_ref.match(after['text'].strip()) and re.search(r'\bsee\s*$',parts[-1],re.I):
+                    parts.append(after['text'].strip().split(').')[0].rstrip(')')+').')
+                    bottom=max(bottom,after['bottom'])
+                break
             if line.get('font_size') and after.get('font_size') and abs(line['font_size']-after['font_size'])>.8:continue
             if not line.get('font_size') and after['bottom']-after['top']>height*1.18:continue
             parts.append(semantic_text(after['text']).strip());bottom=max(bottom,after['bottom'])
@@ -222,13 +227,13 @@ def infer_crop(caption,objects,words,other_captions,width,height):
     return [round(v,3) for v in box],'native_graphics_and_caption'
 
 
-def native_frames(objects,figure_bbox,page_width,page_height):
-    frames=[]
+def native_frames(objects,figure_bbox,page_width,page_height,words=()):
+    frames=[];short=[]
     for o in objects:
         if not o.get('stroke') or o.get('fill'):continue
         x0,top,x1,bottom=[float(o[k]) for k in ('x0','top','x1','bottom')]
         w,h=x1-x0,bottom-top
-        if w<page_width*.15 or h<page_height*.03 or not .8<w/max(h,1)<18:continue
+        if w<page_width*.15 or h<page_height*.01 or not .8<w/max(h,1)<18:continue
         if x0<figure_bbox[0]-2 or x1>figure_bbox[2]+2 or top<figure_bbox[1]-2 or bottom>figure_bbox[3]+2:continue
         points=o.get('pts',[])
         if not 4<=len(points)<=6:continue
@@ -237,7 +242,23 @@ def native_frames(objects,figure_bbox,page_width,page_height):
             horizontal=0 if abs(x-x0)<1.5 else 1 if abs(x-x1)<1.5 else None
             vertical=0 if abs(y-top)<1.5 else 1 if abs(y-bottom)<1.5 else None
             if horizontal is not None and vertical is not None:corners.add((horizontal,vertical))
-        if len(corners)==4 and not any(max(abs(a-b) for a,b in zip(f,[x0,top,x1,bottom]))<2 for f in frames):frames.append([x0,top,x1,bottom])
+        if len(corners)==4 and not any(max(abs(a-b) for a,b in zip(f,[x0,top,x1,bottom]))<2 for f in frames+short):
+            (short if h<page_height*.03 else frames).append([x0,top,x1,bottom])
+    # Accept a shallow panel only if it repeats a full-size frame's sides,
+    # is outside that frame, and has its own column of increasing ticks.
+    anchors=frames.copy()
+    for left,top,right,bottom in short:
+        peers=[f for f in anchors if abs(f[0]-left)<2 and abs(f[2]-right)<2]
+        if not peers or any(min(bottom,f[3])>max(top,f[1])+1 for f in peers):continue
+        for edge in (left,right):
+            ticks=sorted(((w['top']+w['bottom'])/2,float(w['text'])) for w in words
+                         if re.fullmatch(r'-?\d+(?:\.\d+)?',w['text'].strip())
+                         and top-1<=(w['top']+w['bottom'])/2<=bottom+1
+                         and (0<left-w['x1']<12 if edge==left else 0<w['x0']-right<12))
+            if (len(ticks)>=3 and ticks[-1][0]-ticks[0][0]>.5*(bottom-top)
+                    and all(y2>y1 and v2>v1 for (y1,v1),(y2,v2) in zip(ticks,ticks[1:]))):
+                frames.append([left,top,right,bottom])
+                break
     return sorted(frames,key=lambda b:(b[1],b[0]))
 
 

@@ -79,6 +79,52 @@ def measured_section(root,ident,domain,positions,metadata=None,horizontal=True,p
 
 
 class PanelPolicyTests(unittest.TestCase):
+    def test_vertical_pdf_units_and_short_restoration_frames(self):
+        from reportlab.pdfgen import canvas
+        from paper_import.discovery import discover
+        with self.temporary() as tmp:
+            path=Path(tmp)
+            pdf=path/'axes.pdf'
+            doc=canvas.Canvas(str(pdf),pagesize=(600,800))
+            doc.setFont('Helvetica',6)
+            for y,h,label,angle in [(600,80,'Depth (km)',90),(555,20,'TWT (s)',90),
+                                      (510,20,'TWT (ms)',-90)]:
+                doc.rect(90,y,200,h)
+                doc.saveState()
+                doc.translate(71,y+h/2)
+                doc.rotate(angle)
+                doc.drawCentredString(0,0,label)
+                doc.restoreState()
+                for i in range(3):
+                    doc.drawRightString(87,y+h-i*h/2-2,str(i))
+            # A matching legend rectangle has no axis and must be ignored.
+            doc.rect(90,470,200,20)
+            doc.setFont('Helvetica',9)
+            doc.drawString(45,450,'Fig. 8. Balanced cross-section of the basin.')
+            doc.save()
+            figure=discover(pdf,path/'results')['selected_figures'][0]
+            with Image.open(path/'results'/figure['image']) as image:
+                boxes=pdf_document.plan_figure(figure,image,pdf_document.figure_tools())
+            self.assertEqual(len(boxes),3)
+            for box,unit in zip(boxes,('km','s','ms')):
+                depth,_,report=panel_policy.enrich_calibration(figure,box,(None,None,{}))
+                if unit=='km':
+                    self.assertEqual(report['measurement_domain'],'depth')
+                    self.assertEqual([v for _,v in depth],[0,1,2])
+                else:
+                    self.assertIsNone(depth)
+                    self.assertEqual(report['printed_time_axis']['unit'],unit)
+                    ticks=report['printed_time_axis']['ticks_figure_px']
+                    self.assertEqual([v for _,v in ticks],[0,1,2])
+                    self.assertAlmostEqual(ticks[0][0],box[1],delta=.1)
+
+    def test_frame_does_not_imply_zero_or_units(self):
+        nums=[text_line(str(i),80,96,y-3,y+3) for i,y in enumerate([52,151,250],1)]
+        self.assertIsNone(panel_policy.axis_reading(nums,BOX,'time',framed=True))
+        result=panel_policy.axis_reading(nums+[text_line('TWT (s)',45,67,70,200)],BOX,'time',framed=True)
+        self.assertEqual(result['ticks'][0],[52,1])
+        self.assertNotIn('zero_reference',result)
+
     def temporary(self):
         return tempfile.TemporaryDirectory(dir=TEST_ROOT)
 

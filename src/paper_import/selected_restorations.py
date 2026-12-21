@@ -156,6 +156,35 @@ def calibration(panel):
     return depth,scale,evidence
 
 
+def _retain_fault_fill(region, fill, fault, frame):
+    """Keep a narrow fault from erasing a whole column of observed sediment.
+
+    Restore mask coverage only. A covered contact supplies no new trace
+    coordinates, and the separate candidate paths stay separate.
+    """
+    left,top,right,bottom=frame
+    cols=np.flatnonzero(region[top:bottom,left+1:right].any(axis=0))+left+1
+    restored=[]
+    for near,far in zip(cols[:-1],cols[1:]):
+        if not 2 <= far-near <= 3:
+            continue
+        profile=region[:,near]
+        if not np.array_equal(profile,region[:,far]):
+            continue
+        edge=int(np.flatnonzero(profile)[-1])
+        if edge-top < 12:
+            continue
+        gap=slice(near+1,far)
+        # Require colour in every missing column and a red stroke over
+        # the contact. Never close a white gap or a change in throw.
+        if (np.all(fill[top+1:edge+1,gap].mean(axis=0) >= .6)
+                and np.all(fault[edge-6:edge+1,gap].sum(axis=0) >= 5)
+                and np.all(fault[edge-1:edge+1,gap].any(axis=0))):
+            region[:,gap]=profile[:,None]
+            restored.extend(range(int(near)+1,int(far)))
+    return restored
+
+
 def prepare_contact(image, frame, folder, sha):
     """Follow the bottom of the sediment fills. Faults and magmatic symbols have different inks."""
     red, green, blue = np.asarray(image.convert('RGB'),dtype=np.int16).transpose(2,0,1)
@@ -187,10 +216,13 @@ def prepare_contact(image, frame, folder, sha):
         sources.append(dict(id=f'sediment_{len(sources)+1:03d}',points_px=run,coordinate_origin=METHOD))
     if not sources:
         raise ValueError('本面板没有可辨认的沉积填色下缘。')
+    fault=(red>150) & (red-green>50) & (red-blue>50)
+    restored=_retain_fault_fill(region,fill,fault,frame)
     mask=folder/'interpreted_sediment_mask.png';candidates=folder/'auto_centerline_candidates.json'
     Image.fromarray(region.astype('uint8')*255).save(mask)
     candidates.write_text(json.dumps(dict(boundaries=sources)),encoding='utf-8')
     return dict(mode='vector-candidates',sediment_mask=str(mask),candidates=str(candidates),
                 validation=dict(maximum_trace_gap_px=1.1),
                 auto_report=dict(method=METHOD,visible_columns=sum(len(s['points_px']) for s in sources),
-                                 path_count=len(sources),automatic_region_requires_review=True))
+                                 path_count=len(sources),mask_only_fault_columns_px=restored,
+                                 automatic_region_requires_review=True))

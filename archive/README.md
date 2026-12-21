@@ -1,5 +1,7 @@
-# Historical material
+# 历史材料
 
-This directory contains earlier iteration notes, visual comparisons and file indexes. Some paths refer to the original workspace. External files at those paths are not part of this distribution.
+这里提供原迭代说明、优化对比图及旧文件索引，供追溯使用。旧文件本体仍在原工作区的outputs/和work/，不把重复数据和测试缓存混入主源码。
 
-For the current workflow, see the [project overview](../README.md) and [reference results](../results/current/). Earlier notes may describe superseded behavior.
+历史文件清单中的路径相对原工作区，不相对本目录；移动本交付到其他电脑后，这些外部历史链接不会自动迁移。当前运行所需源码、输入样例和结果已放在本目录，可独立查阅。
+
+旧说明按对话迭代追加，可能包含已经被新规则替代的值。当前说明看根目录README及docs/，当前输出看results/current/。

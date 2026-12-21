@@ -2,7 +2,7 @@
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
 import hashlib,json
-from package_toolkit import include
+from package_toolkit import public_files
 ROOT=Path(__file__).resolve().parents[1]
 def sha(path):
     h=hashlib.sha256()
@@ -10,8 +10,7 @@ def sha(path):
         for block in iter(lambda:f.read(1048576),b''):h.update(block)
     return h.hexdigest()
 files=[]
-for p in sorted(ROOT.rglob('*')):
-    if not include(p):continue
+for p in sorted(public_files()):
     relative=p.relative_to(ROOT)
     if p.name=='MANIFEST.json':continue
     files.append({'path':relative.as_posix(),'bytes':p.stat().st_size,'sha256':sha(p)})

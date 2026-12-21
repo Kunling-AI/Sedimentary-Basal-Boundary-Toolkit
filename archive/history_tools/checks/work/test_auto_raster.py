@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw
 root=Path(__file__).resolve().parents[1];sys.path.insert(0,str(root/'outputs/sediment_bottom_app/engine'))
 import run_agent,auto_prepare
 work=root/'work/automatic_tests';work.mkdir(exist_ok=True)
-config={'mode':'auto-raster','image':'C:/Users/26766/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg',
+config={'mode':'auto-raster','image':'C:/Users/example/Desktop/Lang2026_jiang/Lang2026_5_picture.jpg',
         'crop_px':[98,63,1400,799],'out':str(root/'outputs/auto_crop_example'),'coordinate_units':'pixel',
         'name':'裁剪截图自动候选 · 未标定物理深度'}
 (work/'real.json').write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf-8')

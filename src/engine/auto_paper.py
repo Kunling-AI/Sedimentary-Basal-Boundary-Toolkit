@@ -1,15 +1,12 @@
 """Split a complete figure, infer calibration where supported, run each panel."""
 from pathlib import Path
-import sys
-if str(Path(__file__).resolve().parents[1]) not in sys.path:
-    sys.path.append(str(Path(__file__).resolve().parents[1]))
-from portable_ocr import recognize
 import json,math,re,subprocess,html
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from pypdf import PdfReader
 import auto_prepare
 import point_table
+from figure_scale import apply_figure_scales
 from cukur_source import REFERENCE_SHA, RESTORATION_COPIES
 
 
@@ -198,11 +195,13 @@ def detect_panels(image):
 
 
 def ocr(image,out,name):
-    script=Path(__file__).with_name('ocr_words.ps1')
+    script=Path(__file__).with_name('ocr_words.ps1');exe=Path('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe')
+    if not exe.is_file():return {'words':[],'error':'Windows OCR runtime unavailable'}
     ratio=min(1.,2400/max(image.size));small=image.resize((round(image.width*ratio),round(image.height*ratio))) if ratio<1 else image
     path=out/(name+'.png');small.convert('RGB').save(path)
     try:
-        data=recognize(path,script,language='en-US')
+        result=subprocess.run([str(exe),'-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',str(script),'-ImagePath',str(path),'-Language','en-US'],capture_output=True,encoding='utf-8',errors='replace',timeout=45)
+        data=json.loads(result.stdout)
         for word in data['words']:
             for key in ('x','y','width','height'):word[key]/=ratio
         return data
@@ -464,10 +463,10 @@ def run(config,base,out):
         if index==1 and export_context.get('_verified_yu_fig9')=='figure9' and len(boxes)==6:
             unit_hint=dict(unit_hint or {},unit='km',scale_bar_px=[678,796],scale_bar_km=10,figure_size=[3053,2494])
         calibrations.append(infer_calibration(image,box,folder,index,shared_templates,unit_hint))
+    calibrations=apply_figure_scales(calibrations,boxes)
     calibrations,shared_depth=apply_shared_figure_depth_axis(calibrations,boxes)
-    if shared_depth:
-        for index,(depth,scale,evidence) in enumerate(calibrations,1):
-            (out/f'section_{index:02d}'/f'calibration_{index}.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding='utf-8')
+    for index,(depth,scale,evidence) in enumerate(calibrations,1):
+        (out/f'section_{index:02d}'/f'calibration_{index}.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding='utf-8')
     for index,box in enumerate(boxes,1):
         ident=f'section_{index:02d}';folder=out/ident;folder.mkdir(exist_ok=True)
         crop=[max(0,box[0]-3),max(0,box[1]-3),min(image.width,box[2]+4),min(image.height,box[3]+4)]

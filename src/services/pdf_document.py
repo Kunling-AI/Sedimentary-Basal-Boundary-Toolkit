@@ -7,10 +7,12 @@ from pathlib import Path
 import csv
 import html
 import json
+import re
 import zipfile
 from PIL import Image,ImageDraw
 from toolkit_config import ENGINE
 from paper_import.discovery import discover
+from paper_import.word_strokes import in_panel
 from paper_import import bukhari_depth, selected_restorations
 from paper_import.captions import align_frame,open_frame_panels
 from paper_import.twt_figures import HSU_FIG4, hsu_panel_boxes, panel_calibrations
@@ -20,6 +22,7 @@ from .annotation_ink import panel_text_boxes
 from .interpreted_basement import prepare as prepare_interpreted_basement, prepare_orange_z
 from batch_import.export_layout import verified_stages, CUKUR_PERIODS
 from engine.cukur_source import D0206_SHA, checked_panels
+from engine.figure_scale import apply_figure_scales
 from .panel_policy import enrich_calibration,describe,select_depth_sources,write_time_observations
 
 
@@ -119,6 +122,34 @@ def plan_figure(figure,image,tools):
     return boxes
 
 
+def printed_stages(figure,boxes):
+    frames=figure.get('native_frames_pt',[])
+    if figure.get('figure_kind')!='restored_section' or len(frames)!=len(boxes):return []
+    stages=[]
+    for x0,top,x1,bottom in frames:
+        found=[]
+        for line in figure.get('figure_text_lines_pt',[]):
+            x=(line['x0']+line['x1'])/2;y=(line['top']+line['bottom'])/2
+            if not x0<=x<=x1 or not top-16<=y<=bottom:continue
+            for label in line['text'].splitlines():
+                label=label.strip()
+                if re.fullmatch(r'current pro(?:fi){1,2}le structure|present(?:[- ]day)?|现今',label,re.I):
+                    found.append('Present')
+                elif re.fullmatch(r'After [a-zA-Z0-9_-]+ deposition',label,re.I):
+                    found.append(label)
+        if len(found)!=1:return []
+        stages.append(found[0])
+    return stages if len(set(stages))==len(stages) else []
+
+
+def two_stage_restoration(figure,boxes):
+    if figure.get('figure_kind')!='restored_section' or len(boxes)!=2 or figure.get('split_requires_review'):
+        return False
+    if figure.get('selected_panels') or figure.get('cukur_panels') or figure.get('bukhari_panels'):
+        return False
+    return len(printed_stages(figure,boxes))==2
+
+
 def run(pdf,directory,name,progress=lambda message:None,discovery_options=None):
     pdf=Path(pdf).resolve();directory=Path(directory);out=directory/'results';out.mkdir(parents=True,exist_ok=True)
     config={'name':name,'mode':'auto-pdf','pdf':str(pdf),'out':str(out.resolve())}
@@ -136,8 +167,13 @@ def run(pdf,directory,name,progress=lambda message:None,discovery_options=None):
                     figure_id=figure['figure_id']
                     axis=tools.known_depth_axis_spec(D0206_SHA,figure_id)
                     figure['cukur_panels']=checked_panels(figure_id,image.size,axis,CUKUR_PERIODS[figure_id])
-                layouts.append((figure,plan_figure(figure,image,tools)))
+                boxes=plan_figure(figure,image,tools)
+                if two_stage_restoration(figure,boxes):
+                    figure.update(selected=False,selection_reason='同组仅有两个阶段，跳过底界提取',skipped_two_stages=True)
+                else:
+                    layouts.append((figure,boxes))
         progress(dict(stage='preparing',current=fig_index,total=figure_total,unit='幅图',detail=f'已拆分 {fig_index}/{figure_total} 幅图'))
+    report.update(selected_figures=[figure for figure,_ in layouts],selected_count=len(layouts))
     panel_total=sum(len(boxes) for _,boxes in layouts);completed_panels=0;failed_panels=0
     for fig_index,(figure,boxes) in enumerate(layouts,1):
         source_type='time_section' if figure['figure_kind']=='interpreted_time_section' else figure['figure_kind']
@@ -165,6 +201,7 @@ def run(pdf,directory,name,progress=lambda message:None,discovery_options=None):
         else:
             time_panels=None
         mapping=known_labels(report,figure,boxes);shared={}
+        stage_labels=printed_stages(figure,boxes)
         depth_axis_hint=tools.known_depth_axis_spec(report['pdf_sha256'],figure['figure_id'])
         figure['depth_axis_hint']=depth_axis_hint
         figure['depth_axis_hint_source']='verified_pdf_fingerprint_and_figure' if depth_axis_hint else None
@@ -185,17 +222,13 @@ def run(pdf,directory,name,progress=lambda message:None,discovery_options=None):
             else:
                 calibration=tools.infer_calibration(image,box,folder,panel_index,shared,depth_axis_hint)
             if not calibrated_panels:calibration=enrich_calibration(figure,box,calibration)
-            write_json(folder/f'calibration_{panel_index}.json',calibration[2])
-            panel_records.append((ident,folder,box,calibration));calibrations.append(calibration)
-        shared_depth=None
+            panel_records.append((ident,folder,box));calibrations.append(calibration)
+        if not (calibrated_panels or bukhari_panels or time_panels):
+            calibrations=apply_figure_scales(calibrations,boxes,figure.get('scale_bars_px',[]))
         if not calibrated_panels and not bukhari_panels and not any(evidence.get('measurement_domain')=='time' for _,_,evidence in calibrations):
             calibrations,shared_depth=tools.apply_shared_figure_depth_axis(calibrations,boxes)
-        if shared_depth:
-            for panel_index,((ident,folder,box,_),calibration) in enumerate(zip(panel_records,calibrations),1):
-                panel_records[panel_index-1]=(ident,folder,box,calibration)
-                depth,scale,evidence=calibration
-                write_json(folder/f'calibration_{panel_index}.json',evidence)
-        for panel_index,(ident,folder,box,(depth,scale,evidence)) in enumerate(panel_records,1):
+        for panel_index,((ident,folder,box),(depth,scale,evidence)) in enumerate(zip(panel_records,calibrations),1):
+            write_json(folder/f'calibration_{panel_index}.json',evidence)
             label=mapping.get(panel_index-1);figure_id=figure['figure_id']
             title=f'{figure_id} · 第{figure["page"]}页 · 剖面{panel_index}'
             if hsu_interpretation:title=f'{figure_id} · MCS808-1 · 基底 Z'
@@ -214,6 +247,8 @@ def run(pdf,directory,name,progress=lambda message:None,discovery_options=None):
                 if depth and evidence.get('depth_unit_km_confirmed'):evidence['measurement_domain']='depth'
                 crop=evidence.get('preview_box_figure_px') or [max(0,box[0]-3),max(0,box[1]-3),min(image.width,box[2]+4),min(image.height,box[3]+4)]
                 input_path=folder/'input.png';panel_image=image.crop(crop);panel_image.save(input_path)
+                if stage_labels and not label and not calibrated_panels and not bukhari_panels:
+                    evidence=dict(evidence,stage_label_ocr=stage_labels[panel_index-1],stage_label_source='pdf_panel_text')
                 policy=describe(figure,box,evidence)
                 write_json(folder/'panel_policy.json',policy)
                 figure.setdefault('panel_policies',[]).append(dict(section_id=ident,**policy))
@@ -283,6 +318,9 @@ def run(pdf,directory,name,progress=lambda message:None,discovery_options=None):
                         'source_rendered_page_size_px':figure['rendered_page_size'],
                         'coordinate_space':'oriented_rendered_pdf_page'},'coordinate_units':'pixel'}
                 job['annotation_boxes_px']=panel_text_boxes(figure,origin,job['frame_px'])
+                strokes=in_panel(figure,origin,job['frame_px'])
+                if strokes:
+                    job['word_strokes_px']=strokes
                 if selected_panels:
                     job.update(selected_restorations.prepare_contact(panel_image,job['frame_px'],folder,report['pdf_sha256']))
                 elif bukhari_panels:

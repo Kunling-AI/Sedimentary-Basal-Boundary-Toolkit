@@ -6,6 +6,7 @@ from pathlib import Path
 import csv,hashlib,json,re,shutil,threading,zipfile
 from navigation.geometry import coordinate
 from navigation.automatic import ALGORITHM
+from navigation import framed_map,printed_grid
 from navigation.regional_estimate import METHOD as REGIONAL_METHOD,QUALITY as REGIONAL_QUALITY,VERSION as REGIONAL_VERSION
 from toolkit_config import PDF,AUTO_EXAMPLE_OUTPUT,EXAMPLE_OUTPUT
 from .results import read_json,point_table_file,table_tools
@@ -60,7 +61,9 @@ def matched_record(records,job_id,identity,section_id,pdf_sha,source=None):
                        and record.get('coordinate_quality')==REGIONAL_QUALITY and isinstance(record.get('evidence'),dict)
                        and record['evidence'].get('model')==REGIONAL_VERSION and record['evidence'].get('independent_anchor_count')==1
                        and record.get('estimated_registration_error_m',0)>=50000)
-                   and record.get('navigation_method') in ('published_explicit_start_coordinate','published_graticule_vector_line','published_exact_raster_graticule_line',REGIONAL_METHOD) and bool(record.get('evidence')))
+                   and (record.get('navigation_method') in ('published_explicit_start_coordinate','published_graticule_vector_line','published_exact_raster_graticule_line',REGIONAL_METHOD)
+                        or record.get('navigation_method')==printed_grid.METHOD and printed_grid.valid_record(record)
+                        or record.get('navigation_method')==framed_map.METHOD and framed_map.valid_record(record)) and bool(record.get('evidence')))
         if not automatic and not user_reviewed(record):continue
         if not record.get('geometry_acceptable'):continue
         if record.get('coordinate_role')!='modern_original_survey_start':continue
@@ -83,7 +86,7 @@ def matched_record(records,job_id,identity,section_id,pdf_sha,source=None):
 def analysis_allows(record,analysis):
     if not record:return False
     if user_reviewed(record):return True
-    return not analysis or (analysis.get('status')=='located' or analysis.get('status')=='approximate' and record.get('coordinate_quality')==REGIONAL_QUALITY) and analysis.get('record_id')==record['record_id']
+    return not analysis or (analysis.get('status')=='located' or analysis.get('status')=='approximate' and record.get('coordinate_quality') in (REGIONAL_QUALITY,framed_map.QUALITY,printed_grid.QUALITY)) and analysis.get('record_id')==record['record_id']
 
 
 class JointExportService:
@@ -200,7 +203,7 @@ class JointExportService:
                 (destination.parent/'source_stage_evidence.json').write_text(json.dumps(stage_decision,ensure_ascii=False,indent=2),encoding='utf-8')
                 extra_paths=[(relative.parent/name).as_posix() for name in [*extra.get('files',[]),'source_stage_evidence.json']]+survey_files
                 items.append(dict(archive_path=relative.as_posix(),section_id=section,rows=len(rows),columns=17,
-                    profile_start_status='approximate' if record and record.get('coordinate_quality')==REGIONAL_QUALITY else record['review_status'] if record else 'not_located',navigation_record_id=record['record_id'] if record else None,automatic_navigation=analysis,effective_identity=effective,source_stage_evidence=stage_decision,
+                    profile_start_status='approximate' if record and record.get('coordinate_quality') in (REGIONAL_QUALITY,framed_map.QUALITY,printed_grid.QUALITY) else record['review_status'] if record else 'not_located',navigation_record_id=record['record_id'] if record else None,automatic_navigation=analysis,effective_identity=effective,source_stage_evidence=stage_decision,
                     axis_info=extra.get('axis_info'),sampling_summary=extra.get('sampling_summary'),review_confidence_summary=extra.get('review_confidence_summary'),geometry_review_saved=extra.get('geometry_review_saved',False),point_navigation_summary=extra.get('point_navigation_summary'),route_markers=extra.get('route_markers',[]),time_depth_summary=extra.get('time_depth_summary'),time_depth_status=extra.get('time_depth_status'),data_completeness=extra.get('data_completeness'),postprocessing_files=extra_paths))
             with (folder/'profile_navigation.csv').open('w',encoding='utf-8-sig',newline='') as stream:
                 writer=csv.DictWriter(stream,fieldnames=ROUTE_FIELDS);writer.writeheader()
@@ -219,7 +222,7 @@ class JointExportService:
                     if source.is_file():
                         relative='navigation/'+record['record_id']+'/'+name;target=folder/relative;target.parent.mkdir(parents=True,exist_ok=True)
                         shutil.copyfile(source,target);navigation_files.append(relative)
-            manifest=dict(schema='sediment-joint-point-table-v3',job_id=ident,signature=signature,columns=17,added_fields=[],point_coordinate_fields=['longitude_deg_e','latitude_deg_n'],navigation_method_values=['published_line_map','not_georeferenced']+([REGIONAL_METHOD] if any(r.get('coordinate_quality')==REGIONAL_QUALITY for r in used.values()) else []),
+            manifest=dict(schema='sediment-joint-point-table-v3',job_id=ident,signature=signature,columns=17,added_fields=[],point_coordinate_fields=['longitude_deg_e','latitude_deg_n'],navigation_method_values=['published_line_map','not_georeferenced']+(sorted({r['navigation_method'] for r in used.values() if r.get('coordinate_quality') in (REGIONAL_QUALITY,framed_map.QUALITY,printed_grid.QUALITY)})),
                 coordinate_role='modern_original_survey_route_vertices',source_tables_unchanged=True,original_point_coordinates_unchanged=not any(i.get('point_navigation_summary',{}).get('bound_vertex_count') for i in items),tables=items,navigation_files=navigation_files,analysis_files=analysis_files,
                 located_tables=sum(i['profile_start_status'] not in ('not_located','approximate') for i in items),approximate_tables=sum(i['profile_start_status']=='approximate' for i in items),unlocated_tables=sum(i['profile_start_status']=='not_located' for i in items),route_complete_tables=sum(bool((i.get('point_navigation_summary') or {}).get('complete')) for i in items),route_pending_tables=sum(not (i.get('point_navigation_summary') or {}).get('complete',False) for i in items),
                 note='最终主表固定17列；depth_method 位于 twt_ms 和 depth_km 之前。TWT原始时间统一写入twt_ms，未经声速换算时depth_km留空；换算后depth_method=TWT_converted。无可靠横向尺度时chainage_km留空，禁止用x_normalized代替。')
