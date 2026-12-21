@@ -1,8 +1,8 @@
 {
   "schema": "organized-sediment-delivery-v1",
-  "created_at": "2026-12-21T13:38:29+08:00",
+  "created_at": "2026-12-21T13:39:49+08:00",
   "file_count": 704,
-  "bytes": 113340577,
+  "bytes": 113340683,
   "files": [
     {
       "path": ".gitattributes",
@@ -671,8 +671,8 @@
     },
     {
       "path": "config/architecture.json",
-      "bytes": 4866,
-      "sha256": "40718b171604ad8d4b473460db427526913b25de25383cc0373532fe6066d7c2"
+      "bytes": 4973,
+      "sha256": "1b1bcc208769e8d99ab3452fb874cbc204bf6478b479e2a57d1ea0dceb545114"
     },
     {
       "path": "config/chart_sources.json",
@@ -2781,8 +2781,8 @@
     },
     {
       "path": "src/paper_import/discovery.py",
-      "bytes": 19608,
-      "sha256": "d684b70de3c5610b0e95c0d2f50050fd2d8e1434221690d913b3925177bb01c5"
+      "bytes": 19002,
+      "sha256": "cb853056300a38bc63d897754c5ecd6b9ed0d6d16e4482ddcedb7a461b853b12"
     },
     {
       "path": "src/paper_import/scale_bars.py",
@@ -2936,8 +2936,8 @@
     },
     {
       "path": "src/services/pdf_preview.py",
-      "bytes": 2419,
-      "sha256": "50c41a11b6a378d9958025c6886b9fd6b9f442bb6cb61a4fadf65d6722fd454c"
+      "bytes": 3024,
+      "sha256": "3779327485545907d8b50180e025acef16b284e50554ef8239164a462e62b03f"
     },
     {
       "path": "src/services/postprocessing.py",

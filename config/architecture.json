@@ -16,7 +16,9 @@
     },
     {
       "id": "platform_support",
-      "paths": ["src/portable_ocr.py"],
+      "paths": [
+        "src/portable_ocr.py"
+      ],
       "depends_on": [],
       "responsibility": "跨平台 OCR 适配器"
     },
@@ -62,7 +64,9 @@
       "paths": [
         "src/batch_import/"
       ],
-      "depends_on": ["source_evidence"],
+      "depends_on": [
+        "source_evidence"
+      ],
       "responsibility": "上传、配对、持久化队列、暂停重试、汇总下载；通过传入 state 调用取点"
     },
     {
@@ -78,7 +82,9 @@
       "paths": [
         "src/engine/"
       ],
-      "depends_on": ["source_evidence"],
+      "depends_on": [
+        "source_evidence"
+      ],
       "responsibility": "已验证的拆图、标定、交点、断层、连接及标准点表"
     },
     {
@@ -103,7 +109,10 @@
       "paths": [
         "src/paper_import/"
       ],
-      "depends_on": ["source_evidence"],
+      "depends_on": [
+        "source_evidence",
+        "platform_support"
+      ],
       "responsibility": "仅PDF输入的图注检索、恢复剖面筛选、页面渲染与裁图证据"
     },
     {

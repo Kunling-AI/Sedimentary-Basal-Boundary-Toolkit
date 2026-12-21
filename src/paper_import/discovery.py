@@ -4,6 +4,7 @@ The search is heuristic and auditable. Unsupported captions/layouts are reported
 not silently treated as a successful exhaustive literature search.
 """
 from pathlib import Path
+from portable_ocr import recognize
 import hashlib
 import json
 import math
@@ -29,17 +30,14 @@ def fingerprint(path):
 
 
 def ocr_lines(image,folder,script,width,height):
-    exe=Path('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe')
-    if not exe.is_file() or not Path(script).is_file():return [],'local_ocr_unavailable'
     ratio=min(1.,2100/max(image.size));small=image.resize((max(1,round(image.width*ratio)),max(1,round(image.height*ratio))))
     path=folder/'ocr_page.png';small.save(path)
     try:
-        completed=subprocess.run([str(exe),'-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',str(script),'-ImagePath',str(path)],capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=45)
-        if completed.returncode:raise ValueError('OCR runtime failed')
-        value=json.loads(completed.stdout);groups={}
-        for word in value.get('words',[]):groups.setdefault(word.get('line',word['text']),[]).append(word)
+        value=recognize(path,script);groups={}
+        for word in value.get('words',[]):groups.setdefault(word.get('line_id',word.get('line',word['text'])),[]).append(word)
         sx,sy=width/small.width,height/small.height;lines=[]
-        for text,words in groups.items():
+        for _,words in groups.items():
+            text=words[0].get('line',' '.join(w['text'] for w in words))
             lines.append(dict(text=text,x0=min(w['x'] for w in words)*sx,x1=max(w['x']+w['width'] for w in words)*sx,
                               top=min(w['y'] for w in words)*sy,bottom=max(w['y']+w['height'] for w in words)*sy))
         return lines,None
