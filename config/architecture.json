@@ -15,6 +15,12 @@
       "responsibility": "启动兼容入口，只组装与转交"
     },
     {
+      "id": "platform_support",
+      "paths": ["src/portable_ocr.py"],
+      "depends_on": [],
+      "responsibility": "跨平台 OCR 适配器"
+    },
+    {
       "id": "configuration",
       "paths": [
         "src/toolkit_config.py"
