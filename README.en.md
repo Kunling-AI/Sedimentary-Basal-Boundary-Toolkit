@@ -1,55 +1,53 @@
 # Sedimentary Basal Boundary Toolkit
 
-## Project team and version
+Digitize the base of sedimentary units in geological and seismic cross sections. The toolkit traces a candidate boundary, overlays it on the original figure for review, and exports the corrected points as a CSV file for each section.
 
-Project lead: Ze Liu (刘泽), Kunling-AI. Principal contributors: 姜承志、刘泽、尤逸迅。
+The application runs locally in your browser. You can process a paper PDF, a ZIP archive of papers, or a cropped figure. The interface is in Chinese. The extraction and review workflow runs without a model API key.
 
-The `main` branch contains the revised v64 source. The previous main is preserved as `archive-before-revision-4277db4`. The v0.1 downloads below are from the earlier version.
+[Download the current source](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/archive/refs/heads/main.zip) · [Installation guide](docs/27_cross_platform.md) · [Example trace](results/current/section_02/bottom_overlay.png) · [Example CSV](results/current/section_02/Yu2026_Fig9e_Fig9_end_Liulang_Fm_restored_basement_chainage_km.csv)
 
-Trace the base of sedimentary units in geological and seismic sections, check the trace against the source figure, and export a CSV point table for each section. The toolkit runs in a local browser and accepts paper PDFs, ZIP archives and cropped figures.
+## Quick start
 
-## Download v0.1
+Download and extract the source ZIP or clone the repository. Use a writable folder and Python 3.10 or later. We recommend Python 3.12.
 
-| System | Download | Install | Start |
-|---|---|---|---|
-| Windows | [Windows ZIP](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/download/v0.1/sedimentary-basal-boundary-toolkit-windows.zip) | Double-click `install.cmd` | Double-click `start.cmd` |
-| macOS | [macOS ZIP](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/download/v0.1/sedimentary-basal-boundary-toolkit-macos.zip) | `sh install.command` | `sh start.command` |
-| Linux | [Linux ZIP](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/download/v0.1/sedimentary-basal-boundary-toolkit-linux.zip) | `sh install.sh` | `sh start.sh` |
+Run the installer once with internet access. It creates a local Python environment in `.venv`. On Windows, double-click the files below. On macOS and Linux, run the commands from the repository root.
 
-Extract the ZIP to a writable directory. Install Python 3.10 or later (3.12 recommended), then run the installation step once with internet access. On macOS and Linux, run the commands in a terminal from the extracted directory. The installer creates a local Python environment.
+| Platform | Install | Start |
+| --- | --- | --- |
+| Windows | `platforms\windows\install.cmd` | `platforms\windows\start.cmd` |
+| macOS | `sh platforms/macos/install.command` | `sh platforms/macos/start.command` |
+| Linux | `sh platforms/linux/install.sh` | `sh platforms/linux/start.sh` |
 
-For OCR on macOS or Linux, install Tesseract and the language data you need. The application interface and the detailed field guides are in Chinese.
+If the browser does not open automatically, use the local address printed at startup. For text recognition on macOS and Linux, install Tesseract and the language packs for your figures. See the [platform guide](docs/27_cross_platform.md) for setup and diagnostics.
 
-[Installation guide](docs/27_cross_platform.md) · [Release notes](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/tag/v0.1) · [Earlier releases](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases)
+## From a figure to a point table
 
-## What's new in v0.1
+1. **Import a section.** For a first run, open the [sample figure](examples/inputs/whole_figure.jpg) in the image workflow. For a paper, import the PDF and review the selected figures and panels.
+2. **Check the trace.** Compare the overlay with the source figure. Inspect fault crossings, gaps, and flagged connections. Move or reconnect points where the trace departs from the visible contact.
+3. **Calibrate the axes.** Verify the plot origin and horizontal scale. If the vertical axis shows two-way travel time, check the velocity model and reference values before converting time to depth.
+4. **Locate the survey line.** If a location map is available, check the proposed endpoints and match any known bends to points on the section.
+5. **Export the reviewed points.** Save a 17-column CSV for each section or download a batch of results. New jobs and local settings are stored in `runtime/`.
 
-- **Panel coordinates.** The top-left corner of each plot defines the origin. Distance increases to the right and depth increases downward. Reviewers can move the origin without moving the traced points.
-- **Depth and travel time.** The toolkit prefers depth values supported by the source figure. For time sections, it preserves two-way travel time until you confirm the velocity curve and reference values.
-- **Boundary tracing.** The updated workflow handles exposed basement between sediment bodies, checks material contacts and preserves gaps where annotations hide the boundary.
-- **Batch review.** Each paper shows its current processing stage and progress. The batch view loads history and status in parallel, and the extraction engine reuses geometry calculations.
+The exported table records distance along the section in `chainage_km`, two-way travel time in `twt_ms`, and depth in `depth_km`. Where the figure lacks sufficient calibration or geographic evidence, the corresponding fields stay blank. Review estimated endpoints before using them as geographic coordinates.
 
-## From a paper to a point table
+## Worked example
 
-1. Open the extraction view, import a PDF or ZIP, and select the papers to process. For a cropped section, use the image workflow.
-2. Review the selected figures and compare each traced boundary with the original. Check flagged connections, adjust the plot origin and correct points where needed.
-3. Review the horizontal scale and vertical axis. If the figure uses two-way travel time, confirm the conversion inputs before calculating depth.
-4. Where a survey map is available, bind the start, bends and end of the route to the corresponding profile points.
-5. Export the 17-column CSV tables or download the results grouped by section. Missing calibration or geographic evidence leaves the corresponding fields blank.
+The [reference results](results/current/) cover six panels from Figure 9 of [Yu et al. (2026)](https://doi.org/10.1016/j.marger.2026.207821). The [batch summary](results/current/batch_summary.csv) lists point counts, calibration status, and connections that need review. In [panel 9e](results/current/section_02/), compare the [source section](results/current/section_02/input.png) with the [trace overlay](results/current/section_02/bottom_overlay.png) and inspect the [three flagged connections](results/current/section_02/unresolved_connections.csv).
 
-Extracted traces are candidates for review. A model API key is optional for local processing. Local jobs and settings live in `runtime/`. Keep that directory when upgrading and create a fresh environment for each operating system.
+The example CSV uses the earlier 16-column format. Current exports include a separate `twt_ms` column for two-way travel time. See the [point table schema](src/engine/point_table.py).
 
-## Working with the repository
+## Version history
 
-The three downloads share the same source tree. If you cloned the repository or downloaded GitHub's automatic source archive, use the [platform launchers](docs/27_cross_platform.md). The release ZIPs add shortcuts at the top level.
+The `main` branch contains application build **v64**. It can follow a boundary beneath a short label when the PDF contains a continuous vector line, and extend a trace along a visible zero-depth line where sediment pinches out. It also estimates survey endpoints from supported location maps and flags uncertain matches for review.
 
-| Directory | Contents |
-|---|---|
-| [Examples](examples/) | Sample papers, figures and job configurations |
-| [Reference results](results/current/) | Six sections with point tables and review data |
-| [Workflows](workflows/) | Command-line entry points and their scope |
-| [Source](src/) | Web interface, PDF import, extraction and navigation |
-| [Tests](tests/) | Regression checks for the engine, exports and interface |
-| [Documentation](docs/) | Detailed algorithm notes and operating instructions |
+The [v0.1 release](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/releases/tag/v0.1) contains the earlier Windows, macOS, and Linux packages. The [previous main branch snapshot](https://github.com/Kunling-AI/Sedimentary-Basal-Boundary-Toolkit/tree/archive-before-revision-4277db4) is available for reproducing earlier work.
 
-The source distribution dated December 15, 2026 identifies its application build as `20261128-panel-boundary-zero-v62`. The GitHub release tag is `v0.1`.
+## License
+
+The toolkit code is distributed under the [Apache License 2.0](LICENSE). Third-party publications and figures retain their original copyright and licensing terms.
+
+## Project team
+
+This project is led by **Dr. Ze Liu**, who heads the [Kunling-AI](https://github.com/Kunling-AI) research group at Ocean University of China.
+
+The principal contributors are **Chengzhi Jiang**, **Ze Liu**, and **Yixun You**.
